@@ -1,7 +1,11 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Dashboard from "@features/dashboard/Dashboard.jsx";
-
+import Layout from "./shared/components/Dashboard/Layout";
+import Dashboard from "@features/dashboard/Dashboard";
+import Academic from "@features/academics/Academic";
+import Communication from "@features/communication/Communication";
+import Automation from "@features/automation/Automation";
+import Settings from "@features/settings/Settings";
 const HomePage = lazy(() => import("@features/landing-page/pages/HomePage"));
 const AboutPage = lazy(() => import("@features/landing-page/pages/AboutPage"));
 const ContactPage = lazy(
@@ -11,7 +15,7 @@ const Auth = lazy(() => import("@features/auth/Auth"));
 
 const App = () => {
   return (
-    <div className="app">
+    <div className="app max-w-screen">
       <BrowserRouter>
         <Suspense
           fallback={
@@ -21,7 +25,15 @@ const App = () => {
           }
         >
           <Routes>
-            <Route path="/dashboard" element={<Dashboard/>} />
+            <Route path="/dashboard" element={<Layout/>} >
+              <Route index element={<Dashboard/>} />
+              <Route path="academic" element={<Academic/>}/>
+              <Route path="communication" element={<Communication/>}/>
+              <Route path="automation" element={<Automation/>}/>
+              <Route path="settings" element={<Settings/>}/>
+            </Route>
+            
+            
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
