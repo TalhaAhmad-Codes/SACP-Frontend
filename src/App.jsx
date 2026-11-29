@@ -1,39 +1,79 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./shared/components/Dashboard/Layout";
-import Dashboard from "@features/dashboard/Dashboard";
-import Academic from "@features/academics/Academic";
-import Communication from "@features/communication/Communication";
-import Automation from "@features/automation/Automation";
-import Settings from "@features/settings/Settings";
+
+// Landing & Auth Pages
 const HomePage = lazy(() => import("@features/landing-page/pages/HomePage"));
 const AboutPage = lazy(() => import("@features/landing-page/pages/AboutPage"));
-const ContactPage = lazy(
-  () => import("@features/landing-page/pages/ContactPage"),
-);
+const ContactPage = lazy(() => import("@features/landing-page/pages/ContactPage"));
 const Auth = lazy(() => import("@features/auth/Auth"));
 
+// Dashboard Pages (Outlet Views)
+const Dashboard = lazy(() => import("@features/dashboard/Dashboard"));
+const Academic = lazy(() => import("@features/academic/Academic"));
+const Communication = lazy(() => import("@features/communication/Communication"));
+const Automation = lazy(() => import("@features/automation/Automation"));
+const Settings = lazy(() => import("@features/settings/Settings"));
+const Search = lazy(() => import("@features/search/Search"));
+const Profile = lazy(() => import("@features/profile/Profile"));
+const Notification = lazy(() => import("@features/notifications/Notification"));
 const App = () => {
+  const userRole = "student"; // Replace with actual auth context logic
+  const [theme, setTheme] = useState("light");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [theme]);
+
   return (
-    <div className="app max-w-screen">
+    <div className={`app max-w-screen ${theme === "dark" ? "dark" : ""}`}>
       <BrowserRouter>
         <Suspense
           fallback={
-            <div className="min-h-screen flex items-center justify-center text-base text-gray-600">
+            <div className="min-h-screen flex items-center justify-center text-base text-gray-600 dark:text-gray-300">
               Loading...
             </div>
           }
         >
           <Routes>
-            <Route path="/dashboard" element={<Layout/>} >
-              <Route index element={<Dashboard/>} />
-              <Route path="academic" element={<Academic/>}/>
-              <Route path="communication" element={<Communication/>}/>
-              <Route path="automation" element={<Automation/>}/>
-              <Route path="settings" element={<Settings/>}/>
+            {/* Nested Dashboard Layout (Renders child routes via <Outlet />) */}
+            <Route
+              path={`/${userRole}`}
+              element={
+                <Layout
+                  role={userRole}
+                  theme={theme}
+                  setTheme={(newTheme) => setTheme(newTheme)}
+                />
+              }
+            >
+              <Route index element={<Dashboard role={userRole} />} />
+              <Route path="dashboard" element={<Dashboard role={userRole} />} />
+              <Route path="academic" element={<Academic />} />
+              <Route path="communication" element={<Communication />} />
+              <Route path="automation" element={<Automation />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="search" element={<Search role={userRole} />} />
+              <Route path="notifications" element={<Notification role={userRole} />} />
+
+              <Route
+                path="profile"
+                element={
+                  <Profile
+                    role={userRole}
+                    theme={theme}
+                    setTheme={(newTheme) => setTheme(newTheme)}
+                  />
+                }
+              />
             </Route>
-            
-            
+
+            {/* Public Landing & Auth Routes */}
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">SACP logo icon</title>
+  <desc id="desc">An open book with connected communication nodes, in navy and teal.</desc>
+  <rect width="512" height="512" rx="112" fill="#F7F8FC"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 374V190" stroke="#16A6A1" stroke-width="18"/>
+    <path d="M256 226C218 193 163 181 105 194v145c58-13 113-1 151 32" stroke="#172554" stroke-width="22"/>
+    <path d="M256 226c38-33 93-45 151-32v145c-58-13-113-1-151 32" stroke="#172554" stroke-width="22"/>
+    <path d="M139 236c34-6 66-1 91 13M139 279c34-6 66-1 91 13M373 236c-34-6-66-1-91 13M373 279c-34-6-66-1-91 13" stroke="#73809E" stroke-width="12"/>
+    <path d="M256 155v-24M226 165l-17-18M286 165l17-18" stroke="#16A6A1" stroke-width="14"/>
+  </g>
+  <circle cx="256" cy="119" r="13" fill="#16A6A1"/>
+</svg>
