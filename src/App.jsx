@@ -1,5 +1,11 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useParams,
+} from "react-router-dom";
 import Layout from "./shared/components/Dashboard/Layout";
 
 // Landing & Auth Pages
@@ -17,8 +23,36 @@ const Settings = lazy(() => import("@features/settings/Settings"));
 const Search = lazy(() => import("@features/search/Search"));
 const Profile = lazy(() => import("@features/profile/Profile"));
 const Notification = lazy(() => import("@features/notifications/Notification"));
+
+const VALID_ROLES = ["admin", "faculty", "student"];
+
+const RoleLayoutWrapper = ({ theme, setTheme }) => {
+  const { role } = useParams();
+  const normalizedRole = role?.toLowerCase();
+
+  if (!VALID_ROLES.includes(normalizedRole)) {
+    return <Navigate to="/admin" replace />;
+  }
+
+  return (
+    <Layout
+      role={normalizedRole}
+      theme={theme}
+      setTheme={setTheme}
+    />
+  );
+};
+
+const RolePageWrapper = ({ Component, extraProps = {} }) => {
+  const { role } = useParams();
+  const normalizedRole = VALID_ROLES.includes(role?.toLowerCase())
+    ? role.toLowerCase()
+    : "admin";
+
+  return <Component role={normalizedRole} {...extraProps} />;
+};
+
 const App = () => {
-  const userRole = "student"; // Replace with actual auth context logic
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -35,50 +69,71 @@ const App = () => {
       <BrowserRouter>
         <Suspense
           fallback={
-            <div className="min-h-screen flex items-center justify-center text-base text-gray-600 dark:text-gray-300">
+            <div className="min-h-screen flex items-center justify-center text-base text-gray-600 dark:text-gray-300 overflow-auto">
               Loading...
             </div>
           }
         >
           <Routes>
-            {/* Nested Dashboard Layout (Renders child routes via <Outlet />) */}
-            <Route
-              path={`/${userRole}`}
-              element={
-                <Layout
-                  role={userRole}
-                  theme={theme}
-                  setTheme={(newTheme) => setTheme(newTheme)}
-                />
-              }
-            >
-              <Route index element={<Dashboard role={userRole} />} />
-              <Route path="dashboard" element={<Dashboard role={userRole} />} />
-              <Route path="academic" element={<Academic />} />
-              <Route path="communication" element={<Communication />} />
-              <Route path="automation" element={<Automation />} />
-              <Route path="settings" element={<Settings />} />
-              <Route path="search" element={<Search role={userRole} />} />
-              <Route path="notifications" element={<Notification role={userRole} />} />
-
-              <Route
-                path="profile"
-                element={
-                  <Profile
-                    role={userRole}
-                    theme={theme}
-                    setTheme={(newTheme) => setTheme(newTheme)}
-                  />
-                }
-              />
-            </Route>
-
             {/* Public Landing & Auth Routes */}
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<Auth initialView={"login"} />} />
             <Route path="/signup" element={<Auth initialView={"register"} />} />
+
+            {/* Dynamic Role Routes: /admin, /faculty, /student */}
+            <Route
+              path="/:role"
+              element={
+                <RoleLayoutWrapper theme={theme} setTheme={setTheme} />
+              }
+            >
+              <Route
+                index
+                element={<RolePageWrapper Component={Dashboard} />}
+              />
+              <Route
+                path="dashboard"
+                element={<RolePageWrapper Component={Dashboard} />}
+              />
+              <Route
+                path="academic"
+                element={<RolePageWrapper Component={Academic} />}
+              />
+              <Route
+                path="communication"
+                element={<RolePageWrapper Component={Communication} />}
+              />
+              <Route
+                path="automation"
+                element={<RolePageWrapper Component={Automation} />}
+              />
+              <Route
+                path="settings"
+                element={<RolePageWrapper Component={Settings} />}
+              />
+              <Route
+                path="search"
+                element={<RolePageWrapper Component={Search} />}
+              />
+              <Route
+                path="notifications"
+                element={<RolePageWrapper Component={Notification} />}
+              />
+              <Route
+                path="profile"
+                element={
+                  <RolePageWrapper
+                    Component={Profile}
+                    extraProps={{ theme, setTheme }}
+                  />
+                }
+              />
+            </Route>
+
+            {/* Fallback for any unknown path */}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

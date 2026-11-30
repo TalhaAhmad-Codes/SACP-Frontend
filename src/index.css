@@ -328,6 +328,8 @@ html {
   /*Text Colors And font sizes*/
   --color-primary-text: #0f172a;
   --color-secondary-text: #64748b;
+  --color-primary-text-hover: #1d4ed8;
+  --color-muted-text: #94a3b8;
 }
 
 .brand { font-family: 'Poppins', sans-serif; font-weight: 700;  letter-spacing: 0.05em;  }
@@ -342,6 +344,22 @@ html {
 .scrollbar-themed::-webkit-scrollbar { width: 8px; height: 8px; }
 .scrollbar-themed::-webkit-scrollbar-track { background: var(--color-scrollbar-track); }
 .scrollbar-themed::-webkit-scrollbar-thumb { background: var(--color-scrollbar-thumb); border-radius: 9999px; }
+@layer components {
+  .stat-card-surface {
+    background-image: linear-gradient(to bottom right, #ffffff, #f8fafc);
+  }
+}
+.dark .stat-card-surface {
+    background-image: linear-gradient(
+      to bottom right,
+      color-mix(in srgb, #37578b 40%, transparent),
+      color-mix(in srgb, #1e293b 50%, transparent),
+      color-mix(in srgb, #334155 70%, transparent)
+    );
+  }
+  .card{
+    @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-slate-50 to-slate-100/60 dark:from-slate-800/40 dark:via-slate-800/50 dark:to-slate-700/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
+  }
 
 .dark {
   --color-layout-bg: #0f1628;
@@ -403,6 +421,43 @@ html {
   /*Text Colors And font sizes*/
   --color-primary-text: #f1f5f9;
   --color-secondary-text: #94a3b8;
+  --color-muted-text: #64748b;
+}
+@keyframes badge-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes bell-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+@utility animate-badge-breathe {
+  animation: badge-breathe 2.4s ease-in-out infinite;
+}
+
+@utility animate-bell-wiggle {
+  animation: bell-wiggle 0.6s ease-in-out;
 }
 
 @layer base {

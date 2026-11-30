@@ -1,6 +1,14 @@
-import { BellIcon, MessageCircleIcon, Sun, Moon, Menu, Search } from "lucide-react";
+import {
+  BellIcon,
+  MessageCircleIcon,
+  Sun,
+  Moon,
+  Menu,
+  Search,
+} from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import sacpNewLogo from "../../../assets/sacp-new-logo.svg";
 
 function DashboardNavbar({
@@ -18,7 +26,8 @@ function DashboardNavbar({
   const [active, setActive] = useState("light");
   const [localSearch, setLocalSearch] = useState("");
 
-  const userRole = typeof role === "object" ? role?.role : role || user?.role || "admin";
+  const userRole =
+    typeof role === "object" ? role?.role : role || user?.role || "admin";
   const targetSearchPath = searchPath || `/${userRole}/search`;
   const profilePath = `/${userRole}/profile`;
 
@@ -41,7 +50,9 @@ function DashboardNavbar({
       params.set("q", trimmed);
     }
     const queryString = params.toString();
-    navigate(queryString ? `${targetSearchPath}?${queryString}` : targetSearchPath);
+    navigate(
+      queryString ? `${targetSearchPath}?${queryString}` : targetSearchPath
+    );
   };
 
   const handleSearchKeyDown = (e) => {
@@ -57,21 +68,42 @@ function DashboardNavbar({
   };
 
   return (
-    <nav className="w-full h-19 bg-navbar-bg border-b border-navbar-border shadow-navbar flex items-center justify-between py-3 px-4 sticky top-0 z-20 transition-colors duration-200">
+    <motion.nav
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+      className="w-full h-19 bg-navbar-bg border-b border-navbar-border shadow-navbar flex items-center justify-between py-3 px-4 sticky top-0 z-20 transition-colors duration-200"
+    >
+      <motion.span
+        initial={{ opacity: 0, y: -6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, delay: 0.05 }}
+        className="hidden tracking-wide text-page-title text-primary-text  lg:block font-bold font-mono text-center px-4"
+      >
+        Dashboard
+      </motion.span>
       {/* Left: Menu Button (hidden at lg+) + Brand Logo & Name right after it */}
       <div className="flex items-center gap-3 min-w-0">
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.92 }}
           aria-label="Open navigation menu"
           onClick={() => setOpen(true)}
-          className="hidden sm:flex lg:hidden bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-all duration-200 shrink-0"
+          className="hidden sm:flex lg:hidden bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
         >
           <Menu strokeWidth={2.2} size={23} />
-        </button>
+        </motion.button>
 
         {/* Larger SACP Logo + Brand Name right next to Menu */}
         {!open && (
-          <div className="flex lg:hidden items-center gap-2.5 shrink-0">
+          <motion.div
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => navigate(`/${userRole}/dashboard`)}
+            className="flex sm:hidden items-center gap-2.5 shrink-0 cursor-pointer"
+          >
             <img
               src={sacpNewLogo}
               alt="SACP"
@@ -81,7 +113,7 @@ function DashboardNavbar({
               S<span className="lam">Λ</span>C
               <span className="text-brand-text-P">P</span>
             </span>
-          </div>
+          </motion.div>
         )}
       </div>
 
@@ -89,14 +121,15 @@ function DashboardNavbar({
       {!open && (
         <div className="flex items-center justify-end flex-1 max-w-sm mx-3 lg:hidden grow">
           <div className="relative hidden md:flex lg:hidden items-center w-full h-10">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               aria-label="Run search"
               onClick={() => goToSearchPage(currentSearch)}
               className="absolute left-2.5 p-1 text-navbar-icon hover:text-navbar-icon-hover cursor-pointer"
             >
               <Search size={16} strokeWidth={2.2} />
-            </button>
+            </motion.button>
             <input
               type="search"
               value={currentSearch}
@@ -115,24 +148,37 @@ function DashboardNavbar({
         <div
           role="group"
           aria-label="Theme switcher"
-          className="rounded-full lg:w-28 lg:h-11 p-1 items-center bg-navbar-switch-bg border border-navbar-border shadow-navbar-switch transition-colors duration-200 shrink-0 hidden lg:flex"
+          className="relative rounded-full lg:w-28 lg:h-11 p-1 items-center bg-navbar-switch-bg border border-navbar-border shadow-navbar-switch transition-colors duration-200 shrink-0 hidden lg:flex"
         >
           <button
             type="button"
             onClick={() => handleSelectTheme("light")}
             aria-label="Light theme"
             aria-pressed={currentTheme === "light"}
-            className={`w-1/2 h-full rounded-l-full flex justify-center items-center cursor-pointer transition-all duration-200 ${
+            className={`relative w-1/2 h-full rounded-l-full flex justify-center items-center cursor-pointer transition-colors duration-200 ${
               currentTheme === "light"
-                ? "bg-navbar-switch-active-bg text-inverse shadow-navbar-switch-active"
-                : "text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover"
+                ? "text-inverse"
+                : "text-navbar-icon hover:text-navbar-icon-hover"
             }`}
           >
-            <Sun
-              strokeWidth={2.2}
-              size={20}
-              className={currentTheme === "light" ? "fill-current" : ""}
-            />
+            {currentTheme === "light" && (
+              <motion.span
+                layoutId="themeActiveThumb"
+                transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                className="absolute inset-0 rounded-full bg-navbar-switch-active-bg shadow-navbar-switch-active"
+              />
+            )}
+            <motion.span
+              animate={{ rotate: currentTheme === "light" ? 0 : -25 }}
+              transition={{ type: "spring", stiffness: 350, damping: 20 }}
+              className="relative z-10 inline-flex"
+            >
+              <Sun
+                strokeWidth={2.2}
+                size={20}
+                className={currentTheme === "light" ? "fill-current" : ""}
+              />
+            </motion.span>
           </button>
 
           <button
@@ -140,54 +186,77 @@ function DashboardNavbar({
             onClick={() => handleSelectTheme("dark")}
             aria-label="Dark theme"
             aria-pressed={currentTheme === "dark"}
-            className={`w-1/2 h-full rounded-r-full flex justify-center items-center cursor-pointer transition-all duration-200 ${
+            className={`relative w-1/2 h-full rounded-r-full flex justify-center items-center cursor-pointer transition-colors duration-200 ${
               currentTheme === "dark"
-                ? "bg-navbar-switch-active-bg text-inverse shadow-navbar-switch-active"
-                : "text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover"
+                ? "text-inverse"
+                : "text-navbar-icon hover:text-navbar-icon-hover"
             }`}
           >
-            <Moon
-              strokeWidth={2.2}
-              size={20}
-              className={currentTheme === "dark" ? "fill-current" : ""}
-            />
+            {currentTheme === "dark" && (
+              <motion.span
+                layoutId="themeActiveThumb"
+                transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                className="absolute inset-0 rounded-full bg-navbar-switch-active-bg shadow-navbar-switch-active"
+              />
+            )}
+            <motion.span
+              animate={{ rotate: currentTheme === "dark" ? 0 : 25 }}
+              transition={{ type: "spring", stiffness: 350, damping: 20 }}
+              className="relative z-10 inline-flex"
+            >
+              <Moon
+                strokeWidth={2.2}
+                size={20}
+                className={currentTheme === "dark" ? "fill-current" : ""}
+              />
+            </motion.span>
           </button>
         </div>
 
         <div className="flex md:gap-3 items-center justify-end">
           {/* Mobile Search Icon Button -> Opens Search Page */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.92 }}
             aria-label="Search"
             onClick={() => goToSearchPage(currentSearch)}
-            className="flex md:hidden rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-all duration-200 shrink-0"
+            className="flex md:hidden rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
           >
             <Search strokeWidth={2.2} size={21} />
-          </button>
+          </motion.button>
 
           {/* Notifications */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.92 }}
             aria-label="Notifications"
             onClick={() => navigate(`/${userRole}/notifications`)}
-            className="flex bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-all duration-200 shrink-0"
+            className="group flex bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
           >
-            <BellIcon strokeWidth={2} size={21} />
-          </button>
+            <span className="inline-flex group-hover:animate-bell-wiggle">
+              <BellIcon strokeWidth={2} size={21} />
+            </span>
+          </motion.button>
 
           {/* Messages */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.06, y: -1 }}
+            whileTap={{ scale: 0.92 }}
             aria-label="Messages"
             onClick={() => navigate(`/${userRole}/communication`)}
-            className="hidden sm:flex bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-all duration-200 shrink-0"
+            className="hidden sm:flex bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
           >
             <MessageCircleIcon strokeWidth={2} size={21} />
-          </button>
+          </motion.button>
 
           {/* User Avatar -> Navigates to Profile Page */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             aria-label="Open profile"
             onClick={() => navigate(profilePath)}
             className="sm:flex hidden items-center gap-2 rounded-full pl-1 pr-2 h-11 justify-center cursor-pointer transition-colors duration-200 hover:bg-navbar-avatar-hover-bg shrink-0"
@@ -200,10 +269,10 @@ function DashboardNavbar({
               alt={user?.name || "User avatar"}
               className="w-9 h-9 rounded-full object-cover border border-navbar-avatar-border ring-2 ring-navbar-avatar-ring shrink-0"
             />
-          </button>
+          </motion.button>
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 }
 
