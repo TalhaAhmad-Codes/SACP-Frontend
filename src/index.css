@@ -357,9 +357,14 @@ html {
       color-mix(in srgb, #334155 70%, transparent)
     );
   }
-  .card{
+  /* .card{
     @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-slate-50 to-slate-100/60 dark:from-slate-800/40 dark:via-slate-800/50 dark:to-slate-700/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
-  }
+  } */
+
+  .card{
+    @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-white to-white dark:from-slate-800/70 dark:via-slate-800/70 dark:to-slate-800/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
+  } 
+
 
 .dark {
   --color-layout-bg: #0f1628;
