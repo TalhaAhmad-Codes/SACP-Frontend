@@ -7,7 +7,7 @@ import Faculty from "./Faculty";
 // import FormHeader from "../../../../shared/components/TopLogo";
 import Admin from "./Admin";
 
-const RightRegisterContent = ({ onNavigate }) => {
+const Register = ({ onNavigate }) => {
   const [activeRole, setActiveRole] = useState("Student");
 
   const { register, handleSubmit, setValue } = useForm({
@@ -165,4 +165,4 @@ const RightRegisterContent = ({ onNavigate }) => {
   );
 };
 
-export default RightRegisterContent;
+export default Register;

@@ -4,7 +4,7 @@ import Button from "@shared/components/Button";
 import PasswordInput from "@shared/components/PasswordInput";
 import { motion } from "framer-motion";
 
-const RightLoginContent = ({ onNavigate }) => {
+const Login = ({ onNavigate }) => {
   const { register, handleSubmit } = useForm();
   
   const onSubmit = (data) => {
@@ -71,4 +71,4 @@ const RightLoginContent = ({ onNavigate }) => {
   );
 };
 
-export default RightLoginContent;
+export default Login;
