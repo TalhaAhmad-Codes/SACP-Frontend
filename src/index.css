@@ -36,9 +36,16 @@ html {
   --dotgrid-active: #522a11;
 }
 
-/* Tailwind CSS v4 directive; suppress generic at-rule linting. */
-/* stylelint-disable-next-line at-rule-no-unknown */
+/* Tailwind CSS v4 directive; suppress generic at-rule linting for this block. */
+/* stylelint-disable at-rule-no-unknown */
 @theme {
+  /* Primary & Secondary Text Tokens (defined first) */
+  --color-primary-text: #0f172a;
+  --color-secondary-text: #64748b;
+
+  /* Fonts */
+  --font-poppins: "Poppins", sans-serif;
+
   /* ════════════════════════════════════════════════════════════════
      LANDING PAGE + LOGIN / SIGNUP  (values == the colors that were
      previously hard-coded in the components, so the design is unchanged)
@@ -134,36 +141,34 @@ html {
      EXISTING TOKENS (unchanged)
      ════════════════════════════════════════════════════════════════ */
 
-  /*landing page & signup page*/
+  /* landing page & signup page */
   --color-bg-button-hover: #003ea8;
   --color-bg-form-button-hover: #1d4ed8;
   --color-bg-card: #fff;
   --color-bg-form: #fff;
   --color-bg-nav: #fff;
-  /* NOTE: a duplicate "--color-secondary-background: #1a2a3a" used to be here.
-     It was always overridden by the #ede9fe value further down, so it is removed. */
   --color-bg-features: #f8f9ff;
   --color-bg-footer: #213145;
   --color-bg-form-button: #0066fe;
   --color-bg-button: #004ac6;
   --color-bg-hover-button: #003ea8;
   --color-bg-shadow-button: #004ac6;
-  /* main hedaing */
 
+  /* main heading */
   --text-main-heading: 40px;
   --text-main-heading-md: 60px;
   --text-main-heading-lg: 68px;
-  /* main hedaing 2*/
+
+  /* main heading 2 */
   --text-main-heading-2: 32px;
   --text-main-heading-2-md: 44px;
   --font-heading: Inter;
 
-  /*for role box admin, faculty, student*/
+  /* for role box admin, faculty, student */
   --color-role-box: #eff4ff;
   --color-role-box-border: #c4c6cf;
 
   /* widths */
-
   --text-form-box-width: 600px;
 
   --color-Page-background: #F8FAFC;
@@ -198,12 +203,10 @@ html {
   --color-text-label: #64748b;
   --color-text-placeholder: #94a3b8;
 
-  /*Dashboard*/
+  /* Dashboard */
   --color-layout-bg: #f8fafc;
 
-  /* Dashboard Sidebar*/
-
-  /* Sidebar Surfaces */
+  /* Dashboard Sidebar */
   --color-sidebar-bg: #ffffff;
   --color-sidebar-surface: #eff6ff;       /* soft blue-50 wash */
   --color-sidebar-hover: #dbeafe;         /* blue-100 hover fill */
@@ -216,9 +219,10 @@ html {
   --color-sidebar-text-muted: #64748b;    /* slate-500 */
   --color-sidebar-text-active: #1d4ed8;   /* blue-700 */
   --color-sidebar-section: #60a5fa;       /* blue-400 section label */
-  --color-brand-text-SAC : #1D1E56;
-  --color-brand-text-P : #1D1E56;
-  --color-brand-abbreviation : #1D1E56;
+  --color-brand-text-SAC: #1D1E56;
+  --color-brand-text-P: #1D1E56;
+  --color-brand-abbreviation: #1D1E56;
+
   /* Search Input */
   --color-sidebar-search-bg: #f8fafc;
   --color-sidebar-search-focus: #ffffff;
@@ -228,26 +232,24 @@ html {
   --shadow-sidebar: 4px 0 24px -4px rgba(37, 99, 235, 0.06);
   --shadow-sidebar-item-hover: 0 2px 8px -2px rgba(37, 99, 235, 0.14);
   --shadow-sidebar-tooltip: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+
   /* ════════════════════════════════════════════════════════════════
      DASHBOARD — ADDITIONS  (sidebar · navbar · page header · layout)
-     Every light value below equals what was previously hard-coded in the
-     components. Dark-mode values are in the .dark block further down.
      ════════════════════════════════════════════════════════════════ */
 
   /* ── Sidebar: extra colors ── */
-  --color-overlay: #020617;                          /* tablet drawer backdrop → bg-overlay/35 */
-  --color-sidebar-active-ring: rgba(191, 219, 254, 0.8);   /* ring on active item */
-  --color-sidebar-border-hover: #93c5fd;             /* badge border on item hover */
-  --color-sidebar-toggle-hover-border: #60a5fa;      /* edge toggle hover border */
-  --color-sidebar-search-border-focus: #3b82f6;      /* search focus border */
+  --color-overlay: #020617;
+  --color-sidebar-active-ring: rgba(191, 219, 254, 0.8);
+  --color-sidebar-border-hover: #93c5fd;
+  --color-sidebar-toggle-hover-border: #60a5fa;
+  --color-sidebar-search-border-focus: #3b82f6;
   --color-sidebar-avatar-ring: rgba(59, 130, 246, 0.15);
-  --color-sidebar-danger: #dc2626;                   /* logout icon (resting) */
-  --color-sidebar-danger-hover: #dc2626;             /* logout icon (hover, collapsed) */
-  --color-sidebar-danger-bg: #fef2f2;                /* logout hover background */
-  --color-notify-badge: #dc2626;                     /* red count bubble (mobile bar) */
-  --color-tooltip-bg: #0f172a;                       /* collapsed-sidebar tooltip */
+  --color-sidebar-danger: #dc2626;
+  --color-sidebar-danger-hover: #dc2626;
+  --color-sidebar-danger-bg: #fef2f2;
+  --color-notify-badge: #dc2626;
+  --color-tooltip-bg: #0f172a;
   --color-tooltip-border: #1e293b;
-  /* white text on active/accent surfaces = existing --color-inverse */
 
   /* ── Sidebar: extra shadows ── */
   --shadow-sidebar-toggle: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -255,29 +257,29 @@ html {
   --shadow-sidebar-active: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 
   /* ── Sidebar: typography ── */
-  --text-sidebar-item: 14px;                         /* nav labels */
-  --text-sidebar-body: 13px;                         /* search input, user name */
-  --text-sidebar-caption: 11px;                      /* section label, badge, email */
-  --text-tab-label: 10px;                            /* mobile bottom-bar labels + count bubble */
+  --text-sidebar-item: 14px;
+  --text-sidebar-body: 13px;
+  --text-sidebar-caption: 11px;
+  --text-tab-label: 10px;
   --text-tooltip: 0.75rem;
   --text-tooltip-line-height: 1rem;
-  --text-brand-wordmark: 1.5rem;                     /* "SACP" next to the logo */
+  --text-brand-wordmark: 1.5rem;
   --text-brand-wordmark-line-height: 2rem;
 
   /* ── Navbar: colors ── */
   --color-navbar-bg: #ffffff;
   --color-navbar-border: #dbeafe;
-  --color-navbar-icon: #64748b;                      /* resting icon color */
-  --color-navbar-icon-hover: #1d4ed8;                /* icon color on hover */
-  --color-navbar-icon-hover-bg: #dbeafe;             /* round hover background behind icons */
+  --color-navbar-icon: #64748b;
+  --color-navbar-icon-hover: #1d4ed8;
+  --color-navbar-icon-hover-bg: #dbeafe;
   --color-navbar-search-bg: #f8fafc;
   --color-navbar-search-bg-focus: #ffffff;
   --color-navbar-search-border-focus: #3b82f6;
   --color-navbar-search-ring: #93c5fd;
   --color-navbar-search-text: #334155;
   --color-navbar-search-placeholder: #64748b;
-  --color-navbar-switch-bg: #f8fafc;                 /* light/dark pill track */
-  --color-navbar-switch-active-bg: #2563eb;          /* selected half of the pill */
+  --color-navbar-switch-bg: #f8fafc;
+  --color-navbar-switch-active-bg: #2563eb;
   --color-navbar-avatar-border: #dbeafe;
   --color-navbar-avatar-ring: rgba(59, 130, 246, 0.15);
   --color-navbar-avatar-hover-bg: #eff6ff;
@@ -293,20 +295,22 @@ html {
   --text-navbar-input-line-height: 1.25rem;
 
   /* ── Dashboard page header (Header.jsx) ── */
-  --color-dash-eyebrow: #1d4ed8;                     /* wrapper around date + welcome */
-  --color-dash-date: #60a5fa;
-  --color-dash-welcome: #0f172a;                     /* "Welcome Back," */
-  --color-dash-name: #1d4ed8;                        /* user name */
-  /* page title + subtitle reuse existing --color-primary-text / --color-secondary-text */
+  --color-dash-eyebrow: #1d4ed8;
+  --color-dash-welcome: #0f172a;
+  --color-dash-name: #1d4ed8;
+  --color-subText: #607694;
+  --color-role: #2461F5;
   --text-page-title: 1.875rem;
   --text-page-title-line-height: 2.25rem;
+  --text-role-sm: clamp(0.75rem, 0.75rem , 0.875rem);
   --text-welcome: 1.5rem;
+  --text-welcome-md: 1.6rem;
+  --text-welcome-lg:2rem;
   --text-welcome-line-height: 2rem;
-  --text-welcome-md: 2.25rem;
   --text-welcome-md-line-height: 2.5rem;
-  --text-dash-meta: 0.875rem;                        /* date line */
+  --text-dash-meta: 0.875rem;
   --text-dash-meta-line-height: 1.25rem;
-  --text-dash-sub: 0.75rem;                          /* subtitle under welcome */
+  --text-dash-sub: 0.75rem;
   --text-dash-sub-line-height: 1rem;
   --text-dash-sub-md: 0.875rem;
   --text-dash-sub-md-line-height: 1.25rem;
@@ -316,55 +320,120 @@ html {
   --color-scrollbar-thumb: #cbd5e1;
   --color-scrollbar-track: #f1f5f9;
 
-  /*main content*/
-
-  /*Stat Cards*/
-
-  --color-card-bg :;
-
-  /*EXtra NON Class Sizes*/
+  /* Extra non-class sizes */
   --text-xxs: 6px;
 
-  /*Text Colors And font sizes*/
-  --color-primary-text: #0f172a;
-  --color-secondary-text: #64748b;
   --color-primary-text-hover: #1d4ed8;
   --color-muted-text: #94a3b8;
+
+  /* Card */
+  --color-card-bg: #ffffff;
+  --color-card-border: #E2EAF4;
+
+  /* Action & Header Controls */
+  --color-action-primary-bg: #2563eb;
+  --color-action-primary-hover: #1d4ed8;
+  --color-action-primary-text: #ffffff;
+  --color-action-secondary-bg: #ffffff;
+  --color-action-secondary-hover: #f8fafc;
+  --color-action-secondary-text: #1d4ed8;
+  --color-action-secondary-border: #e2e8f0;
+  --color-header-pill-bg: #ffffff;
+  --color-header-pill-border: #e2e8f0;
+  --color-header-pill-text: #334155;
+  /*responsive declare*/
+  --breakpoint-responsive: 1250px;
 }
 
-.brand { font-family: 'Poppins', sans-serif; font-weight: 700;  letter-spacing: 0.05em;  }
-.brand .lam { font-family: 'Inter', sans-serif; }
+.brand {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.brand .lam {
+  font-family: "Inter", sans-serif;
+}
 
-/* Themed scrollbar for the dashboard main area (replaces the scrollbar-thumb-* /
-   scrollbar-track-* classes, which need a plugin). Colors come from tokens above. */
+/* Themed scrollbar for the dashboard main area */
 .scrollbar-themed {
   scrollbar-width: thin;
   scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
 }
-.scrollbar-themed::-webkit-scrollbar { width: 8px; height: 8px; }
-.scrollbar-themed::-webkit-scrollbar-track { background: var(--color-scrollbar-track); }
-.scrollbar-themed::-webkit-scrollbar-thumb { background: var(--color-scrollbar-thumb); border-radius: 9999px; }
-@layer components {
-  .stat-card-surface {
-    background-image: linear-gradient(to bottom right, #ffffff, #f8fafc);
-  }
+.scrollbar-themed::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-.dark .stat-card-surface {
-    background-image: linear-gradient(
-      to bottom right,
-      color-mix(in srgb, #37578b 40%, transparent),
-      color-mix(in srgb, #1e293b 50%, transparent),
-      color-mix(in srgb, #334155 70%, transparent)
-    );
+.scrollbar-themed::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+.scrollbar-themed::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-card-border bg-card-bg p-5 sm:p-6 shadow-xs hover:shadow-lg transition-all duration-300;
   }
-  /* .card{
-    @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-slate-50 to-slate-100/60 dark:from-slate-800/40 dark:via-slate-800/50 dark:to-slate-700/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
-  } */
 
-  .card{
-    @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-white to-white dark:from-slate-800/70 dark:via-slate-800/70 dark:to-slate-800/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
-  } 
+  .header-date-pill {
+    @apply inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-default;
+    background-color: var(--color-header-pill-bg);
+    border-color: var(--color-header-pill-border);
+    color: var(--color-header-pill-text);
+  }
 
+  .header-btn-outline {
+    @apply inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer;
+    background-color: var(--color-action-secondary-bg);
+    border-color: var(--color-action-secondary-border);
+    color: var(--color-action-secondary-text);
+  }
+
+  .header-btn-outline:hover {
+    background-color: var(--color-action-secondary-hover-bg);
+    border-color: var(--color-action-secondary-hover-border);
+    box-shadow: 0 6px 18px -4px rgb(37 99 235 / 0.28);
+  }
+
+  .header-btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer shadow-xs;
+    background-color: var(--color-action-primary-bg);
+    border-color: transparent;
+    color: var(--color-action-primary-text);
+  }
+
+  .header-btn-primary:hover {
+    background-color: var(--color-action-primary-hover);
+    border-color: var(--color-action-primary-hover-border);
+    box-shadow: 0 8px 22px -4px rgb(37 99 235 / 0.45);
+  }
+
+  .quick-action-primary {
+    @apply w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-xs;
+    background-color: var(--color-action-primary-bg);
+    border-color: transparent;
+    color: var(--color-action-primary-text);
+  }
+
+  .quick-action-primary:hover {
+    background-color: var(--color-action-primary-hover);
+    border-color: var(--color-action-primary-hover-border);
+    box-shadow: 0 8px 22px -4px rgb(37 99 235 / 0.45);
+  }
+
+  .quick-action-secondary {
+    @apply w-full flex items-center gap-3 rounded-xl border px-3.5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer;
+    background-color: var(--color-action-secondary-bg);
+    border-color: var(--color-action-secondary-border);
+    color: var(--color-action-secondary-text);
+  }
+
+  .quick-action-secondary:hover {
+    background-color: var(--color-action-secondary-hover-bg);
+    border-color: var(--color-action-secondary-hover-border);
+    box-shadow: 0 6px 18px -4px rgb(37 99 235 / 0.28);
+  }}
 
 .dark {
   --color-layout-bg: #0f1628;
@@ -380,9 +449,9 @@ html {
   --color-sidebar-text-muted: #94a3b8;
   --color-sidebar-text-active: #60a5fa;
   --color-sidebar-section: #3b82f6;
-  --color-brand-text-SAC : #f9f9fe;
-  --color-brand-text-P : rgb(94, 94, 241);
-  --color-brand-abbreviation : rgb(208, 208, 250);
+  --color-brand-text-SAC: #f9f9fe;
+  --color-brand-text-P: rgb(94, 94, 241);
+  --color-brand-abbreviation: rgb(208, 208, 250);
   --color-sidebar-search-bg: rgba(15, 23, 42, 0.9);
   --color-sidebar-search-focus: #0f172a;
   --color-sidebar-search-ring: rgba(59, 130, 246, 0.45);
@@ -416,18 +485,39 @@ html {
   --shadow-navbar: 4px 0 28px -4px rgba(2, 6, 23, 0.65);
   --shadow-navbar-icon-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.28);
 
+  /* Header dashboard */
   --color-dash-eyebrow: #cbd5e1;
   --color-dash-welcome: #ffffff;
   --color-dash-name: #2563eb;
+  --color-role: #8CB2FF;
+  --color-subText: #94a3b8;
 
+  /* Scroll Bar */
   --color-scrollbar-thumb: #334155;
   --color-scrollbar-track: #1e293b;
 
-  /*Text Colors And font sizes*/
+  /* Text Colors And font sizes */
   --color-primary-text: #f1f5f9;
   --color-secondary-text: #94a3b8;
   --color-muted-text: #64748b;
+
+  /* Card */
+  --color-card-bg: #0f1d36;
+  --color-card-border: #1e293b;
+
+  /* Action & Header Controls (dark) */
+  --color-action-primary-bg: #2563eb;
+  --color-action-primary-hover: #1d4ed8;
+  --color-action-primary-text: #ffffff;
+  --color-action-secondary-bg: #142137;
+  --color-action-secondary-hover: #1a2c48;
+  --color-action-secondary-text: #60a5fa;
+  --color-action-secondary-border: #2a3d59;
+  --color-header-pill-bg: #142137;
+  --color-header-pill-border: #2a3d59;
+  --color-header-pill-text: #cbd5e1;
 }
+
 @keyframes badge-breathe {
   0%, 100% {
     transform: scale(1);
@@ -466,25 +556,24 @@ html {
 }
 
 @layer base {
-  /*Default Theme*/
+  /* Default Theme */
   .app {
-    padding: 0px;
-    margin: 0px;
+    padding: 0;
+    margin: 0;
     box-sizing: border-box;
     font-size: 1rem;
     color: var(--color-body-text);
     background-color: var(--color-page-background);
-    font-family: "sans-serif", Poppins;
+    font-family: "Poppins", "Inter", sans-serif;
   }
 
-  /*Headings*/
-
+  /* Headings */
   .main-heading {
-    @apply text-main-heading md:text-main-heading-md lg:text-main-heading-lg; /*36px*/
+    @apply text-main-heading md:text-main-heading-md lg:text-main-heading-lg;
     color: var(--color-heading);
   }
   .main-heading-2 {
-    @apply text-main-heading-2 md:text-main-heading-2-md font-bold  font-heading;
+    @apply text-main-heading-2 md:text-main-heading-2-md font-bold font-heading;
     color: var(--color-heading);
   }
 
@@ -502,7 +591,7 @@ html {
   }
 
   .form-button {
-    @apply bg-bg-form-button text-inverse py-2 rounded-lg text-lg  text-center font-medium shadow-lg hover:bg-bg-form-button-hover transition-all transform active:scale-95 cursor-pointer flex justify-center items-center gap-1;
+    @apply bg-bg-form-button text-inverse py-2 rounded-lg text-lg text-center font-medium shadow-lg hover:bg-bg-form-button-hover transition-all transform active:scale-95 cursor-pointer flex justify-center items-center gap-1;
   }
   .label {
     @apply text-sm font-semibold text-field-label;
@@ -511,13 +600,6 @@ html {
     @apply w-full text-sm px-4 py-3 rounded-lg border focus:border-2 border-field-border bg-field-bg/30 focus:outline-none focus:border-field-border-focus focus:bg-field-bg-focus resize-none transition-all;
   }
   .password-icon {
-    @apply absolute right-3  h-full flex justify-center items-center  bg-field-bg/30 hover:cursor-pointer;
-  }
-  .landing-page {
-    /**/
+    @apply absolute right-3 h-full flex justify-center items-center bg-field-bg/30 hover:cursor-pointer;
   }
 }
-
-/* ⬇ Your original commented-out legacy block (theme-* classes, media queries)
-   was left out of this file. Paste it back here from your old index.css if you
-   want to keep it. It is all comments, so nothing depends on it. */

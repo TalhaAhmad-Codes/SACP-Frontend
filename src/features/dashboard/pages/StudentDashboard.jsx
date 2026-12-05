@@ -1,9 +1,9 @@
 // StudentDashboard.jsx
-import MainSection from "../../../shared/components/Dashboard/MainSection";
+import MainSection from "../components/MainSection";
 import StatCardData from "../data/StatCardData";
 
 const StudentDashboard = ({ role , cardData}) => {
-  const user = { name: "Alex Morgan" };
+  const user = { name: "Alex Morgan", subText:"Your messages, reminders and conversations in one place." };
   const resolvedCards = cardData || StatCardData().student;
 
   return (

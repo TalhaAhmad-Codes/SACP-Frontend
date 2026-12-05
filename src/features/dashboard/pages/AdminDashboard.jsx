@@ -1,9 +1,9 @@
 // AdminDashboard.jsx
-import MainSection from "../../../shared/components/Dashboard/MainSection";
+import MainSection from "../components/MainSection";
 import StatCardData from "../data/StatCardData";
 
 const AdminDashboard = ({ role, cardData }) => {
-  const user = { name: "Alex Morgan" };
+  const user = { name: "Alex Morgan", subText:"Your institution's communication, at a glance." };
   const resolvedCards = cardData || StatCardData().admin;
 
   return (

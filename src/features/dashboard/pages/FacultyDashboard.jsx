@@ -1,9 +1,9 @@
 // FacultyDashboard.jsx
-import MainSection from "../../../shared/components/Dashboard/MainSection";
+import MainSection from "../components/MainSection";
 import StatCardData from "../data/StatCardData";
 
 const FacultyDashboard = ({ role, cardData }) => {
-  const user = { name: "Alex Morgan" };
+  const user = { name: "Alex Morgan", subText:"A clear view of your students and communication."};
   const resolvedCards = cardData || StatCardData().faculty;
 
   return (
