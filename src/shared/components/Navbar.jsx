@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import logoImg from "@assets/sacp-logo-full.png";
+import logoImg from "@assets/sacp-new-logo-full.png";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);

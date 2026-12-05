@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 html {
   scroll-behavior: smooth;
@@ -28,48 +29,157 @@ html {
   pointer-events: none;
 }
 
+/* Plain CSS variables read from JS (canvas can't use Tailwind classes).
+   Kept in :root so they are always emitted, even though no utility uses them. */
+:root {
+  --dotgrid-base: #dad7e2;
+  --dotgrid-active: #522a11;
+}
+
+/* Tailwind CSS v4 directive; suppress generic at-rule linting for this block. */
+/* stylelint-disable at-rule-no-unknown */
 @theme {
+  /* Primary & Secondary Text Tokens (defined first) */
+  --color-primary-text: #0f172a;
+  --color-secondary-text: #64748b;
+
+  /* Fonts */
+  --font-poppins: "Poppins", sans-serif;
+
+  /* ════════════════════════════════════════════════════════════════
+     LANDING PAGE + LOGIN / SIGNUP  (values == the colors that were
+     previously hard-coded in the components, so the design is unchanged)
+     ════════════════════════════════════════════════════════════════ */
+
+  /* ── Headings ── */
+  --color-heading: #0b1c30;            /* primary heading  → text-heading */
+  --color-heading-secondary: #1e293b;  /* card / sub heading → text-heading-secondary */
+
+  /* ── Body text ── */
+  --color-body-text: #434655;          /* paragraphs → text-body-text */
+  --color-body-muted: #737686;         /* small captions → text-body-muted */
+  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
+  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
+
+  /* ── Brand ── */
+  --color-brand: #004ac6;              /* landing primary blue → bg-brand / text-brand */
+  --color-brand-hover: #003ea8;
+  --color-brand-soft: #dce9ff;         /* hero badge background */
+  --color-brand-tint: #e5eeff;         /* inactive architecture icon box */
+  --color-brand-tint-border: #c3d9ff;  /* architecture borders + connectors */
+  --color-border-muted: #c3c6d7;       /* badge / tag outlines */
+  --color-accent-soft: #eff6ff;        /* active mobile link + small badges */
+  /* (existing) --color-main-brand #2563eb is used for active nav link, badges, link hover */
+
+  /* ── UI neutrals (navbar, auth) ── */
+  --color-ui-text: #4b5563;
+  --color-ui-text-strong: #111827;
+  --color-ui-text-muted: #6b7280;
+  --color-ui-border: #f3f4f6;
+  --color-ui-border-strong: #e5e7eb;
+  --color-ui-hover: #f3f4f6;
+  --color-ui-hover-soft: #f9fafb;
+  --color-icon-gray: #808080;          /* password eye icon */
+
+  /* ── Cards ── */
+  --color-card-border-soft: #f1f5f9;   /* team cards */
+
+  /* ── Dark surfaces ── */
+  --color-surface-dark: #1a2a3a;       /* stats strip, tech card, url bar */
+  --color-panel-dark: #0f1e2e;         /* mock dashboard + code window */
+  --color-panel-dark-raised: #162030;  /* mock dashboard cards */
+  --color-browser-chrome: #213145;     /* fake browser top bar */
+  --color-stats-label: #93adc8;
+  --color-trend-up: #34d399;
+
+  /* ── Window dots + code syntax ── */
+  --color-dot-red: #ff5f57;
+  --color-dot-yellow: #ffbd2e;
+  --color-dot-green: #28ca41;
+  --color-code-keyword: #7dd3fc;
+  --color-code-type: #fde047;
+  --color-code-fn: #86efac;
+  --color-code-flow: #f9a8d4;
+
+  /* ── Footer ── */
+  --color-footer-bg: #0b1b2d;
+  --color-footer-text: #9ca3af;
+  --color-footer-link: #d1d5db;
+  --color-footer-border: #374151;
+  --color-footer-border-hover: #4b5563;
+  --color-footer-hover: #1f2937;
+
+  /* ── About: banner ── */
+  --color-banner-bg: #114374;
+  --color-banner-eyebrow: #bfdbfe;
+  --color-banner-dot: #93c5fd;
+  --color-banner-text: #dbeafe;
+
+  /* ── About: platform section ── */
+  --color-platform-bg: #031530;
+  --color-platform-card: #0a2246;
+  --color-platform-border: #1e293b;
+  --color-platform-heading: #f1f5f9;
+  --color-platform-text: #94a3b8;
+  --color-platform-quote: #cbd5e1;
+  --color-platform-ink: #475569;
+
+  /* ── Auth: glass card, role tabs, form fields ── */
+  --color-glass: #ffffff;              /* used with opacity: bg-glass/10 */
+  --color-tab-active: #000000;
+  --color-field-label: #52525b;
+  --color-field-border: #d1d5db;
+  --color-field-border-focus: #3b82f6;
+  --color-field-bg: #f9fafb;
+  --color-field-bg-focus: #ffffff;
+
+  /* ── Fonts ── */
+  --font-display: "Newsreader", serif;
+  --font-code: "JetBrains Mono", monospace;
+
+  /* ════════════════════════════════════════════════════════════════
+     EXISTING TOKENS (unchanged)
+     ════════════════════════════════════════════════════════════════ */
+
+  /* landing page & signup page */
   --color-bg-button-hover: #003ea8;
   --color-bg-form-button-hover: #1d4ed8;
   --color-bg-card: #fff;
   --color-bg-form: #fff;
   --color-bg-nav: #fff;
-  --color-secondary-background: #1a2a3a;
   --color-bg-features: #f8f9ff;
   --color-bg-footer: #213145;
   --color-bg-form-button: #0066fe;
   --color-bg-button: #004ac6;
   --color-bg-hover-button: #003ea8;
   --color-bg-shadow-button: #004ac6;
-  /* main hedaing */
 
+  /* main heading */
   --text-main-heading: 40px;
   --text-main-heading-md: 60px;
   --text-main-heading-lg: 68px;
-  /* main hedaing 2*/
+
+  /* main heading 2 */
   --text-main-heading-2: 32px;
   --text-main-heading-2-md: 44px;
   --font-heading: Inter;
-  --color-heading: #0b1c30;
 
-  /*for role box admin, faculty, student*/
+  /* for role box admin, faculty, student */
   --color-role-box: #eff4ff;
   --color-role-box-border: #c4c6cf;
 
   /* widths */
-
   --text-form-box-width: 600px;
 
-  /* --color-Page-background: #F8FAFC;
- --color-Login-Heading: #0B1C30;
- --color-Login-Text: #43474E;
- --color-Login-Button: #1A365D;
- --color-Login-Forgot-Password: #0061A5;
+  --color-Page-background: #F8FAFC;
+  --color-Login-Heading: #0B1C30;
+  --color-Login-Text: #43474E;
+  --color-Login-Button: #1A365D;
+  --color-Login-Forgot-Password: #0061A5;
   --color-Login-Register-Link: #0061A5;
---color-input-border: #C4C6CF;
+  --color-input-border: #C4C6CF;
 
-
-    --color-button-background: #004ac6;
+  --color-button-background: #004ac6;
 
   --color-main-brand: #2563eb;
   --color-hover-state: #1d4ed8;
@@ -83,52 +193,394 @@ html {
   --color-input-background: #f1f5f9;
   --color-border-surface: #e2e8f0;
 
-  --color-active: #16a34a; 
-  --color-warning: #d97706; 
-  --color-critical: #dc2626; 
-  --color-inactive: #6b7280; 
+  --color-active: #16a34a;
+  --color-warning: #d97706;
+  --color-critical: #dc2626;
+  --color-inactive: #6b7280;
 
   --color-text-heading: #0f172a;
   --color-text-body: #334155;
   --color-text-label: #64748b;
   --color-text-placeholder: #94a3b8;
 
-*/
+  /* Dashboard */
+  --color-layout-bg: #f8fafc;
+
+  /* Dashboard Sidebar */
+  --color-sidebar-bg: #ffffff;
+  --color-sidebar-surface: #eff6ff;       /* soft blue-50 wash */
+  --color-sidebar-hover: #dbeafe;         /* blue-100 hover fill */
+  --color-sidebar-active: #2563eb;        /* royal blue-600 primary */
+  --color-sidebar-active-soft: #eff6ff;   /* blue-50 active pill */
+  --color-sidebar-border: #dbeafe;        /* subtle blue-100 hairline border */
+
+  /* Sidebar Typography & Icons */
+  --color-sidebar-text: #334155;          /* slate-700 */
+  --color-sidebar-text-muted: #64748b;    /* slate-500 */
+  --color-sidebar-text-active: #1d4ed8;   /* blue-700 */
+  --color-sidebar-section: #60a5fa;       /* blue-400 section label */
+  --color-brand-text-SAC: #1D1E56;
+  --color-brand-text-P: #1D1E56;
+  --color-brand-abbreviation: #1D1E56;
+
+  /* Search Input */
+  --color-sidebar-search-bg: #f8fafc;
+  --color-sidebar-search-focus: #ffffff;
+  --color-sidebar-search-ring: #93c5fd;   /* blue-300 focus ring */
+
+  /* Shadows */
+  --shadow-sidebar: 4px 0 24px -4px rgba(37, 99, 235, 0.06);
+  --shadow-sidebar-item-hover: 0 2px 8px -2px rgba(37, 99, 235, 0.14);
+  --shadow-sidebar-tooltip: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+
+  /* ════════════════════════════════════════════════════════════════
+     DASHBOARD — ADDITIONS  (sidebar · navbar · page header · layout)
+     ════════════════════════════════════════════════════════════════ */
+
+  /* ── Sidebar: extra colors ── */
+  --color-overlay: #020617;
+  --color-sidebar-active-ring: rgba(191, 219, 254, 0.8);
+  --color-sidebar-border-hover: #93c5fd;
+  --color-sidebar-toggle-hover-border: #60a5fa;
+  --color-sidebar-search-border-focus: #3b82f6;
+  --color-sidebar-avatar-ring: rgba(59, 130, 246, 0.15);
+  --color-sidebar-danger: #dc2626;
+  --color-sidebar-danger-hover: #dc2626;
+  --color-sidebar-danger-bg: #fef2f2;
+  --color-notify-badge: #dc2626;
+  --color-tooltip-bg: #0f172a;
+  --color-tooltip-border: #1e293b;
+
+  /* ── Sidebar: extra shadows ── */
+  --shadow-sidebar-toggle: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-sidebar-toggle-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-sidebar-active: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+  /* ── Sidebar: typography ── */
+  --text-sidebar-item: 14px;
+  --text-sidebar-body: 13px;
+  --text-sidebar-caption: 11px;
+  --text-tab-label: 10px;
+  --text-tooltip: 0.75rem;
+  --text-tooltip-line-height: 1rem;
+  --text-brand-wordmark: 1.5rem;
+  --text-brand-wordmark-line-height: 2rem;
+
+  /* ── Navbar: colors ── */
+  --color-navbar-bg: #ffffff;
+  --color-navbar-border: #dbeafe;
+  --color-navbar-icon: #64748b;
+  --color-navbar-icon-hover: #1d4ed8;
+  --color-navbar-icon-hover-bg: #dbeafe;
+  --color-navbar-search-bg: #f8fafc;
+  --color-navbar-search-bg-focus: #ffffff;
+  --color-navbar-search-border-focus: #3b82f6;
+  --color-navbar-search-ring: #93c5fd;
+  --color-navbar-search-text: #334155;
+  --color-navbar-search-placeholder: #64748b;
+  --color-navbar-switch-bg: #f8fafc;
+  --color-navbar-switch-active-bg: #2563eb;
+  --color-navbar-avatar-border: #dbeafe;
+  --color-navbar-avatar-ring: rgba(59, 130, 246, 0.15);
+  --color-navbar-avatar-hover-bg: #eff6ff;
+
+  /* ── Navbar: shadows ── */
+  --shadow-navbar: 4px 0 24px -4px rgba(37, 99, 235, 0.06);
+  --shadow-navbar-icon-hover: 0 2px 8px -2px rgba(37, 99, 235, 0.14);
+  --shadow-navbar-switch: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  --shadow-navbar-switch-active: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+  /* ── Navbar: typography ── */
+  --text-navbar-input: 0.875rem;
+  --text-navbar-input-line-height: 1.25rem;
+
+  /* ── Dashboard page header (Header.jsx) ── */
+  --color-dash-eyebrow: #1d4ed8;
+  --color-dash-welcome: #0f172a;
+  --color-dash-name: #1d4ed8;
+  --color-subText: #607694;
+  --color-role: #2461F5;
+  --text-page-title: 1.875rem;
+  --text-page-title-line-height: 2.25rem;
+  --text-role-sm: clamp(0.75rem, 0.75rem , 0.875rem);
+  --text-welcome: 1.5rem;
+  --text-welcome-md: 1.6rem;
+  --text-welcome-lg:2rem;
+  --text-welcome-line-height: 2rem;
+  --text-welcome-md-line-height: 2.5rem;
+  --text-dash-meta: 0.875rem;
+  --text-dash-meta-line-height: 1.25rem;
+  --text-dash-sub: 0.75rem;
+  --text-dash-sub-line-height: 1rem;
+  --text-dash-sub-md: 0.875rem;
+  --text-dash-sub-md-line-height: 1.25rem;
+  --font-dash-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* ── Layout: scrollbar of the main content area ── */
+  --color-scrollbar-thumb: #cbd5e1;
+  --color-scrollbar-track: #f1f5f9;
+
+  /* Extra non-class sizes */
+  --text-xxs: 6px;
+
+  --color-primary-text-hover: #1d4ed8;
+  --color-muted-text: #94a3b8;
+
+  /* Card */
+  --color-card-bg: #ffffff;
+  --color-card-border: #E2EAF4;
+
+  /* Action & Header Controls */
+  --color-action-primary-bg: #2563eb;
+  --color-action-primary-hover: #1d4ed8;
+  --color-action-primary-text: #ffffff;
+  --color-action-secondary-bg: #ffffff;
+  --color-action-secondary-hover: #f8fafc;
+  --color-action-secondary-text: #1d4ed8;
+  --color-action-secondary-border: #e2e8f0;
+  --color-header-pill-bg: #ffffff;
+  --color-header-pill-border: #e2e8f0;
+  --color-header-pill-text: #334155;
+  /*responsive declare*/
+  --breakpoint-responsive: 1250px;
+}
+
+.brand {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.brand .lam {
+  font-family: "Inter", sans-serif;
+}
+
+/* Themed scrollbar for the dashboard main area */
+.scrollbar-themed {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
+.scrollbar-themed::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-themed::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+.scrollbar-themed::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-card-border bg-card-bg p-5 sm:p-6 shadow-xs hover:shadow-lg transition-all duration-300;
+  }
+
+  .header-date-pill {
+    @apply inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-default;
+    background-color: var(--color-header-pill-bg);
+    border-color: var(--color-header-pill-border);
+    color: var(--color-header-pill-text);
+  }
+
+  .header-btn-outline {
+    @apply inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer;
+    background-color: var(--color-action-secondary-bg);
+    border-color: var(--color-action-secondary-border);
+    color: var(--color-action-secondary-text);
+  }
+
+  .header-btn-outline:hover {
+    background-color: var(--color-action-secondary-hover-bg);
+    border-color: var(--color-action-secondary-hover-border);
+    box-shadow: 0 6px 18px -4px rgb(37 99 235 / 0.28);
+  }
+
+  .header-btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer shadow-xs;
+    background-color: var(--color-action-primary-bg);
+    border-color: transparent;
+    color: var(--color-action-primary-text);
+  }
+
+  .header-btn-primary:hover {
+    background-color: var(--color-action-primary-hover);
+    border-color: var(--color-action-primary-hover-border);
+    box-shadow: 0 8px 22px -4px rgb(37 99 235 / 0.45);
+  }
+
+  .quick-action-primary {
+    @apply w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-xs;
+    background-color: var(--color-action-primary-bg);
+    border-color: transparent;
+    color: var(--color-action-primary-text);
+  }
+
+  .quick-action-primary:hover {
+    background-color: var(--color-action-primary-hover);
+    border-color: var(--color-action-primary-hover-border);
+    box-shadow: 0 8px 22px -4px rgb(37 99 235 / 0.45);
+  }
+
+  .quick-action-secondary {
+    @apply w-full flex items-center gap-3 rounded-xl border px-3.5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer;
+    background-color: var(--color-action-secondary-bg);
+    border-color: var(--color-action-secondary-border);
+    color: var(--color-action-secondary-text);
+  }
+
+  .quick-action-secondary:hover {
+    background-color: var(--color-action-secondary-hover-bg);
+    border-color: var(--color-action-secondary-hover-border);
+    box-shadow: 0 6px 18px -4px rgb(37 99 235 / 0.28);
+  }}
+
+.dark {
+  --color-layout-bg: #0f1628;
+
+  --color-sidebar-bg: #090d16;
+  --color-sidebar-surface: rgba(37, 99, 235, 0.12);
+  --color-sidebar-hover: rgba(59, 130, 246, 0.16);
+  --color-sidebar-active: #3b82f6;
+  --color-sidebar-active-soft: rgba(59, 130, 246, 0.2);
+  --color-sidebar-border: rgba(59, 130, 246, 0.18);
+
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-text-muted: #94a3b8;
+  --color-sidebar-text-active: #60a5fa;
+  --color-sidebar-section: #3b82f6;
+  --color-brand-text-SAC: #f9f9fe;
+  --color-brand-text-P: rgb(94, 94, 241);
+  --color-brand-abbreviation: rgb(208, 208, 250);
+  --color-sidebar-search-bg: rgba(15, 23, 42, 0.9);
+  --color-sidebar-search-focus: #0f172a;
+  --color-sidebar-search-ring: rgba(59, 130, 246, 0.45);
+
+  --shadow-sidebar: 4px 0 28px -4px rgba(2, 6, 23, 0.65);
+  --shadow-sidebar-item-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.28);
+  --shadow-sidebar-tooltip: 0 12px 28px -6px rgba(0, 0, 0, 0.65);
+
+  /* ── Dashboard additions (dark) ── */
+  --color-sidebar-active-ring: rgba(59, 130, 246, 0.3);
+  --color-sidebar-danger: #b91c1c;
+  --color-sidebar-danger-hover: #f87171;
+  --color-sidebar-danger-bg: rgba(69, 10, 10, 0.45);
+  --color-tooltip-bg: #172554;
+  --color-tooltip-border: rgba(30, 64, 175, 0.6);
+
+  --color-navbar-bg: #090d16;
+  --color-navbar-border: rgba(59, 130, 246, 0.18);
+  --color-navbar-icon: #94a3b8;
+  --color-navbar-icon-hover: #60a5fa;
+  --color-navbar-icon-hover-bg: rgba(59, 130, 246, 0.16);
+  --color-navbar-search-bg: rgba(15, 23, 42, 0.9);
+  --color-navbar-search-bg-focus: #0f172a;
+  --color-navbar-search-ring: rgba(59, 130, 246, 0.45);
+  --color-navbar-search-text: #cbd5e1;
+  --color-navbar-search-placeholder: #94a3b8;
+  --color-navbar-switch-bg: rgba(15, 23, 42, 0.9);
+  --color-navbar-switch-active-bg: #3b82f6;
+  --color-navbar-avatar-border: rgba(59, 130, 246, 0.18);
+  --color-navbar-avatar-hover-bg: rgba(37, 99, 235, 0.12);
+  --shadow-navbar: 4px 0 28px -4px rgba(2, 6, 23, 0.65);
+  --shadow-navbar-icon-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.28);
+
+  /* Header dashboard */
+  --color-dash-eyebrow: #cbd5e1;
+  --color-dash-welcome: #ffffff;
+  --color-dash-name: #2563eb;
+  --color-role: #8CB2FF;
+  --color-subText: #94a3b8;
+
+  /* Scroll Bar */
+  --color-scrollbar-thumb: #334155;
+  --color-scrollbar-track: #1e293b;
+
+  /* Text Colors And font sizes */
+  --color-primary-text: #f1f5f9;
+  --color-secondary-text: #94a3b8;
+  --color-muted-text: #64748b;
+
+  /* Card */
+  --color-card-bg: #0f1d36;
+  --color-card-border: #1e293b;
+
+  /* Action & Header Controls (dark) */
+  --color-action-primary-bg: #2563eb;
+  --color-action-primary-hover: #1d4ed8;
+  --color-action-primary-text: #ffffff;
+  --color-action-secondary-bg: #142137;
+  --color-action-secondary-hover: #1a2c48;
+  --color-action-secondary-text: #60a5fa;
+  --color-action-secondary-border: #2a3d59;
+  --color-header-pill-bg: #142137;
+  --color-header-pill-border: #2a3d59;
+  --color-header-pill-text: #cbd5e1;
+}
+
+@keyframes badge-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes bell-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+@utility animate-badge-breathe {
+  animation: badge-breathe 2.4s ease-in-out infinite;
+}
+
+@utility animate-bell-wiggle {
+  animation: bell-wiggle 0.6s ease-in-out;
 }
 
 @layer base {
-  /*Default Theme*/
+  /* Default Theme */
   .app {
-    padding: 0px;
-    margin: 0px;
+    padding: 0;
+    margin: 0;
     box-sizing: border-box;
     font-size: 1rem;
-    color: #434655;
-    background-color: #f8fafc;
-    font-family: "sans-serif", Poppins;
+    color: var(--color-body-text);
+    background-color: var(--color-page-background);
+    font-family: "Poppins", "Inter", sans-serif;
   }
 
-  /*Headings*/
-
+  /* Headings */
   .main-heading {
-    @apply text-main-heading md:text-main-heading-md lg:text-main-heading-lg; /*36px*/
-    color: #0b1c30;
+    @apply text-main-heading md:text-main-heading-md lg:text-main-heading-lg;
+    color: var(--color-heading);
   }
   .main-heading-2 {
-    @apply text-main-heading-2 md:text-main-heading-2-md font-bold  font-heading;
-
-    /* font-size: 2.7rem;36px */
-    color: #0b1c30;
+    @apply text-main-heading-2 md:text-main-heading-2-md font-bold font-heading;
+    color: var(--color-heading);
   }
 
-  /* The following commented style caused some buttons to function inappropriately on clicks */
-  /* .button {
-    @apply bg-bg-button hover:bg-bg-button-hover text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-bg-shadow-button/25 active:scale-1;
-  } */
   .button {
     @apply bg-bg-button
     hover:bg-bg-button-hover
-    text-white
+    text-inverse
     font-semibold
     px-7 py-3.5
     rounded-full
@@ -139,253 +591,15 @@ html {
   }
 
   .form-button {
-    @apply bg-bg-form-button text-white py-2 rounded-lg text-lg  text-center font-medium shadow-lg hover:bg-blue-700 transition-all transform active:scale-95 cursor-pointer flex justify-center items-center gap-1;
+    @apply bg-bg-form-button text-inverse py-2 rounded-lg text-lg text-center font-medium shadow-lg hover:bg-bg-form-button-hover transition-all transform active:scale-95 cursor-pointer flex justify-center items-center gap-1;
   }
   .label {
-    @apply text-sm font-semibold text-zinc-600;
+    @apply text-sm font-semibold text-field-label;
   }
   .form-field {
-    @apply w-full text-sm px-4 py-3 rounded-lg border focus:border-2 border-gray-300 bg-gray-50/30 focus:outline-none focus:border-blue-500 focus:bg-white resize-none transition-all;
+    @apply w-full text-sm px-4 py-3 rounded-lg border focus:border-2 border-field-border bg-field-bg/30 focus:outline-none focus:border-field-border-focus focus:bg-field-bg-focus resize-none transition-all;
   }
   .password-icon {
-    @apply absolute right-3  h-full flex justify-center items-center  bg-gray-50/30 hover:cursor-pointer;
-  }
-  .landing-page {
-    /**/
-  }
-
-  /*
-
-  .theme-h1 {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: 600;
-  }
-
-  .theme-h2 {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: 500;
-  }
-
-  .theme-h3 {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: 400;
-  }*/
-}
-/*
-@layer components {
-  1. Font & spacing (Fixed em units to rem) */
-/*
-  .theme-form-title{
-    font-size: 3rem;
-    font-weight: bold;
-  }
-  .theme-title {
-    font-size: 1.5rem; 
-    font-weight: bold;
-  }
-
-  .theme-section-title {
-    font-size: 1.125rem; 
-    font-weight: bold;
-  }
-
-  .theme-card-title {
-    font-size: 1rem; 
-    font-weight: 600;
-  }
-
-  .theme-body-heading {
-    font-size: 0.875rem; 
-    font-weight: 600;
-  }
-
-  .theme-body-text {
-    font-size: 0.75rem;
-    font-weight: 400;
-  }
-
-  .theme-label-text {
-    font-size: 0.6875rem; 
-    font-weight: 500;
-  }
-
-  .theme-badge-text {
-    font-size: 0.625rem; 
-    font-weight: 500;
-  }
-
-  .theme-page-layout {
-    @apply p-6;
-  }
-
-  .theme-section-stack {
-    @apply space-y-6;
-  }
-
-  .theme-card-stack {
-    @apply space-y-4;
-  }
-
-  .theme-form-stack {
-    @apply space-y-3;
-  }
-
-  /* Inline gaps 
-  .theme-inline-gap-2 {
-    @apply flex items-center gap-2;
-  }
-
-  .theme-inline-gap-3 {
-    @apply flex items-center gap-3;
-  }
-
-  /* Table cell padding 
-  .theme-table-custom-cell {
-    @apply px-4 py-3;
-  }
-
-  /* 2. Sidebar Layout */ /*
-  .theme-sidebar-open {
-    @apply w-64 bg-white border-r border-slate-200 transition-all duration-300 ease-in-out;
-  }
-
-  .theme-sidebar-collapsed {
-    @apply w-16 bg-white border-r border-slate-200 transition-all duration-300 ease-in-out;
-  }
-
-  .theme-sidebar-item-active {
-    @apply bg-blue-50 text-blue-600 border-blue-100 transition duration-300 ease-in-out;
-  }
-
-  .theme-sidebar-item-inactive {
-    @apply text-slate-500 hover:bg-slate-50 transition duration-300 ease-in-out;
-  }
-
-  .theme-sidebar-icon {
-    @apply w-5 h-5;
-  }
-
-  /* 3. Badges (Fixed Tailind v4 unknown utility compilation issue) */ /*
-  .theme-badge,
-  .theme-badge-active,
-  .theme-badge-warning,
-  .theme-badge-critical,
-  .theme-badge-info,
-  .theme-badge-inactive {
-    @apply text-xs px-2.5 py-0.5 rounded-full border font-medium inline-flex items-center justify-center;
-  }
-
-  /* Badge Variants */ /*
-  .theme-badge-active {
-    @apply bg-green-100 text-green-700 border-green-200;
-  }
-
-  .theme-badge-warning {
-    @apply bg-amber-100 text-amber-700 border-amber-200;
-  }
-
-  .theme-badge-critical {
-    @apply bg-red-100 text-red-700 border-red-200;
-  }
-
-  .theme-badge-info {
-    @apply bg-blue-100 text-blue-700 border-blue-200;
-  }
-
-  .theme-badge-inactive {
-    @apply bg-slate-100 text-slate-500 border-slate-200;
-  }
-
-  /* 4. Table Style */ /*
-  .theme-table-header {
-    @apply bg-slate-50 text-slate-500 text-xs uppercase tracking-wider;
-  }
-
-  .theme-table-row {
-    @apply bg-white hover:bg-slate-50 transition-colors duration-150;
-  }
-
-  .theme-table-divider {
-    @apply divide-y divide-slate-100;
-  }
-
-  .theme-table-cell {
-    @apply px-4 py-3 text-sm;
-  }
-
-  /* 5. Notifications */ /*
-  .theme-notification-urgent {
-    @apply bg-red-100 text-red-700;
-  }
-
-  .theme-notification-high {
-    @apply bg-amber-100 text-amber-700;
-  }
-
-  .theme-notification-medium {
-    @apply bg-blue-100 text-blue-700;
-  }
-
-  .theme-notification-low {
-    @apply bg-slate-100 text-slate-500;
-  }
-
-  /* 6. Shadows */ /*
-  .theme-shadow-card {
-    @apply shadow-sm;
-  }
-
-  .theme-shadow-modal {
-    @apply shadow-xl;
-  }
-
-  .theme-shadow-dropdown {
-    @apply shadow-lg;
-  }
-
-  .theme-shadow-button {
-    @apply shadow-sm;
-  }
-
-  /* 7. Border Radius */ /*
-  .theme-radius-button,
-  .theme-radius-input {
-    @apply rounded-xl; 
-  }
-/*
-  .theme-radius-card {
-    @apply rounded-2xl; 
-  }
-/*
-  .theme-radius-badge,
-  .theme-radius-avatar {
-    @apply rounded-full;
-  }
-
-  .theme-radius-icon-box {
-    @apply rounded-xl;
-  }
-}
-
-@media (max-height: 900px) {
-  .image2 {
-    min-height: 100%;
-  }
-}*/
-
-/* Hide the illustration when the viewport height is 600px or less */
-@media (max-height: 600px) {
-  .login-sidebar-image {
-    display: none !important;
-  }
-
-  .display-full {
-    width: 100%;
-  }
-  .display-grid {
-    grid-template-columns: 1fr;
-  }
-  .Login-Form-Container {
-    padding: 1.25rem; /* Changed 20em to a standard spacing container */
+    @apply absolute right-3 h-full flex justify-center items-center bg-field-bg/30 hover:cursor-pointer;
   }
 }

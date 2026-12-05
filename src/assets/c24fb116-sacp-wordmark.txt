@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="title desc">
+  <title id="title">SACP wordmark</title>
+  <desc id="desc">SACP — Smart Academic Communication Platform.</desc>
+  <text x="360" y="125" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="112" font-weight="750" letter-spacing="7" fill="#172554">SACP</text>
+  <text x="360" y="176" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="23" font-weight="500" letter-spacing="1.6" fill="#16A6A1">SMART ACADEMIC COMMUNICATION PLATFORM</text>
+</svg>
