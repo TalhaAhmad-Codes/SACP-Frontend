@@ -12,7 +12,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 
-export default function StatCardData() {
+export default function Stat_Card_Data() {
   return {
     admin: [
       {
