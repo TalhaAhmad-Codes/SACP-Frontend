@@ -4,7 +4,7 @@ import { FadeUp } from "@shared/components/FadeUp";
 
 const StatsSection = memo(function StatsSection() {
   return (
-    <section className="bg-[#1a2a3a] py-10 px-4 md:px-6">
+    <section className="bg-secondary-background py-10 px-4 md:px-6">
       <div className="max-w-300 mx-auto">
         <FadeUp>
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">

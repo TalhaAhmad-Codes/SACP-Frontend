@@ -1,6 +1,8 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import DashboardNavbar from "./shared/components/DashboardNavbar";
+import StatsSection from "./features/dashboard/components/adminDashboard/stats";
+import AiMessageGraph from "./features/dashboard/components/adminDashboard/AImessageAnalysisGraph.jsx";
 
 const HomePage = lazy(() => import("@features/landing-page/pages/HomePage"));
 const AboutPage = lazy(() => import("@features/landing-page/pages/AboutPage"));
@@ -21,6 +23,8 @@ const App = () => {
           }
         >
           <Routes>
+            <Route path="/admin" element={<StatsSection/>}/>
+            <Route path="/aimessage" element={<AiMessageGraph/>} />
             <Route path="/dashboard" element={<DashboardNavbar/>} />
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
