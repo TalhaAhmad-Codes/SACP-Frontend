@@ -31,7 +31,7 @@ const RoleLayoutWrapper = ({ theme, setTheme }) => {
   const normalizedRole = role?.toLowerCase();
 
   if (!VALID_ROLES.includes(normalizedRole)) {
-    return <Navigate to="/admin" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   return (
@@ -65,7 +65,7 @@ const App = () => {
   }, [theme]);
 
   return (
-    <div className={`app max-w-screen ${theme === "dark" ? "dark" : ""}`}>
+    <div className={`app w-full max-w-full overflow-x-hidden ${theme === "dark" ? "dark" : ""}`}>
       <BrowserRouter>
         <Suspense
           fallback={

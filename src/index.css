@@ -36,9 +36,11 @@ html {
   --dotgrid-active: #522a11;
 }
 
-/* Tailwind CSS v4 directive; suppress generic at-rule linting. */
-/* stylelint-disable-next-line at-rule-no-unknown */
+/* Tailwind CSS v4 directive; suppress generic at-rule linting for this block. */
+/* stylelint-disable at-rule-no-unknown */
 @theme {
+  /*Fonts*/
+  --font-poppins:"Poppins", sans-serif; 
   /* ════════════════════════════════════════════════════════════════
      LANDING PAGE + LOGIN / SIGNUP  (values == the colors that were
      previously hard-coded in the components, so the design is unchanged)
@@ -294,9 +296,10 @@ html {
 
   /* ── Dashboard page header (Header.jsx) ── */
   --color-dash-eyebrow: #1d4ed8;                     /* wrapper around date + welcome */
-  --color-dash-date: #60a5fa;
   --color-dash-welcome: #0f172a;                     /* "Welcome Back," */
-  --color-dash-name: #1d4ed8;                        /* user name */
+  --color-dash-name: #1d4ed8;   
+  --color-subText: #607694;
+  --color-role:#2461F5;                     /* user name */
   /* page title + subtitle reuse existing --color-primary-text / --color-secondary-text */
   --text-page-title: 1.875rem;
   --text-page-title-line-height: 2.25rem;
@@ -320,7 +323,6 @@ html {
 
   /*Stat Cards*/
 
-  --color-card-bg :;
 
   /*EXtra NON Class Sizes*/
   --text-xxs: 6px;
@@ -330,6 +332,10 @@ html {
   --color-secondary-text: #64748b;
   --color-primary-text-hover: #1d4ed8;
   --color-muted-text: #94a3b8;
+  /*Card*/
+  --color-card-bg: #ffffff;
+  --color-card-border: #E2EAF4;
+
 }
 
 .brand { font-family: 'Poppins', sans-serif; font-weight: 700;  letter-spacing: 0.05em;  }
@@ -344,25 +350,9 @@ html {
 .scrollbar-themed::-webkit-scrollbar { width: 8px; height: 8px; }
 .scrollbar-themed::-webkit-scrollbar-track { background: var(--color-scrollbar-track); }
 .scrollbar-themed::-webkit-scrollbar-thumb { background: var(--color-scrollbar-thumb); border-radius: 9999px; }
-@layer components {
-  .stat-card-surface {
-    background-image: linear-gradient(to bottom right, #ffffff, #f8fafc);
-  }
-}
-.dark .stat-card-surface {
-    background-image: linear-gradient(
-      to bottom right,
-      color-mix(in srgb, #37578b 40%, transparent),
-      color-mix(in srgb, #1e293b 50%, transparent),
-      color-mix(in srgb, #334155 70%, transparent)
-    );
-  }
-  /* .card{
-    @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-slate-50 to-slate-100/60 dark:from-slate-800/40 dark:via-slate-800/50 dark:to-slate-700/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
-  } */
 
   .card{
-    @apply rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-br from-white via-white to-white dark:from-slate-800/70 dark:via-slate-800/70 dark:to-slate-800/70 p-5 shadow-xs hover:shadow-lg transition-shadow duration-300;
+    @apply rounded-2xl border border-card-border bg-card-bg p-5 shadow-xs hover:shadow-lg transition-all duration-300;
   } 
 
 
@@ -415,11 +405,13 @@ html {
   --color-navbar-avatar-hover-bg: rgba(37, 99, 235, 0.12);
   --shadow-navbar: 4px 0 28px -4px rgba(2, 6, 23, 0.65);
   --shadow-navbar-icon-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.28);
-
+/*Header dashboard*/
   --color-dash-eyebrow: #cbd5e1;
   --color-dash-welcome: #ffffff;
   --color-dash-name: #2563eb;
-
+  --color-role: #8CB2FF;
+  --color-subText: #94a3b8;
+  /*Scroll Bar*/
   --color-scrollbar-thumb: #334155;
   --color-scrollbar-track: #1e293b;
 
@@ -427,6 +419,9 @@ html {
   --color-primary-text: #f1f5f9;
   --color-secondary-text: #94a3b8;
   --color-muted-text: #64748b;
+  /*Card*/
+  --color-card-bg: #142137;
+  --color-card-border: #2A3D59;
 }
 @keyframes badge-breathe {
   0%, 100% {
@@ -513,9 +508,7 @@ html {
   .password-icon {
     @apply absolute right-3  h-full flex justify-center items-center  bg-field-bg/30 hover:cursor-pointer;
   }
-  .landing-page {
-    /**/
-  }
+ 
 }
 
 /* ⬇ Your original commented-out legacy block (theme-* classes, media queries)

@@ -78,7 +78,7 @@ function DashboardNavbar({
         initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, delay: 0.05 }}
-        className="hidden tracking-wide text-page-title text-primary-text  lg:block font-bold font-mono text-center px-4"
+        className="hidden tracking-wide text-page-title  text-primary-text  lg:block font-bold font-mono text-center px-4"
       >
         Dashboard
       </motion.span>
