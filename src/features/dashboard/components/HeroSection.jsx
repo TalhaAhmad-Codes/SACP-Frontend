@@ -19,18 +19,20 @@ const HeroSection = ({ cardData, role, theme = "light" }) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut", delay: 0.34 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start w-full"
+            className="grid grid-cols-1 min-responsive:grid-cols-12 gap-4 items-start w-full"
           >
             <div
               className={
-                showQuickActions ? "col-span-1 lg:col-span-8 min-w-0" : "col-span-1 lg:col-span-12 min-w-0"
+                showQuickActions
+                  ? "w-full min-w-0 col-span-1 min-responsive:col-span-8"
+                  : "w-full min-w-0 col-span-1 min-responsive:col-span-12"
               }
             >
               <EngagementGraph role={role} theme={theme} />
             </div>
 
             {showQuickActions && (
-              <div className="col-span-1 lg:col-span-4 min-w-0">
+              <div className="w-full min-w-0 col-span-1 min-responsive:col-span-4">
                 <QuickActionsCard role={role} />
               </div>
             )}
@@ -42,7 +44,7 @@ const HeroSection = ({ cardData, role, theme = "light" }) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut", delay: 0.5 }}
-            className="w-full"
+            className="w-full min-w-0"
           >
             <MessageActivityGraph role={role} theme={theme} />
           </motion.div>

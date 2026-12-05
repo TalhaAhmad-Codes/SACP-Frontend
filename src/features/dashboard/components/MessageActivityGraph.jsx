@@ -88,7 +88,7 @@ const MessageActivityGraph = ({
     [activeRole, activeDept, range, getCurrentDataset]
   );
 
-  const points = dataset?.points || [];
+  const points = useMemo(() => dataset?.points || [], [dataset]);
   const totalSent = useMemo(
     () => points.reduce((sum, p) => sum + Number(p.sent || 0), 0),
     [points]
@@ -121,7 +121,7 @@ const MessageActivityGraph = ({
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="card w-full max-w-6xl min-w-0"
+        className="card w-full  min-w-0"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4">

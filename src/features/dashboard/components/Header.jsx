@@ -41,21 +41,21 @@ const Header = ({ user, role, onExportReport }) => {
     >
       <div className="text-dash-eyebrow tracking-wide font-dash-mono">
         <div className="flex flex-col h-full rounded-2xl">
-          <div className="text-welcome md:text-welcome-md text-dash-welcome flex flex-col">
+          <div className="text-welcome text-dash-welcome flex flex-col">
             <motion.span
               variants={itemVariants}
-              className="text-role text-xs tracking-wide font-poppins uppercase"
+              className="text-role text-role-sm  tracking-wide font-poppins uppercase"
             >
               {role} Workspace
             </motion.span>
 
-            <div className="flex flex-wrap items-baseline gap-x-2">
+            <div className="flex flex-wrap text-welcome    md:text-welcome-md lg:text-welcome-lg items-baseline gap-x-2">
               <motion.span variants={itemVariants}>
                 Welcome back,
               </motion.span>
               <motion.span
                 variants={itemVariants}
-                className="text-dash-name md:text-welcome-md"
+                className="text-dash-name"
               >
                 {user?.name || "User"}
               </motion.span>
