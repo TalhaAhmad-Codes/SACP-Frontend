@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import {  ArrowDownRight,  ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import StatCardData from "@features/dashboard/data/StatCardData";
 
@@ -74,9 +74,9 @@ const StatCards = ({ cardData, role = "student" }) => {
               transition: { type: "spring", stiffness: 420, damping: 24 },
             }}
             whileTap={{ scale: 0.985 }}
-            className="group card relative flex flex-col justify-between gap-3 cursor-default"
+            className="group card relative flex flex-col justify-between cursor-default"
           >
-            <div className="relative">
+            <div className="relative ">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3">
                   <motion.div
@@ -105,47 +105,46 @@ const StatCards = ({ cardData, role = "student" }) => {
                 <p className="text-sm font-medium text-secondary-text">
                   {stat.title}
                 </p>
-
-                <motion.p
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: 0.12 }}
-                  className="text-2xl sm:text-3xl font-bold tracking-tight text-primary-text"
-                >
-                  {stat.value}
-                </motion.p>
+                <div className="flex justify-start items-center gap-3">
+                  <motion.p
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: 0.12 }}
+                    className="text-2xl sm:text-3xl font-bold tracking-tight text-primary-text"
+                  >
+                    {stat.value}
+                  </motion.p>
+                  {stat.trend && (
+                    <div
+                      className={`flex items-start gap-1  text-xs font-semibold ${stat.accent?.trendColor || ""}`}
+                    >
+                      <motion.span
+                        className=""
+                        animate={{
+                          y: stat.trend.positive ? [0, -2, 0] : [0, 2, 0],
+                        }}
+                        transition={{
+                          repeat: Infinity,
+                          repeatDelay: 2.8,
+                          duration: 0.9,
+                          ease: "easeInOut",
+                        }}
+                      >
+                        <TrendIcon size={14} strokeWidth={2.5} />
+                      </motion.span>
+                      <span>{stat.trend.value}</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-
-            <div className="flex flex-col gap-1">
-              {stat.trend && (
-                <div
-                  className={`inline-flex items-center gap-1 text-xs font-semibold ${stat.accent?.trendColor || ""}`}
-                >
-                  <motion.span
-                    className="inline-flex"
-                    animate={{
-                      y: stat.trend.positive ? [0, -2, 0] : [0, 2, 0],
-                    }}
-                    transition={{
-                      repeat: Infinity,
-                      repeatDelay: 2.8,
-                      duration: 0.9,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <TrendIcon size={14} strokeWidth={2.5} />
-                  </motion.span>
-                  <span>{stat.trend.value}</span>
-                </div>
-              )}
-
+<div>
               {(stat.subtext || stat.comparison) && (
-                <p className="text-xs text-muted-text">
+                <p className="text-small text-muted-text">
                   {stat.subtext || stat.comparison}
                 </p>
               )}
-            </div>
+              </div>
           </motion.div>
         );
       })}

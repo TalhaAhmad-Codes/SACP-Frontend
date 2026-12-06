@@ -1,4 +1,4 @@
-import { useState } from "react";
+// src/components/Sidebar.jsx
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import sacpNewLogo from "../../../assets/sacp-new-logo.svg";
@@ -11,7 +11,6 @@ import {
   Workflow,
   Settings,
   LogOut,
-  Search,
 } from "lucide-react";
 
 const FloatingLabel = ({ title }) => (
@@ -35,7 +34,6 @@ const SectionHeader = ({ label, open }) =>
   );
 
 const Sidebar = ({ open, setOpen, role, user }) => {
-  const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -52,22 +50,12 @@ const Sidebar = ({ open, setOpen, role, user }) => {
     }
   };
 
-  function handleLogoClick() {
+  const handleLogoClick = () => {
     closeDrawerOnMobile();
-
     if (isOnDashboard) {
       alert("You are already on the dashboard page.");
     } else {
       navigate(dashboardBasePath);
-    }
-  }
-
-  const handleSearchKeyDown = (e) => {
-    if (e.key === "Enter" && searchQuery.trim()) {
-      navigate(
-        `/${userRole}/search?q=${encodeURIComponent(searchQuery.trim())}`
-      );
-      closeDrawerOnMobile();
     }
   };
 
@@ -129,16 +117,11 @@ const Sidebar = ({ open, setOpen, role, user }) => {
     },
   ];
 
-  const filterItems = (items) =>
-    items.filter(
-      (item) =>
-        item.role.includes(userRole) &&
-        item.title.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+  const filterItems = (item) => item.role.includes(userRole);
 
-  const filteredMain = filterItems(mainMenu);
-  const filteredWorkspace = filterItems(workspaceMenu);
-  const filteredBottom = filterItems(bottomMenu);
+  const filteredMain = mainMenu.filter(filterItems);
+  const filteredWorkspace = workspaceMenu.filter(filterItems);
+  const filteredBottom = bottomMenu.filter(filterItems);
 
   const mobilePrimaryTabs = [
     ...mainMenu.filter((item) => item.role.includes(userRole)),
@@ -220,7 +203,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
 
   return (
     <>
-      {/* Backdrop for tablet (sm to lg) when drawer is open */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -229,44 +211,33 @@ const Sidebar = ({ open, setOpen, role, user }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setOpen?.(false)}
-            className="hidden sm:block lg:hidden fixed inset-0 bg-overlay/35 backdrop-blur-xs z-30"
+            className="hidden sm:block md:hidden fixed inset-0 bg-overlay/35 backdrop-blur-xs z-30"
           />
         )}
       </AnimatePresence>
 
-      {/* =====================================================================
-          1. TABLET & DESKTOP SIDEBAR (Visible from sm up; drawer below lg)
-         ===================================================================== */}
       <aside
-        className={`hidden sm:flex fixed lg:static inset-y-0 left-0 z-40 lg:z-30 h-screen bg-sidebar-bg border-r border-sidebar-border shadow-sidebar py-6 px-4 transition-all duration-300 ease-in-out flex-col justify-between shrink-0 select-none overflow-hidden lg:overflow-visible ${
-          open ? "w-60 translate-x-0" : "w-20 -translate-x-full lg:translate-x-0"
+        className={`hidden fixed sm:flex md:static inset-y-0 left-0 z-40 md:z-30 h-screen bg-sidebar-bg border-r border-sidebar-border shadow-sidebar py-6 px-4 transition-all duration-300 ease-in-out flex-col justify-between shrink-0 select-none overflow-hidden md:overflow-visible ${
+          open ? "w-60 translate-x-0" : "w-20 -translate-x-full md:translate-x-0"
         }`}
       >
-        {/* Edge Toggle Button */}
         <motion.button
           type="button"
           whileHover={{ scale: 1.12 }}
           whileTap={{ scale: 0.9 }}
           onClick={() => setOpen(!open)}
           aria-label="Toggle Sidebar"
-          className="hidden lg:flex absolute top-7 -right-3 z-50 w-6 h-6 rounded-full bg-sidebar-bg border border-sidebar-border shadow-sidebar-toggle hover:shadow-sidebar-toggle-hover hover:border-sidebar-toggle-hover-border items-center justify-center cursor-pointer text-sidebar-text-muted hover:text-sidebar-active transition-colors duration-200"
+          className="hidden md:flex absolute top-7 -right-3 z-50 w-6 h-6 rounded-full bg-sidebar-bg border border-sidebar-border shadow-sidebar-toggle hover:shadow-sidebar-toggle-hover hover:border-sidebar-toggle-hover-border items-center justify-center cursor-pointer text-sidebar-text-muted hover:text-sidebar-active transition-colors duration-200"
         >
           <ChevronLeft
             size={15}
             strokeWidth={2.2}
-            className={`transition-transform duration-300 ${
-              open ? "rotate-0" : "rotate-180"
-            }`}
+            className={`transition-transform duration-300 ${open ? "rotate-0" : "rotate-180"}`}
           />
         </motion.button>
 
-        {/* Top Section: Brand + Search + Navigation */}
-        <div className="flex flex-col min-h-0">
-          <div
-            className={`flex items-center h-10 mb-4 ${
-              open ? "gap-2.5 px-1" : "justify-center"
-            }`}
-          >
+        <div className="flex flex-col min-h-0 gap-7">
+          <div className={`flex items-center h-10 ${open ? "gap-2.5 px-1" : "justify-center"}`}>
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
@@ -289,8 +260,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                   className="flex flex-col"
                 >
                   <h1 className="brand text-brand-wordmark text-brand-text-SAC">
-                    S<span className="lam">Λ</span>C
-                    <span className="text-brand-text-P">P</span>
+                    S<span className="lam">Λ</span>C<span className="text-brand-text-P">P</span>
                   </h1>
                   <p className="text-xxs text-center text-brand-abbreviation">
                     Smart Academic Communication Platform
@@ -300,46 +270,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
             </motion.button>
           </div>
 
-          <div className="flex flex-col gap-5">
-            {/* Search Bar */}
-            <div className="flex shrink-0">
-              {open ? (
-                <motion.div
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="relative flex items-center h-8 w-full"
-                >
-                  <Search
-                    size={14}
-                    strokeWidth={2}
-                    className="absolute left-3 text-sidebar-text-muted pointer-events-none"
-                  />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onKeyDown={handleSearchKeyDown}
-                    placeholder="Search for anything..."
-                    className="w-full h-8 pl-8 pr-3 rounded-lg bg-sidebar-search-bg border border-sidebar-border focus:border-sidebar-search-border-focus focus:bg-sidebar-search-focus focus:ring-2 focus:ring-sidebar-search-ring text-sidebar-body text-sidebar-text placeholder:text-sidebar-text-muted outline-none transition-all duration-200"
-                  />
-                </motion.div>
-              ) : (
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.06 }}
-                  whileTap={{ scale: 0.94 }}
-                  onClick={() => setOpen(true)}
-                  aria-label="Search"
-                  className="group relative flex items-center justify-center w-full h-10 rounded-lg text-sidebar-text-muted hover:bg-sidebar-hover hover:text-sidebar-active hover:shadow-sidebar-item-hover transition-colors duration-200"
-                >
-                  <Search size={20} strokeWidth={2.5} />
-                  <FloatingLabel title="Search" />
-                </motion.button>
-              )}
-            </div>
-
-            {/* Main Navigation */}
+          <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               <SectionHeader label="Main" open={open} />
               <ul className="flex flex-col gap-3">
@@ -347,7 +278,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
               </ul>
             </div>
 
-            {/* Workspace Navigation */}
             {filteredWorkspace.length > 0 && (
               <div className="flex flex-col gap-1">
                 <SectionHeader label="Workspace" open={open} />
@@ -359,8 +289,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
           </div>
         </div>
 
-        {/* Bottom Section: Settings + Profile + Logout */}
-        <div className="flex flex-col shrink-0 gap-2">
+        <div className={`flex flex-col shrink-0 gap-2 ${!open ? "items-center" : ""}`}>
           <ul className="flex flex-col gap-1">
             {filteredBottom.map((item) => renderDesktopItem(item))}
           </ul>
@@ -369,9 +298,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
 
           <div
             className={`flex items-center h-11 rounded-xl transition-colors ${
-              open
-                ? "justify-between px-1.5 hover:bg-sidebar-surface"
-                : "justify-center"
+              open ? "justify-between px-1.5 hover:bg-sidebar-surface" : "justify-center"
             }`}
           >
             <NavLink
@@ -388,9 +315,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                     src={currentUser.avatar}
                     alt={currentUser.name}
                     className={`w-9 h-9 rounded-full object-cover border border-sidebar-border ring-2 shrink-0 ${
-                      isActive
-                        ? "ring-sidebar-active"
-                        : "ring-sidebar-avatar-ring"
+                      isActive ? "ring-sidebar-active" : "ring-sidebar-avatar-ring"
                     }`}
                   />
                   {open ? (
@@ -421,25 +346,10 @@ const Sidebar = ({ open, setOpen, role, user }) => {
               </motion.div>
             )}
           </div>
-
-          {!open && (
-            <NavLink
-              to="/login"
-              aria-label="Log Out"
-              className="group relative mt-2 flex items-center justify-center h-10 w-full rounded-lg text-sidebar-text-muted hover:bg-sidebar-danger-bg hover:text-sidebar-danger-hover transition-colors"
-            >
-              <motion.span whileHover={{ x: 2 }} className="inline-flex">
-                <LogOut size={20} strokeWidth={1.85} />
-              </motion.span>
-              <FloatingLabel title="Log Out" />
-            </NavLink>
-          )}
         </div>
       </aside>
 
-      {/* =====================================================================
-          2. MOBILE YOUTUBE-STYLE BOTTOM BAR (< sm)
-         ===================================================================== */}
+      {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile Navigation"
         className="sm:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-sidebar-bg/95 backdrop-blur-md border-t border-sidebar-border px-2 pb-safe flex items-center justify-around select-none"
@@ -452,9 +362,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
             className={({ isActive }) => {
               const active = resolveItemActive(item, isActive);
               return `relative flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
-                active
-                  ? "text-sidebar-active font-semibold"
-                  : "text-sidebar-text-muted hover:text-sidebar-text-active"
+                active ? "text-sidebar-active font-semibold" : "text-sidebar-text-muted hover:text-sidebar-text-active"
               }`;
             }}
           >
@@ -494,9 +402,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
           to={`/${userRole}/profile`}
           className={({ isActive }) =>
             `flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
-              isActive
-                ? "text-sidebar-active font-semibold"
-                : "text-sidebar-text-muted hover:text-sidebar-text-active"
+              isActive ? "text-sidebar-active font-semibold" : "text-sidebar-text-muted hover:text-sidebar-text-active"
             }`
           }
         >
@@ -510,9 +416,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                   src={currentUser.avatar}
                   alt={currentUser.name}
                   className={`w-6 h-6 rounded-full object-cover transition-all duration-200 ${
-                    isActive
-                      ? "ring-2 ring-sidebar-active scale-105"
-                      : "border border-sidebar-border"
+                    isActive ? "ring-2 ring-sidebar-active scale-105" : "border border-sidebar-border"
                   }`}
                 />
               </div>
