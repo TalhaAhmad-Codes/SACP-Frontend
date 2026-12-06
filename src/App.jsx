@@ -78,7 +78,7 @@ const App = () => {
           }
         >
           <Routes>
-            <Route path="/admin" element={<StatsSection/>}/>
+            <Route path="/stats" element={<StatsSection/>}/>
             <Route path="/aimessage" element={<AiMessageGraph/>} />
             <Route path="/dashboard" element={<DashboardNavbar/>} />
             {/* Public Landing & Auth Routes */}

@@ -1,6 +1,7 @@
 import { Brain } from "lucide-react";
 import { PieChart, Pie, ResponsiveContainer, Tooltip } from 'recharts';
 import { Circle } from "lucide-react";
+import { useState } from "react";
 
 function AiMessageGraph() {
     const data = [
@@ -10,6 +11,8 @@ function AiMessageGraph() {
         { name: 'others', value: 200, fill: '#ffc658' },
     ];
 
+        const [range, setRange] = useState('monthly');
+        const options = ['monthly', 'weekly', 'daily'];
     return (
         <>
 
@@ -35,6 +38,22 @@ function AiMessageGraph() {
                                 <Tooltip />
                             </PieChart>
                         </ResponsiveContainer>
+                        <div className="flex justify-start items-center gap-2">
+                            <span className="ml-5 font-semibold text-sm text-gray-400">
+                                Range:
+                            </span>
+                            <div className="flex items-center gap-2">
+                                {options.map((option) => (
+                                    <button
+                                        key={option}
+                                        onClick={() => setRange(option)}
+                                        className={`px-1.5 py-1  whitespace-nowrap overflow-hidden text-ellipsis rounded-lg text-sm transition ${range === option ? 'bg-[#f2f2f2] text-black font-semibold' : 'bg-transparent text-gray-700 font-semibold hover:text-black hover:cursor-pointer'}`}
+                                     >
+                                        {option}
+                                     </button>
+                                ))}
+                            </div>      
+                        </div>
                         {data.map((data) => (
                             <div className="flex justify-between items-center">
                                 <div className="flex justify-start items-center p-2">
