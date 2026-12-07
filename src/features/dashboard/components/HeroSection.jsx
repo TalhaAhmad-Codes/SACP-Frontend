@@ -184,30 +184,24 @@ const HeroSection = ({
                 </MotionCard>
               )}
             </div>
-          </div>
+          </ScrollRevealCard>
         )}
 
         {isAdmin && (
-          <>
-            <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
-              <MotionCard
-                delay={0.36}
-                className="w-full min-w-0 flex flex-col xl:flex-[2]"
-              >
-                <CampaignMonitoring />
-              </MotionCard>
-              <MotionCard
-                delay={0.4}
-                className="w-full min-w-0 flex flex-col xl:flex-1"
-              >
-                <WorkflowHealth />
-              </MotionCard>
-            </div>
-            <MotionCard delay={0.44} className="w-full min-w-0">
-              <StatsSection />
+          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+            <MotionCard
+              delay={0.36}
+              className="w-full min-w-0 flex flex-col xl:flex-[2]"
+            >
+              <CampaignMonitoring />
             </MotionCard>
-          </>
-        )}
+            <MotionCard
+              delay={0.4}
+              className="w-full min-w-0 flex flex-col xl:flex-1"
+            >
+              <WorkflowHealth />
+            </MotionCard>
+          </div>
         )}
 
         {campaignsSection && (

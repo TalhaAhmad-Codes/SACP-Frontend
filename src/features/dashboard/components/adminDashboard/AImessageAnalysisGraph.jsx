@@ -2,7 +2,7 @@ import { Brain, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import AnimatedNumber from "@shared/components/Dashboard/AnimatedNumber";
+import { CountUpOnScroll } from "@shared/components/Dashboard/CountUpOnScroll";
 
 const data = [
   { name: "Important", value: 400, fill: "#8b5cf6" },
@@ -107,9 +107,9 @@ function AiMessageGraph() {
             </PieChart>
           </ResponsiveContainer>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <AnimatedNumber
-              end={totalMessages}
-              duration={1.4}
+            <CountUpOnScroll
+              target={totalMessages}
+              duration={1400}
               className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
             />
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -138,10 +138,10 @@ function AiMessageGraph() {
                   {item.name}
                 </span>
               </span>
-              <AnimatedNumber
-                end={item.value}
-                duration={1.4}
-                delay={0.1 + index * 0.06}
+              <CountUpOnScroll
+                target={item.value}
+                duration={1400}
+                delay={100 + index * 60}
                 className="shrink-0 text-xs font-bold text-slate-900 dark:text-slate-100"
               />
             </motion.div>

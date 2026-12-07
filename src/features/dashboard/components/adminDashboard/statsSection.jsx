@@ -6,7 +6,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import AnimatedNumber from "@shared/components/Dashboard/AnimatedNumber";
+import { CountUpOnScroll } from "@shared/components/Dashboard/CountUpOnScroll";
 
 const workflows = [
   {
@@ -209,10 +209,10 @@ export function CampaignMonitoring() {
                   {campaign.sent === null ? (
                     "—"
                   ) : (
-                    <AnimatedNumber
-                      end={campaign.sent}
-                      duration={1.4}
-                      delay={index * 0.05}
+                    <CountUpOnScroll
+                      target={campaign.sent}
+                      duration={1400}
+                      delay={index * 50}
                     />
                   )}
                 </td>
@@ -223,10 +223,10 @@ export function CampaignMonitoring() {
                     </span>
                   ) : (
                     <>
-                      <AnimatedNumber
-                        end={campaign.delivered}
-                        duration={1.4}
-                        delay={index * 0.05 + 0.1}
+                      <CountUpOnScroll
+                        target={campaign.delivered}
+                        duration={1400}
+                        delay={index * 50 + 100}
                       />
                       <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
                         {campaign.detail}
@@ -246,8 +246,8 @@ export function CampaignMonitoring() {
       <footer className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
         <span>
           Showing{" "}
-          <AnimatedNumber end={campaigns.length} duration={1.2} /> of{" "}
-          <AnimatedNumber end={28} duration={1.2} delay={0.1} /> campaigns
+          <CountUpOnScroll target={campaigns.length} duration={1200} /> of{" "}
+          <CountUpOnScroll target={28} duration={1200} delay={100} /> campaigns
         </span>
         <span className="hidden sm:inline">Updated just now</span>
       </footer>
@@ -291,10 +291,10 @@ export function WorkflowHealth() {
             transition={{ duration: 0.22, delay: index * 0.05 }}
             className={`min-w-0 rounded-xl border px-2.5 py-2 ${metric.tone}`}
           >
-            <AnimatedNumber
-              end={metric.value}
-              duration={1.2}
-              delay={0.1 + index * 0.05}
+            <CountUpOnScroll
+              target={metric.value}
+              duration={1200}
+              delay={100 + index * 50}
               className="block text-lg font-bold tabular-nums"
             />
             <span className="block truncate text-[10px] font-medium">
