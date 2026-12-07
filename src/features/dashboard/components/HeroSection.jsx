@@ -1,56 +1,187 @@
-import { motion, MotionConfig } from "framer-motion";
+import { useState } from "react";
+import { MotionParent, MotionCard } from "@shared/components/Motion/DashboardMotion";
 import EngagementGraph from "./EngagementGraph";
 import MessageActivityGraph from "./MessageActivityGraph";
 import QuickActionsCard from "./QuickActionsCard";
 import StatCards from "./StatCards";
+import AImessageAnalysis from "./adminDashboard/AImessageAnalysisGraph";
+import StatsSection from "./adminDashboard/statsSection";
+import TodayCommunication from "./facultyDashboard/TodayCommunication";
+import CommunicationInsights from "./facultyDashboard/CommunicationInsights";
+import StudentMessages from "./facultyDashboard/StudentMessages";
+import MyCampaigns from "./facultyDashboard/MyCampaigns";
+import AutomationRules from "./facultyDashboard/AutomationRules";
 
-const HeroSection = ({ cardData, role, theme = "light" }) => {
-  const showEngagementGraph = role === "admin" || role === "faculty";
-  const showMessageActivityGraph = role === "admin" ;
-  const showQuickActions = role === "admin" || role === "faculty";
+const HeroSection = ({
+  cardData,
+  role,
+  theme = "light",
+  facultyData = {},
+  campaignsSection = null,
+  automationSection = null,
+  alertsSection = null,
+}) => {
+  const [activeTab] = useState("overview");
+
+  const isAdmin = role === "admin";
+  const isFaculty = role === "faculty";
+  const showEngagementGraph = isAdmin || isFaculty;
+  const showMessageActivityGraph = isAdmin;
+  const showQuickActions = isAdmin || isFaculty;
+  const showAImessageAnalysis = isAdmin;
+  const hasAdminSidePanel = isAdmin && (showQuickActions || showAImessageAnalysis);
+
+  const {
+    todayCommunication = [],
+    communicationInsights = [],
+    studentMessages = [],
+    myCampaigns = [],
+    automationRules = [],
+  } = facultyData;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="flex flex-col h-full w-full font-semibold gap-4">
-        <StatCards cardData={cardData} role={role} />
+    <MotionParent className="flex flex-col h-full w-full font-semibold gap-6">
+      <MotionCard tabKey={activeTab} className="flex flex-col gap-5 w-full">
+        {/* Stat Cards Container */}
+        <MotionCard className="w-full min-w-0">
+          <StatCards cardData={cardData} role={role} />
+        </MotionCard>
 
-        {showEngagementGraph && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut", delay: 0.34 }}
-            className="grid grid-cols-1 responsive:grid-cols-12 gap-4 items-start w-full"
-          >
-            <div
-              className={
-                showQuickActions
-                  ? "w-full min-w-0 col-span-1 responsive:col-span-8"
-                  : "w-full min-w-0 col-span-1 responsive:col-span-12"
-              }
-            >
-              <EngagementGraph role={role} theme={theme} />
-            </div>
+        {/* Engagement Graph + Admin Side Panel */}
+        {(showEngagementGraph || hasAdminSidePanel) && (
+          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+            {/* Engagement Graph */}
+            {showEngagementGraph && (
+              <MotionCard
+                delay={0.12}
+                className={`order-2 xl:order-1 w-full min-w-0 flex flex-col ${
+                  hasAdminSidePanel ? "xl:w-2/3" : "xl:w-full"
+                }`}
+              >
+                <EngagementGraph role={role} theme={theme} />
+              </MotionCard>
+            )}
 
-            {showQuickActions && (
-              <div className="w-full min-w-0 col-span-1 responsive:col-span-4">
-                <QuickActionsCard role={role} />
+            {/* Admin: Quick Actions + AI Message Analysis */}
+            {hasAdminSidePanel && (
+              <div className="order-1 xl:order-2 w-full xl:w-1/3 min-w-0 flex flex-col md:flex-row xl:flex-col items-stretch gap-4">
+                {showQuickActions && (
+                  <MotionCard
+                    delay={0.16}
+                    className="w-full md:flex-1 xl:flex-none min-w-0 flex flex-col"
+                  >
+                    <QuickActionsCard role={role} />
+                  </MotionCard>
+                )}
+
+                {showAImessageAnalysis && (
+                  <MotionCard
+                    delay={0.2}
+                    className="w-full md:flex-1 min-w-0 flex-1 flex flex-col"
+                  >
+                    <AImessageAnalysis role={role} />
+                  </MotionCard>
+                )}
               </div>
             )}
-          </motion.div>
+          </div>
         )}
 
-        {showMessageActivityGraph && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut", delay: 0.5 }}
-            className="w-full min-w-0"
-          >
-            <MessageActivityGraph role={role} theme={theme} />
-          </motion.div>
+        {/* Faculty Dashboard Rows */}
+        {isFaculty && (
+          <div className="flex flex-col gap-4 w-full">
+            <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+              {showQuickActions && (
+                <MotionCard
+                  delay={0.16}
+                  className="w-full min-w-0 flex-1 flex flex-col"
+                >
+                  <QuickActionsCard role={role} />
+                </MotionCard>
+              )}
+
+              <MotionCard
+                delay={0.2}
+                className="w-full min-w-0 flex-1 flex flex-col"
+              >
+                <TodayCommunication data={todayCommunication} />
+              </MotionCard>
+
+              <MotionCard
+                delay={0.24}
+                className="w-full min-w-0 flex-1 flex flex-col"
+              >
+                <CommunicationInsights data={communicationInsights} />
+              </MotionCard>
+            </div>
+
+            <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+              <MotionCard
+                delay={0.28}
+                className="w-full min-w-0 flex-1 flex flex-col"
+              >
+                <StudentMessages data={studentMessages} />
+              </MotionCard>
+
+              <MotionCard
+                delay={0.32}
+                className="w-full min-w-0 flex-1 flex flex-col"
+              >
+                <MyCampaigns data={myCampaigns} />
+              </MotionCard>
+
+              <MotionCard
+                delay={0.36}
+                className="w-full min-w-0 flex-1 flex flex-col"
+              >
+                <AutomationRules data={automationRules} />
+              </MotionCard>
+            </div>
+          </div>
         )}
-      </div>
-    </MotionConfig>
+
+        {/* Admin Lower Sections */}
+        {showMessageActivityGraph && (
+          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+            <MotionCard
+              delay={0.24}
+              className={`w-full min-w-0 flex flex-col ${
+                automationSection || alertsSection ? "xl:w-2/3" : "xl:w-full"
+              }`}
+            >
+              <MessageActivityGraph role={role} theme={theme} />
+            </MotionCard>
+
+            {(automationSection || alertsSection) && (
+              <div className="w-full xl:w-1/3 min-w-0 flex flex-col gap-4">
+                {automationSection && (
+                  <MotionCard delay={0.28} className="w-full min-w-0 flex-1 flex flex-col">
+                    {automationSection}
+                  </MotionCard>
+                )}
+                {alertsSection && (
+                  <MotionCard delay={0.32} className="w-full min-w-0 flex-1 flex flex-col">
+                    {alertsSection}
+                  </MotionCard>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {isAdmin && (
+          <MotionCard delay={0.36} className="w-full min-w-0">
+            <StatsSection />
+          </MotionCard>
+        )}
+
+        {campaignsSection && (
+          <MotionCard delay={0.4} className="w-full min-w-0">
+            {campaignsSection}
+          </MotionCard>
+        )}
+      </MotionCard>
+    </MotionParent>
   );
 };
 

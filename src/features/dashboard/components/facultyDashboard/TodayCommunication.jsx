@@ -1,5 +1,5 @@
 
-import Card from "@/shared/components/Dashboard/Card";
+import Card from "@shared/components/Dashboard/Card";
 export default function TodayCommunication({ data }) {
   return (
     <Card title="Today's communication" subtitle="Tuesday, December 1">

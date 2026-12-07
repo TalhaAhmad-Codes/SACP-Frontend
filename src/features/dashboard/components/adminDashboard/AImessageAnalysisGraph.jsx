@@ -16,7 +16,7 @@ function AiMessageGraph() {
     return (
         <>
 
-            <div className="grid grid-cols-12 gap-4 m-4">
+            <div className="grid grid-cols-12 w-full gap-4 card">
                 <div className="bg-white shadow-sm rounded-xl p-2 col-span-4 sm:h-auto h-fit overflow-hidden ">
                     <div className="flex justify-start items-center p-2 gap-2">
                         <Brain className="w-5 h-5 text-purple-600" />

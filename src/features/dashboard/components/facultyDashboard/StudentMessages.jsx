@@ -1,4 +1,4 @@
-import Card from "@/shared/components/Dashboard/Card";
+import Card from "@shared/components/Dashboard/Card";
 export default function StudentMessages({ data }) {
   return (
     <Card title="Student messages" subtitle="All prioritized queries from your students" footer="View all messages →">

@@ -1,15 +1,19 @@
 import { motion } from "framer-motion";
-import {  ArrowDownRight,  ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import StatCardData from "@features/dashboard/data/StatCardData";
+import AnimatedNumber from "@shared/components/Dashboard/AnimatedNumber";
 
-const containerVariants = {
+const CARD_STAGGER = 0.16;
+const CARD_SETTLE_TIME = 0.45;
+
+const cardsGridVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.07,
-      delayChildren: 0.04,
+      when: "beforeChildren",
+      staggerChildren: CARD_STAGGER,
     },
   },
 };
@@ -22,10 +26,25 @@ const cardVariants = {
     scale: 1,
     transition: {
       type: "spring",
-      stiffness: 340,
+      stiffness: 300,
       damping: 26,
     },
   },
+};
+
+const parseStatValue = (rawValue) => {
+  const str = String(rawValue ?? "").trim();
+  const match = str.match(/^([^0-9.-]*)(-?[\d,]+(?:\.\d+)?)(.*)$/);
+  if (!match) return null;
+
+  const [, prefix, numStr, suffix] = match;
+  const numeric = Number(numStr.replace(/,/g, ""));
+  if (!Number.isFinite(numeric)) return null;
+
+  const decimalPart = numStr.split(".")[1];
+  const decimals = decimalPart ? decimalPart.length : 0;
+
+  return { prefix, numeric, decimals, suffix };
 };
 
 const StatCards = ({ cardData, role = "student" }) => {
@@ -56,14 +75,17 @@ const StatCards = ({ cardData, role = "student" }) => {
   return (
     <motion.div
       key={normalizedRole}
-      variants={containerVariants}
+      variants={cardsGridVariants}
       initial="hidden"
       animate="visible"
-      className={`grid ${gridColsClass} gap-4`}
+      className={`grid ${gridColsClass} gap-2.5 sm:gap-4 w-full`}
     >
-      {baseCards.map((stat) => {
+      {baseCards.map((stat, index) => {
         const IconComponent = stat.icon;
         const TrendIcon = stat.trend?.positive ? ArrowUpRight : ArrowDownRight;
+        const parsedValue = parseStatValue(stat.value);
+
+        const countUpDelay = CARD_SETTLE_TIME + index * CARD_STAGGER;
 
         return (
           <motion.div
@@ -74,18 +96,21 @@ const StatCards = ({ cardData, role = "student" }) => {
               transition: { type: "spring", stiffness: 420, damping: 24 },
             }}
             whileTap={{ scale: 0.985 }}
-            className="group card relative flex flex-col justify-between cursor-default"
+            className="group card relative flex flex-col justify-between gap-2 sm:gap-3 p-3 sm:p-5 min-w-0 cursor-default"
           >
-            <div className="relative ">
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-3">
+            <div className="relative">
+              <div className="flex flex-col gap-1.5 sm:gap-3">
+                <div className="flex items-center justify-between gap-2">
                   <motion.div
                     whileHover={{ rotate: [0, -8, 8, 0], scale: 1.08 }}
                     transition={{ duration: 0.45 }}
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-shadow duration-200 ${stat.accent?.iconShadow || ""} ${stat.accent?.iconBg || ""} ${stat.accent?.iconColor || ""}`}
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 transition-shadow duration-200 ${stat.accent?.iconShadow || ""} ${stat.accent?.iconBg || ""} ${stat.accent?.iconColor || ""}`}
                   >
                     {IconComponent && (
-                      <IconComponent size={20} strokeWidth={2.1} />
+                      <IconComponent
+                        className="w-4 h-4 sm:w-5 sm:h-5"
+                        strokeWidth={2.1}
+                      />
                     )}
                   </motion.div>
 
@@ -96,30 +121,48 @@ const StatCards = ({ cardData, role = "student" }) => {
                       e.stopPropagation();
                       handleCardAction(stat);
                     }}
-                    className={`flex items-center justify-center overflow-hidden text-gray-400 cursor-pointer dark:hover:text-gray-200 dark:hover:bg-slate-700 hover:bg-gray-100 p-2.5 rounded-full transition-all duration-200 absolute right-0 top-0 -translate-y-1/3 translate-x-1/3 opacity-80 group-hover:opacity-100 group-hover:scale-110 ${stat.accent?.iconShadow || ""}`}
+                    className={`flex items-center justify-center overflow-hidden text-gray-400 cursor-pointer dark:hover:text-gray-200 dark:hover:bg-slate-700 hover:bg-gray-100 p-1.5 sm:p-2.5 rounded-full transition-all duration-200 absolute right-0 top-0 -translate-y-1/4 translate-x-1/4 opacity-80 group-hover:opacity-100 group-hover:scale-110 ${stat.accent?.iconShadow || ""}`}
                   >
-                    <ArrowUpRight size={24} strokeWidth={1.75} />
+                    <ArrowUpRight
+                      className="w-4 h-4 sm:w-6 sm:h-6"
+                      strokeWidth={1.75}
+                    />
                   </button>
                 </div>
 
-                <p className="text-sm font-medium text-secondary-text">
+                <p className="text-xs sm:text-sm font-medium text-secondary-text line-clamp-2 pr-4">
                   {stat.title}
                 </p>
-                <div className="flex justify-start items-center gap-3">
-                  <motion.p
-                    initial={{ opacity: 0, x: -6 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.35, delay: 0.12 }}
-                    className="text-2xl sm:text-3xl font-bold tracking-tight text-primary-text"
-                  >
-                    {stat.value}
-                  </motion.p>
+
+                {/* Number on top, trend arrow + text below on mobile */}
+                <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                  <p className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-primary-text tabular-nums leading-tight">
+                    {parsedValue ? (
+                      <AnimatedNumber
+                        end={parsedValue.numeric}
+                        decimals={parsedValue.decimals}
+                        prefix={parsedValue.prefix}
+                        suffix={parsedValue.suffix}
+                        delay={countUpDelay}
+                        duration={1.8}
+                        resetKey={`${normalizedRole}-${stat.id}-${stat.value}`}
+                      />
+                    ) : (
+                      stat.value
+                    )}
+                  </p>
+
                   {stat.trend && (
-                    <div
-                      className={`flex items-start gap-1  text-xs font-semibold ${stat.accent?.trendColor || ""}`}
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.35,
+                        delay: countUpDelay + 0.2,
+                      }}
+                      className={`inline-flex items-center gap-0.5 text-[11px] sm:text-xs font-semibold shrink-0 ${stat.accent?.trendColor || ""}`}
                     >
                       <motion.span
-                        className=""
                         animate={{
                           y: stat.trend.positive ? [0, -2, 0] : [0, 2, 0],
                         }}
@@ -130,21 +173,22 @@ const StatCards = ({ cardData, role = "student" }) => {
                           ease: "easeInOut",
                         }}
                       >
-                        <TrendIcon size={14} strokeWidth={2.5} />
+                        <TrendIcon size={12} strokeWidth={2.5} />
                       </motion.span>
                       <span>{stat.trend.value}</span>
-                    </div>
+                    </motion.div>
                   )}
                 </div>
               </div>
             </div>
-<div>
-              {(stat.subtext || stat.comparison) && (
-                <p className="text-small text-muted-text">
+
+            {(stat.subtext || stat.comparison) && (
+              <div>
+                <p className="text-[10px] sm:text-xs text-muted-text leading-snug line-clamp-2">
                   {stat.subtext || stat.comparison}
                 </p>
-              )}
               </div>
+            )}
           </motion.div>
         );
       })}

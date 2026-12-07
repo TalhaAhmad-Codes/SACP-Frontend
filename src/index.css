@@ -42,6 +42,11 @@ html {
   /* Primary & Secondary Text Tokens (defined first) */
   --color-primary-text: #0f172a;
   --color-secondary-text: #64748b;
+    /* ── Body text ── */
+  --color-body-text: #434655;          /* paragraphs → text-body-text */
+  --color-body-muted: #737686;         /* small captions → text-body-muted */
+  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
+  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
 
   /* Fonts */
   --font-poppins: "Poppins", sans-serif;
@@ -51,15 +56,9 @@ html {
      previously hard-coded in the components, so the design is unchanged)
      ════════════════════════════════════════════════════════════════ */
 
-  /* ── Headings ── */
-  --color-heading: #0b1c30;            /* primary heading  → text-heading */
-  --color-heading-secondary: #1e293b;  /* card / sub heading → text-heading-secondary */
 
-  /* ── Body text ── */
-  --color-body-text: #434655;          /* paragraphs → text-body-text */
-  --color-body-muted: #737686;         /* small captions → text-body-muted */
-  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
-  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
+  
+
 
   /* ── Brand ── */
   --color-brand: #004ac6;              /* landing primary blue → bg-brand / text-brand */

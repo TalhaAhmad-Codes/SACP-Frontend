@@ -1,4 +1,4 @@
-import Card from "@/shared/components/Dashboard/Card";
+import Card from "@shared/components/Dashboard/Card";
 export default function AutomationRules({ data }) {
   return (
     <Card title="Automation rules" subtitle="Personalized reminders, sent automatically" footer="Manage rules →">

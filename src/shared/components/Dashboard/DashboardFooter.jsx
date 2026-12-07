@@ -1,21 +1,34 @@
-export default function Footer({ data }) {
+const DEFAULT_FOOTER_DATA = {
+  title: "SACP Portal",
+  version: "v1.0.0",
+  links: ["Privacy", "Terms", "Support"],
+  sla: "99.9% Uptime",
+};
+
+export default function Footer({ data = DEFAULT_FOOTER_DATA }) {
+  const {
+    title = DEFAULT_FOOTER_DATA.title,
+    version = DEFAULT_FOOTER_DATA.version,
+    links = DEFAULT_FOOTER_DATA.links,
+    sla = DEFAULT_FOOTER_DATA.sla,
+  } = data || {};
+
   return (
-    <footer className="flex items-center justify-between px-6 py-3 shrink-0 w-full bg-white border-t border-gray-200 text-sm">
-     
+    <footer className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 py-3 shrink-0 w-full bg-white border-t border-gray-200 text-xs sm:text-sm">
       <div className="flex items-center gap-3">
-        <span className="font-bold text-gray-900">{data.title}</span>
-        <span className="text-gray-400">{data.version}</span>
+        <span className="font-bold text-gray-900">{title}</span>
+        <span className="text-gray-400">{version}</span>
       </div>
 
-      <div className="flex items-center gap-5 text-gray-500">
-        {data.links.map((link) => (
-          <a key={link} href="#" className="hover:text-gray-900">
+      <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-1.5 text-gray-500">
+        {links.map((link) => (
+          <a key={link} href="#" className="hover:text-gray-900 transition-colors">
             {link}
           </a>
         ))}
         <span className="flex items-center gap-1.5 text-gray-700 font-medium">
-          <span className="w-2 h-2 rounded-full bg-green-500"></span>
-          {data.sla}
+          <span className="w-2 h-2 rounded-full bg-green-500 shrink-0" />
+          {sla}
         </span>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-import Card from "@/shared/components/Dashboard/Card";
+import Card from "@shared/components/Dashboard/Card";
 export default function MyCampaigns({ data }) {
   return (
     <Card title="My campaigns" subtitle="Your recent and scheduled communication" footer="Manage campaigns →">

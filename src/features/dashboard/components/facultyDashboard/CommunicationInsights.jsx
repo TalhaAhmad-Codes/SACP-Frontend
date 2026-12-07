@@ -1,4 +1,4 @@
-import Card from "@/shared/components/Dashboard/Card";
+import Card from "@shared/components/Dashboard/Card";
 export default function CommunicationInsights({ data }) {
   return (
     <Card title="Communication insights" subtitle="Students who may need your attention">
