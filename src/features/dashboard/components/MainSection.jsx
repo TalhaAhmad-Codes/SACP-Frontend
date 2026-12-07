@@ -2,8 +2,6 @@ import Header from "./Header";
 import HeroSection from "./HeroSection";
 import { MotionParent } from "@shared/components/Motion/DashboardMotion";
 
-
-
 const MainSection = ({
   cardData,
   role,
@@ -20,7 +18,6 @@ const MainSection = ({
           facultyData={facultyData}
         />
       </div>
-
     </MotionParent>
   );
 };

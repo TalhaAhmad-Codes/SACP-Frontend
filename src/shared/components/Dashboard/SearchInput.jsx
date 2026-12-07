@@ -18,7 +18,6 @@ function SearchInput({
     }
   };
 
-  // Render a simple icon button when the sidebar is collapsed
   if (isCollapsed) {
     return (
       <motion.button
@@ -27,7 +26,21 @@ function SearchInput({
         whileTap={{ scale: 0.94 }}
         onClick={onExpand}
         aria-label="Expand Search"
-        className="group relative flex items-center justify-center w-full h-10 rounded-lg text-sidebar-text-muted hover:bg-sidebar-hover hover:text-sidebar-active hover:shadow-sidebar-item-hover transition-colors duration-200 cursor-pointer"
+        style={{
+          color: "var(--color-search-input-collapsed)",
+          boxShadow: "var(--shadow-search-input)",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = "var(--color-search-input-collapsed-hover-bg)";
+          e.currentTarget.style.color = "var(--color-search-input-collapsed-hover-text)";
+          e.currentTarget.style.boxShadow = "var(--shadow-search-input-collapsed-hover)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = "";
+          e.currentTarget.style.color = "var(--color-search-input-collapsed)";
+          e.currentTarget.style.boxShadow = "var(--shadow-search-input)";
+        }}
+        className="group relative flex items-center justify-center w-full h-10 rounded-lg transition-colors duration-200 cursor-pointer"
       >
         <Search size={20} strokeWidth={2.5} />
       </motion.button>
@@ -41,7 +54,14 @@ function SearchInput({
         whileTap={{ scale: 0.9 }}
         aria-label="Run search"
         onClick={() => value.trim() && onSearch(value.trim())}
-        className="absolute left-2.5 p-1 text-navbar-icon hover:text-navbar-icon-hover cursor-pointer z-10"
+        style={{ color: "var(--color-search-input-icon)" }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.color = "var(--color-search-input-icon-hover)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.color = "var(--color-search-input-icon)";
+        }}
+        className="absolute left-2.5 p-1 cursor-pointer z-10 transition-colors"
       >
         <Search size={16} strokeWidth={2.2} />
       </motion.button>
@@ -51,7 +71,34 @@ function SearchInput({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className="w-full h-9 pl-9 pr-4 rounded-xl bg-navbar-search-bg border border-navbar-border focus:border-navbar-search-border-focus focus:bg-navbar-search-bg-focus focus:ring-2 focus:ring-navbar-search-ring text-navbar-input text-navbar-search-text placeholder:text-navbar-search-placeholder outline-none transition-all duration-200 text-xs sm:text-sm"
+        style={{
+          backgroundColor: "var(--color-search-input-bg)",
+          borderColor: "var(--color-search-input-border)",
+          color: "var(--color-search-input-text)",
+          fontSize: "var(--text-search-input)",
+          boxShadow: "var(--shadow-search-input)",
+        }}
+        onMouseEnter={(e) => {
+          if (document.activeElement !== e.currentTarget) {
+            e.currentTarget.style.borderColor = "var(--color-search-input-hover-border)";
+          }
+        }}
+        onMouseLeave={(e) => {
+          if (document.activeElement !== e.currentTarget) {
+            e.currentTarget.style.borderColor = "var(--color-search-input-border)";
+          }
+        }}
+        onFocus={(e) => {
+          e.currentTarget.style.backgroundColor = "var(--color-search-input-bg-focus)";
+          e.currentTarget.style.borderColor = "var(--color-search-input-border-focus)";
+          e.currentTarget.style.boxShadow = "0 0 0 2px var(--color-search-input-ring-focus)";
+        }}
+        onBlur={(e) => {
+          e.currentTarget.style.backgroundColor = "var(--color-search-input-bg)";
+          e.currentTarget.style.borderColor = "var(--color-search-input-border)";
+          e.currentTarget.style.boxShadow = "var(--shadow-search-input)";
+        }}
+        className="w-full h-9 pl-9 pr-4 rounded-xl border outline-none transition-all duration-200"
       />
     </div>
   );

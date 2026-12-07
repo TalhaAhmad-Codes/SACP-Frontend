@@ -14,20 +14,78 @@ export default function Footer({ data = DEFAULT_FOOTER_DATA }) {
   } = data || {};
 
   return (
-    <footer className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 py-3 shrink-0 w-full bg-white border-t border-gray-200 text-xs sm:text-sm">
+    <footer
+      style={{
+        backgroundColor: "var(--color-dashboard-footer-bg)",
+        borderColor: "var(--color-dashboard-footer-border)",
+        boxShadow: "var(--shadow-dashboard-footer)",
+      }}
+      className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 py-3 shrink-0 w-full border-t"
+    >
       <div className="flex items-center gap-3">
-        <span className="font-bold text-gray-900">{title}</span>
-        <span className="text-gray-400">{version}</span>
+        <span
+          style={{
+            color: "var(--color-dashboard-footer-title)",
+            fontSize: "var(--text-dashboard-footer-title)",
+          }}
+          className="font-bold"
+        >
+          {title}
+        </span>
+        <span
+          style={{
+            color: "var(--color-dashboard-footer-version)",
+            fontSize: "var(--text-dashboard-footer-meta)",
+          }}
+        >
+          {version}
+        </span>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-1.5 text-gray-500">
+      <div
+        style={{
+          color: "var(--color-dashboard-footer-link)",
+          fontSize: "var(--text-dashboard-footer-meta)",
+        }}
+        className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-1.5"
+      >
         {links.map((link) => (
-          <a key={link} href="#" className="hover:text-gray-900 transition-colors">
+          <a
+            key={link}
+            href="#"
+            style={{
+              "--link-color": "var(--color-dashboard-footer-link)",
+              "--link-hover-color": "var(--color-dashboard-footer-link-hover)",
+              "--link-hover-bg": "var(--color-dashboard-footer-hover-bg)",
+              "--link-hover-border": "var(--color-dashboard-footer-hover-border)",
+              color: "var(--link-color)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = "var(--link-hover-color)";
+              e.currentTarget.style.backgroundColor = "var(--link-hover-bg)";
+              e.currentTarget.style.borderColor = "var(--link-hover-border)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = "var(--link-color)";
+              e.currentTarget.style.backgroundColor = "";
+              e.currentTarget.style.borderColor = "";
+            }}
+            className="transition-colors rounded px-1 py-0.5 border border-transparent"
+          >
             {link}
           </a>
         ))}
-        <span className="flex items-center gap-1.5 text-gray-700 font-medium">
-          <span className="w-2 h-2 rounded-full bg-green-500 shrink-0" />
+        <span
+          style={{ color: "var(--color-dashboard-footer-sla)" }}
+          className="flex items-center gap-1.5 font-medium"
+        >
+          <span
+            style={{
+              backgroundColor: "var(--color-dashboard-footer-sla-dot)",
+              color: "var(--color-dashboard-footer-icon)",
+            }}
+            className="w-2 h-2 rounded-full shrink-0"
+          />
           {sla}
         </span>
       </div>

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const InputFields = ({
+const InputField = ({
   label,
   id,
   name,
@@ -10,7 +10,6 @@ const InputFields = ({
   text,
 }) => {
   return (
-    // 1. Animate the container sliding up and fading in on load
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
@@ -18,26 +17,22 @@ const InputFields = ({
       className="flex flex-col w-full gap-3 px-1"
     >
       <div className="flex gap-1 items-center">
-        <label htmlFor={id} className="label">
+        <label htmlFor={id} className="text-sm font-semibold text-auth-field-label">
           {label}
         </label>
-        <span className="text-gray-500 text-sm">{text}</span>
+        {text && <span className="text-sm text-auth-subtle-text">{text}</span>}
       </div>
 
-      {/* 2. Transform the regular input into a motion.input */}
       <motion.input
         type={type}
         id={id}
         name={name}
         placeholder={placeholder}
         {...register(name, { required: true })}
-        // Dynamic micro-interactions
-
-        className="form-field w-full"
-        // className="focus:ring-2 focus:ring-blue-600/80  focus:border-blue-800 outline-none w-full px-4 py-4 border border-input-border text-gray-900 transition-colors duration-200"
+        className="w-full text-sm px-4 py-3 rounded-lg border border-auth-field-border hover:border-auth-field-border-focus focus:border-2 focus:border-auth-field-border-focus bg-auth-field-bg focus:bg-auth-field-bg-focus text-auth-text-strong shadow-xs hover:shadow-md focus:shadow-md focus:outline-none resize-none transition-all duration-200"
       />
     </motion.div>
   );
 };
 
-export default InputFields; // Fixed export name to match component
+export default InputField;
