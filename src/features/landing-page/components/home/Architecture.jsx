@@ -14,7 +14,7 @@ const ArchitectureSection = memo(function ArchitectureSection() {
           >
             Platform Architecture
           </h2>
-          <p className="text-[16px] text-[#434655]">
+          <p className="text-[16px] text-[#434655]"> 
             How our intelligent engine powers institutional communication
           </p>
         </FadeUp>

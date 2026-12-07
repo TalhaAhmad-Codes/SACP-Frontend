@@ -42,11 +42,6 @@ html {
   /* Primary & Secondary Text Tokens (defined first) */
   --color-primary-text: #0f172a;
   --color-secondary-text: #64748b;
-    /* ── Body text ── */
-  --color-body-text: #434655;          /* paragraphs → text-body-text */
-  --color-body-muted: #737686;         /* small captions → text-body-muted */
-  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
-  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
 
   /* Fonts */
   --font-poppins: "Poppins", sans-serif;
@@ -56,9 +51,15 @@ html {
      previously hard-coded in the components, so the design is unchanged)
      ════════════════════════════════════════════════════════════════ */
 
+  /* ── Headings ── */
+  --color-heading: #0b1c30;            /* primary heading  → text-heading */
+  --color-heading-secondary: #1e293b;  /* card / sub heading → text-heading-secondary */
 
-  
-
+  /* ── Body text ── */
+  --color-body-text: #434655;          /* paragraphs → text-body-text */
+  --color-body-muted: #737686;         /* small captions → text-body-muted */
+  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
+  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
 
   /* ── Brand ── */
   --color-brand: #004ac6;              /* landing primary blue → bg-brand / text-brand */
@@ -177,14 +178,13 @@ html {
   --color-Login-Forgot-Password: #0061A5;
   --color-Login-Register-Link: #0061A5;
   --color-input-border: #C4C6CF;
-
+  --color-secondary-background: #0b1b2d;
   --color-button-background: #004ac6;
 
   --color-main-brand: #2563eb;
   --color-hover-state: #1d4ed8;
   --color-primary-background: #dbeafe;
 
-  --color-secondary-background: #ede9fe;
   --color-accent: #7c3aed;
 
   --color-page-background: #f8fafc;

@@ -9,7 +9,7 @@ const FeatureCard = memo(function FeatureCard({ f }) {
     <div
       className={`bg-white border border-[#e2e8f0] rounded-2xl p-6 h-full
                      hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300
-                     ${f.large ? "md:col-span-2" : "md:col-span-1"}`}
+                     ${f.large ? "md:col-span-2" : "md:col-span-1"} `}
     >
       <div
         className={`w-10 h-10 ${f.iconBg} ${f.iconColor} rounded-xl flex items-center justify-center mb-4`}
