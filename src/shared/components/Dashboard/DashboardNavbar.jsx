@@ -227,7 +227,6 @@ function DashboardNavbar({
           </div>
 
           {/* Middle: Desktop-Only (lg+) Search Input + 6-Item Pop-up */}
-          
           <div
             ref={desktopSearchRef}
             onClick={() => setPopupOpen(true)}

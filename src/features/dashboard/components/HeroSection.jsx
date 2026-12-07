@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MotionParent, MotionCard } from "@shared/components/Motion/DashboardMotion";
+import { ScrollRevealCard } from "@shared/components/Dashboard/CountUpOnScroll";
 import EngagementGraph from "./EngagementGraph";
 import MessageActivityGraph from "./MessageActivityGraph";
 import QuickActionsCard from "./QuickActionsCard";
@@ -53,7 +54,7 @@ const HeroSection = ({
 
         {/* Engagement Graph + Admin Side Panel */}
         {(showEngagementGraph || hasAdminSidePanel) && (
-          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+          <ScrollRevealCard className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
             {/* Engagement Graph */}
             {showEngagementGraph && (
               <MotionCard
@@ -88,13 +89,13 @@ const HeroSection = ({
                 )}
               </div>
             )}
-          </div>
+          </ScrollRevealCard>
         )}
 
         {/* Faculty Dashboard Rows */}
         {isFaculty && (
           <div className="flex flex-col gap-4 w-full">
-            <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+            <ScrollRevealCard className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
               {showQuickActions && (
                 <MotionCard
                   delay={0.16}
@@ -117,9 +118,12 @@ const HeroSection = ({
               >
                 <CommunicationInsights data={communicationInsights} />
               </MotionCard>
-            </div>
+            </ScrollRevealCard>
 
-            <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+            <ScrollRevealCard
+              delayMs={80}
+              className="flex flex-col xl:flex-row gap-4 items-stretch w-full"
+            >
               <MotionCard
                 delay={0.28}
                 className="w-full min-w-0 flex-1 flex flex-col"
@@ -140,18 +144,19 @@ const HeroSection = ({
               >
                 <AutomationRules data={automationRules} />
               </MotionCard>
-            </div>
+            </ScrollRevealCard>
           </div>
         )}
 
         {/* Admin Lower Sections */}
         {showMessageActivityGraph && (
-          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+          <ScrollRevealCard className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
             <MotionCard
               delay={0.24}
               className="w-full min-w-0 flex flex-col xl:flex-[2]"
             >
               <MessageActivityGraph role={role} theme={theme} />
+              
             </MotionCard>
 
             <div className="w-full min-w-0 flex flex-col gap-4 xl:flex-1">
@@ -183,26 +188,34 @@ const HeroSection = ({
         )}
 
         {isAdmin && (
-          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
-            <MotionCard
-              delay={0.36}
-              className="w-full min-w-0 flex flex-col xl:flex-[2]"
-            >
-              <CampaignMonitoring />
+          <>
+            <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+              <MotionCard
+                delay={0.36}
+                className="w-full min-w-0 flex flex-col xl:flex-[2]"
+              >
+                <CampaignMonitoring />
+              </MotionCard>
+              <MotionCard
+                delay={0.4}
+                className="w-full min-w-0 flex flex-col xl:flex-1"
+              >
+                <WorkflowHealth />
+              </MotionCard>
+            </div>
+            <MotionCard delay={0.44} className="w-full min-w-0">
+              <StatsSection />
             </MotionCard>
-            <MotionCard
-              delay={0.4}
-              className="w-full min-w-0 flex flex-col xl:flex-1"
-            >
-              <WorkflowHealth />
-            </MotionCard>
-          </div>
+          </>
+        )}
         )}
 
         {campaignsSection && (
-          <MotionCard delay={0.4} className="w-full min-w-0">
-            {campaignsSection}
-          </MotionCard>
+          <ScrollRevealCard className="w-full min-w-0">
+            <MotionCard delay={0.4} className="w-full min-w-0">
+              {campaignsSection}
+            </MotionCard>
+          </ScrollRevealCard>
         )}
       </MotionCard>
     </MotionParent>

@@ -19,7 +19,6 @@ import {
   SEMESTERS,
   useEngagementStore,
 } from "../store/useEngagementStore";
-import AnimatedNumber from "@shared/components/Dashboard/AnimatedNumber";
 import ThemedSelect from "@shared/components/Dashboard/ThemedSelect";
 import {
   DEPARTMENT_DEGREES_MAP,
@@ -27,6 +26,7 @@ import {
   getDegreesForDepartment,
   normalizeDeptKey,
 } from "../data/engagementData";
+import { CountUpOnScroll, ScrollRevealCard } from "@shared/components/Dashboard/CountUpOnScroll";
 
 const splitLabelLines = (text = "") => {
   const parenMatch = text.match(/^(.*?)\s*(\(.*\))$/);
@@ -487,531 +487,533 @@ const EngagementGraph = ({
   };
 
   return (
-    <section className="card w-full min-w-0">
-      {/* Top Header */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h2
-            className={`text-lg sm:text-xl font-bold tracking-tight ${
-              isDark ? "text-white" : "text-primary-text"
+    <ScrollRevealCard className="w-full min-w-0">
+      <section className="card w-full min-w-0">
+        {/* Top Header */}
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2
+              className={`text-lg sm:text-xl font-bold tracking-tight ${
+                isDark ? "text-white" : "text-primary-text"
+              }`}
+            >
+              Engagement graph
+            </h2>
+            <p
+              className={`text-xs mt-0.5 ${
+                isDark ? "text-slate-400" : "text-secondary-text"
+              }`}
+            >
+              {effectiveRole === "admin"
+                ? `Total sent and seen/read messages by ${(
+                    compareBy || "course"
+                  ).toLowerCase()}`
+                : "Total sent and seen/read messages for your students"}
+            </p>
+          </div>
+
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={resetFilters}
+            className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              isDark
+                ? "text-slate-300 hover:text-white"
+                : "text-secondary-text hover:text-primary-text-hover"
             }`}
           >
-            Engagement graph
-          </h2>
-          <p
-            className={`text-xs mt-0.5 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            {effectiveRole === "admin"
-              ? `Total sent and seen/read messages by ${(
-                  compareBy || "course"
-                ).toLowerCase()}`
-              : "Total sent and seen/read messages for your students"}
-          </p>
+            <RotateCcw size={13} />
+            Reset filters
+          </motion.button>
         </div>
 
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.96 }}
-          onClick={resetFilters}
-          className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
-            isDark
-              ? "text-slate-300 hover:text-white"
-              : "text-secondary-text hover:text-primary-text-hover"
-          }`}
-        >
-          <RotateCcw size={13} />
-          Reset filters
-        </motion.button>
-      </div>
+        {/* Timeline & Compare By */}
+        <div className="flex flex-wrap items-center gap-6 mt-5">
+          <div>
+            <span
+              className={`block text-xs font-medium mb-1.5 ${
+                isDark ? "text-slate-400" : "text-secondary-text"
+              }`}
+            >
+              Timeline
+            </span>
+            <div
+              className={`inline-flex rounded-xl border p-1 ${
+                isDark
+                  ? "bg-slate-950 border-slate-800"
+                  : "bg-slate-100 border-slate-200"
+              }`}
+            >
+              {["Day", "Week", "Month", "Year"].map((t) => (
+                <motion.button
+                  key={t}
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setTimeline(t)}
+                  className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+                    timeline === t
+                      ? "bg-blue-600 text-white shadow-xs"
+                      : isDark
+                        ? "text-slate-400 hover:text-slate-200"
+                        : "text-secondary-text hover:text-primary-text"
+                  }`}
+                >
+                  {t}
+                </motion.button>
+              ))}
+            </div>
+          </div>
 
-      {/* Timeline & Compare By */}
-      <div className="flex flex-wrap items-center gap-6 mt-5">
-        <div>
-          <span
-            className={`block text-xs font-medium mb-1.5 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            Timeline
-          </span>
-          <div
-            className={`inline-flex rounded-xl border p-1 ${
-              isDark
-                ? "bg-slate-950 border-slate-800"
-                : "bg-slate-100 border-slate-200"
-            }`}
-          >
-            {["Day", "Week", "Month", "Year"].map((t) => (
-              <motion.button
-                key={t}
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => setTimeline(t)}
-                className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
-                  timeline === t
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : isDark
-                      ? "text-slate-400 hover:text-slate-200"
-                      : "text-secondary-text hover:text-primary-text"
-                }`}
-              >
-                {t}
-              </motion.button>
-            ))}
+          <div>
+            <span
+              className={`block text-xs font-medium mb-1.5 ${
+                isDark ? "text-slate-400" : "text-secondary-text"
+              }`}
+            >
+              Compare by
+            </span>
+            <div
+              className={`inline-flex rounded-xl border p-1 ${
+                isDark
+                  ? "bg-slate-950 border-slate-800"
+                  : "bg-slate-100 border-slate-200"
+              }`}
+            >
+              {(effectiveRole === "admin"
+                ? ["Department", "Semester", "Course"]
+                : ["Course", "Semester"]
+              ).map((mode) => (
+                <motion.button
+                  key={mode}
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setCompareBy(mode)}
+                  className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+                    compareBy === mode
+                      ? "bg-blue-600 text-white shadow-xs"
+                      : isDark
+                        ? "text-slate-400 hover:text-slate-200"
+                        : "text-secondary-text hover:text-primary-text"
+                  }`}
+                >
+                  {mode}
+                </motion.button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div>
-          <span
-            className={`block text-xs font-medium mb-1.5 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            Compare by
-          </span>
-          <div
-            className={`inline-flex rounded-xl border p-1 ${
-              isDark
-                ? "bg-slate-950 border-slate-800"
-                : "bg-slate-100 border-slate-200"
-            }`}
-          >
-            {(effectiveRole === "admin"
-              ? ["Department", "Semester", "Course"]
-              : ["Course", "Semester"]
-            ).map((mode) => (
-              <motion.button
-                key={mode}
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => setCompareBy(mode)}
-                className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
-                  compareBy === mode
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : isDark
-                      ? "text-slate-400 hover:text-slate-200"
-                      : "text-secondary-text hover:text-primary-text"
-                }`}
-              >
-                {mode}
-              </motion.button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Filter Row 1 */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
-        <ThemedSelect
-          label="Department"
-          isDark={isDark}
-          isDisabled={isDepartmentDisabled}
-          showLockWhenDisabled
-          options={departmentOptions}
-          value={
-            departmentOptions.find((o) => o.value === selectedDepartment) ||
-            departmentOptions[0] ||
-            null
-          }
-          onChange={handleDepartmentChange}
-        />
-
-        {effectiveRole === "admin" && (
+        {/* Filter Row 1 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
           <ThemedSelect
-            label="Degree"
+            label="Department"
             isDark={isDark}
-            options={degreeOptions}
+            isDisabled={isDepartmentDisabled}
+            showLockWhenDisabled
+            options={departmentOptions}
             value={
-              degreeOptions.find((o) => o.value === selectedDegree) ||
-              degreeOptions[0] ||
+              departmentOptions.find((o) => o.value === selectedDepartment) ||
+              departmentOptions[0] ||
               null
             }
-            onChange={(opt) => opt && setFilter("degree", opt.value)}
+            onChange={handleDepartmentChange}
           />
-        )}
 
-        <ThemedSelect
-          label="Semester"
-          isDark={isDark}
-          options={semesterOptions}
-          value={
-            semesterOptions.find(
-              (o) => o.value === (filters.semester || "ALL_SEMESTERS")
-            ) || null
-          }
-          onChange={(opt) => opt && setFilter("semester", opt.value)}
-        />
-      </div>
+          {effectiveRole === "admin" && (
+            <ThemedSelect
+              label="Degree"
+              isDark={isDark}
+              options={degreeOptions}
+              value={
+                degreeOptions.find((o) => o.value === selectedDegree) ||
+                degreeOptions[0] ||
+                null
+              }
+              onChange={(opt) => opt && setFilter("degree", opt.value)}
+            />
+          )}
 
-      {/* Filter Row 2 */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-3.5">
-        <ThemedSelect
-          label={effectiveRole === "faculty" ? "Assigned course" : "Course"}
-          isDark={isDark}
-          isDisabled={isCourseDisabled}
-          placeholder={
-            isCourseDisabled ? "Disabled in this mode" : "Select course"
-          }
-          options={courseOptions}
-          value={
-            isCourseDisabled
-              ? { value: "ALL_COURSES", label: "Disabled for this comparison" }
-              : courseOptions.find(
-                  (o) => o.value === (filters.course || "ALL_COURSES")
-                ) || null
-          }
-          onChange={(opt) => opt && setFilter("course", opt.value)}
-        />
-
-        {effectiveRole === "admin" ? (
           <ThemedSelect
-            label="Audience"
+            label="Semester"
             isDark={isDark}
-            options={audienceOptions}
+            options={semesterOptions}
             value={
-              audienceOptions.find((o) => o.value === filters.audience) ||
-              audienceOptions[0] ||
-              null
-            }
-            onChange={(opt) => opt && setFilter("audience", opt.value)}
-          />
-        ) : (
-          <ThemedSelect
-            label="Class / section"
-            isDark={isDark}
-            options={sectionOptions}
-            value={
-              sectionOptions.find(
-                (o) => o.value === (filters.section || "ALL_SECTIONS")
+              semesterOptions.find(
+                (o) => o.value === (filters.semester || "ALL_SEMESTERS")
               ) || null
             }
-            onChange={(opt) => opt && setFilter("section", opt.value)}
+            onChange={(opt) => opt && setFilter("semester", opt.value)}
           />
-        )}
-
-        <ThemedSelect
-          label="Date range"
-          isDark={isDark}
-          options={dateRangeOptions}
-          value={
-            dateRangeOptions.find((o) => o.value === filters.dateRange) ||
-            dateRangeOptions[0] ||
-            null
-          }
-          onChange={(opt) => opt && setFilter("dateRange", opt.value)}
-        />
-      </div>
-
-      <p className="text-xs mt-2 text-muted-text">
-        {effectiveRole === "admin"
-          ? "These filters apply to engagement only."
-          : "Only students enrolled in your assigned courses."}
-      </p>
-
-      {/* Summary Strip */}
-      <motion.div
-        layout
-        transition={{ duration: 0.25 }}
-        className={`grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 rounded-xl border px-5 py-4 ${
-          isDark
-            ? "border-slate-800 bg-slate-950"
-            : "border-card-border bg-slate-50"
-        }`}
-      >
-        <div>
-          <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${
-              isDark ? "text-white" : "text-primary-text"
-            }`}
-          >
-            <AnimatedNumber
-              end={summary.sent}
-              duration={0.65}
-              resetKey={countKey}
-            />
-          </p>
-          <p
-            className={`text-xs mt-0.5 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            Messages sent
-          </p>
         </div>
-        <div
-          className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${
-            isDark ? "border-slate-800" : "border-card-border"
-          }`}
-        >
-          <p
-            className={`text-xl sm:text-2xl font-bold tabular-nums ${
-              isDark ? "text-white" : "text-primary-text"
-            }`}
-          >
-            <AnimatedNumber
-              end={summary.read}
-              duration={0.65}
-              resetKey={countKey}
-            />
-          </p>
-          <p
-            className={`text-xs mt-0.5 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            Messages read
-          </p>
-        </div>
-        <div
-          className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${
-            isDark ? "border-slate-800" : "border-card-border"
-          }`}
-        >
-          <p className="text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums">
-            <AnimatedNumber
-              end={summary.rate}
-              decimals={1}
-              suffix="%"
-              duration={0.65}
-              resetKey={countKey}
-            />
-          </p>
-          <p
-            className={`text-xs mt-0.5 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            Read rate
-          </p>
-        </div>
-      </motion.div>
 
-      {/* Legend */}
-      <div
-        className={`flex flex-wrap items-center gap-5 text-xs mt-5 mb-2 ${
-          isDark ? "text-slate-300" : "text-secondary-text"
-        }`}
-      >
-        <span className="inline-flex items-center gap-2">
-          <span
-            className={`w-3.5 h-3.5 rounded-xs border inline-block ${
-              isDark
-                ? "border-slate-500 bg-slate-800"
-                : "border-slate-400 bg-slate-100"
-            }`}
+        {/* Filter Row 2 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-3.5">
+          <ThemedSelect
+            label={effectiveRole === "faculty" ? "Assigned course" : "Course"}
+            isDark={isDark}
+            isDisabled={isCourseDisabled}
+            placeholder={
+              isCourseDisabled ? "Disabled in this mode" : "Select course"
+            }
+            options={courseOptions}
+            value={
+              isCourseDisabled
+                ? { value: "ALL_COURSES", label: "Disabled for this comparison" }
+                : courseOptions.find(
+                    (o) => o.value === (filters.course || "ALL_COURSES")
+                  ) || null
+            }
+            onChange={(opt) => opt && setFilter("course", opt.value)}
           />
-          Total sent (unread remainder)
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="w-3.5 h-3.5 rounded-xs bg-blue-600 inline-block" />
-          Seen / read
-        </span>
-      </div>
 
-      {/* Full-Width Chart Area (Pure Recharts Stacked Bars) */}
-      <div
-        className={`mt-1 w-full rounded-xl border px-2 sm:px-4 pt-4 pb-2 ${
-          isDark
-            ? "border-slate-800 bg-slate-950"
-            : "border-card-border bg-slate-50"
-        }`}
-      >
-        <AnimatePresence mode="wait">
-          {allChartItems.length === 0 ? (
-            <motion.div
-              key="empty-state"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="h-80 flex flex-col items-center justify-center text-center px-4"
-            >
-              <p
-                className={`text-sm font-semibold ${
-                  isDark ? "text-slate-200" : "text-primary-text"
-                }`}
-              >
-                No data available for this selection
-              </p>
-              <p
-                className={`text-xs mt-1 ${
-                  isDark ? "text-slate-400" : "text-secondary-text"
-                }`}
-              >
-                Try changing the department, degree, semester, or audience
-                filter.
-              </p>
-            </motion.div>
+          {effectiveRole === "admin" ? (
+            <ThemedSelect
+              label="Audience"
+              isDark={isDark}
+              options={audienceOptions}
+              value={
+                audienceOptions.find((o) => o.value === filters.audience) ||
+                audienceOptions[0] ||
+                null
+              }
+              onChange={(opt) => opt && setFilter("audience", opt.value)}
+            />
           ) : (
-            <motion.div
-              key={`chart-${countKey}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
+            <ThemedSelect
+              label="Class / section"
+              isDark={isDark}
+              options={sectionOptions}
+              value={
+                sectionOptions.find(
+                  (o) => o.value === (filters.section || "ALL_SECTIONS")
+                ) || null
+              }
+              onChange={(opt) => opt && setFilter("section", opt.value)}
+            />
+          )}
+
+          <ThemedSelect
+            label="Date range"
+            isDark={isDark}
+            options={dateRangeOptions}
+            value={
+              dateRangeOptions.find((o) => o.value === filters.dateRange) ||
+              dateRangeOptions[0] ||
+              null
+            }
+            onChange={(opt) => opt && setFilter("dateRange", opt.value)}
+          />
+        </div>
+
+        <p className="text-xs mt-2 text-muted-text">
+          {effectiveRole === "admin"
+            ? "These filters apply to engagement only."
+            : "Only students enrolled in your assigned courses."}
+        </p>
+
+        {/* Summary Strip */}
+        <motion.div
+          layout
+          transition={{ duration: 0.25 }}
+          className={`grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 rounded-xl border px-5 py-4 ${
+            isDark
+              ? "border-slate-800 bg-slate-950"
+              : "border-card-border bg-slate-50"
+          }`}
+        >
+          <div>
+            <p
+              className={`text-xl sm:text-2xl font-bold tabular-nums ${
+                isDark ? "text-white" : "text-primary-text"
+              }`}
             >
-              <div className="flex items-stretch h-88 w-full">
-                {/* Pinned Left Y-Axis Title */}
-                <div className="w-6 shrink-0 flex items-center justify-center select-none">
-                  <span
-                    style={{
-                      writingMode: "vertical-rl",
-                      transform: "rotate(180deg)",
-                    }}
-                    className={`text-xs font-medium tracking-wide whitespace-nowrap ${
-                      isDark ? "text-slate-400" : "text-secondary-text"
-                    }`}
-                  >
-                    {yAxisTitle}
-                  </span>
-                </div>
+              <CountUpOnScroll
+                target={summary.sent}
+                duration={650}
+                resetKey={countKey}
+              />
+            </p>
+            <p
+              className={`text-xs mt-0.5 ${
+                isDark ? "text-slate-400" : "text-secondary-text"
+              }`}
+            >
+              Messages sent
+            </p>
+          </div>
+          <div
+            className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${
+              isDark ? "border-slate-800" : "border-card-border"
+            }`}
+          >
+            <p
+              className={`text-xl sm:text-2xl font-bold tabular-nums ${
+                isDark ? "text-white" : "text-primary-text"
+              }`}
+            >
+              <CountUpOnScroll
+                target={summary.read}
+                duration={650}
+                resetKey={countKey}
+              />
+            </p>
+            <p
+              className={`text-xs mt-0.5 ${
+                isDark ? "text-slate-400" : "text-secondary-text"
+              }`}
+            >
+              Messages read
+            </p>
+          </div>
+          <div
+            className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${
+              isDark ? "border-slate-800" : "border-card-border"
+            }`}
+          >
+            <p className="text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums">
+              <CountUpOnScroll
+                target={summary.rate}
+                decimals={1}
+                suffix="%"
+                duration={650}
+                resetKey={countKey}
+              />
+            </p>
+            <p
+              className={`text-xs mt-0.5 ${
+                isDark ? "text-slate-400" : "text-secondary-text"
+              }`}
+            >
+              Read rate
+            </p>
+          </div>
+        </motion.div>
 
-                {/* Full-Width Scrollable Plot Area */}
-                <div
-                  ref={chartScrollRef}
-                  className="flex-1 min-w-0 w-full h-full overflow-x-auto overflow-y-hidden scrollbar-themed"
+        {/* Legend */}
+        <div
+          className={`flex flex-wrap items-center gap-5 text-xs mt-5 mb-2 ${
+            isDark ? "text-slate-300" : "text-secondary-text"
+          }`}
+        >
+          <span className="inline-flex items-center gap-2">
+            <span
+              className={`w-3.5 h-3.5 rounded-xs border inline-block ${
+                isDark
+                  ? "border-slate-500 bg-slate-800"
+                  : "border-slate-400 bg-slate-100"
+              }`}
+            />
+            Total sent (unread remainder)
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-3.5 h-3.5 rounded-xs bg-blue-600 inline-block" />
+            Seen / read
+          </span>
+        </div>
+
+        {/* Chart Area */}
+        <div
+          className={`mt-1 w-full rounded-xl border px-2 sm:px-4 pt-4 pb-2 ${
+            isDark
+              ? "border-slate-800 bg-slate-950"
+              : "border-card-border bg-slate-50"
+          }`}
+        >
+          <AnimatePresence mode="wait">
+            {allChartItems.length === 0 ? (
+              <motion.div
+                key="empty-state"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+                className="h-80 flex flex-col items-center justify-center text-center px-4"
+              >
+                <p
+                  className={`text-sm font-semibold ${
+                    isDark ? "text-slate-200" : "text-primary-text"
+                  }`}
                 >
-                  <div
-                    style={{ width: `${chartInnerWidth}px`, height: "100%" }}
-                  >
-                    <BarChart
-                      width={chartInnerWidth}
-                      height={346}
-                      data={allChartItems}
-                      margin={{ top: 24, right: 20, left: 4, bottom: 34 }}
-                      barCategoryGap="36%"
-                    >
-                      <CartesianGrid
-                        stroke={
-                          isDark
-                            ? "rgba(51, 65, 85, 0.35)"
-                            : "rgba(148, 163, 184, 0.35)"
-                        }
-                        vertical={false}
-                      />
-                      <XAxis
-                        dataKey="name"
-                        axisLine={{
-                          stroke: isDark
-                            ? "rgba(51, 65, 85, 0.55)"
-                            : "#cbd5e1",
-                        }}
-                        tickLine={false}
-                        interval={0}
-                        height={42}
-                        tick={<AdaptiveXTick isDark={isDark} />}
-                      />
-                      <YAxis
-                        domain={[0, maxValue]}
-                        tickFormatter={formatYAxisTick}
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{
-                          fill: isDark ? "#94a3b8" : "#64748b",
-                          fontSize: 11,
-                        }}
-                        width={42}
-                      />
-                      <Tooltip
-                        content={<CustomTooltip isDark={isDark} />}
-                        cursor={{
-                          fill: isDark
-                            ? "rgba(255, 255, 255, 0.03)"
-                            : "rgba(15, 23, 42, 0.04)",
-                        }}
-                      />
-
-                      {/* Bottom Stack: Seen / Read */}
-                      <Bar
-                        dataKey="seen"
-                        stackId="engagement"
-                        fill="#2563eb"
-                        barSize={52}
-                        radius={[6, 6, 6, 6]}
-                        isAnimationActive={true}
-                      >
-                        <LabelList
-                          dataKey="seen"
-                          position="insideBottom"
-                          formatter={(val) =>
-                            val > 0 ? Number(val).toLocaleString() : ""
-                          }
-                          fill="#ffffff"
-                          fontSize={11}
-                          fontWeight={700}
-                        />
-                      </Bar>
-
-                      {/* Top Stack: Unread Remainder (Completes Total Sent Bar) */}
-                      <Bar
-                        dataKey="unread"
-                        stackId="engagement"
-                        fill={isDark ? "rgba(30, 41, 59, 0.65)" : "#f1f5f9"}
-                        stroke={isDark ? "#475569" : "#94a3b8"}
-                        strokeWidth={1.3}
-                        barSize={52}
-                        radius={[6, 6, 0, 0]}
-                        isAnimationActive={true}
-                      >
-                        <LabelList
-                          dataKey="totalSent"
-                          position="top"
-                          formatter={(val) => Number(val).toLocaleString()}
-                          fill={isDark ? "#cbd5e1" : "#334155"}
-                          fontSize={11}
-                          fontWeight={600}
-                        />
-                      </Bar>
-                    </BarChart>
-                  </div>
-                </div>
-              </div>
-
-              {/* Centered X-Axis Label */}
-              <div className="flex items-center justify-between px-6 pt-1">
-                <span className="text-xs text-muted-text">
-                  {needsHorizontalScroll
-                    ? "Scroll horizontally to view all bars"
-                    : ""}
-                </span>
-                <span
-                  className={`text-xs font-medium ${
+                  No data available for this selection
+                </p>
+                <p
+                  className={`text-xs mt-1 ${
                     isDark ? "text-slate-400" : "text-secondary-text"
                   }`}
                 >
-                  {xAxisTitle}
-                </span>
-                <span className="w-24 hidden sm:inline-block" />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+                  Try changing the department, degree, semester, or audience
+                  filter.
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`chart-${countKey}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+              >
+                <div className="flex items-stretch h-88 w-full">
+                  {/* Pinned Left Y-Axis Title */}
+                  <div className="w-6 shrink-0 flex items-center justify-center select-none">
+                    <span
+                      style={{
+                        writingMode: "vertical-rl",
+                        transform: "rotate(180deg)",
+                      }}
+                      className={`text-xs font-medium tracking-wide whitespace-nowrap ${
+                        isDark ? "text-slate-400" : "text-secondary-text"
+                      }`}
+                    >
+                      {yAxisTitle}
+                    </span>
+                  </div>
 
-      {/* Footer Note */}
-      <div
-        className={`flex flex-wrap items-center justify-between gap-2 text-xs border-t pt-3 mt-4 ${
-          isDark
-            ? "text-slate-400 border-slate-800"
-            : "text-secondary-text border-card-border"
-        }`}
-      >
-        <span>
-          Full bar = total sent · Filled portion = seen/read ·{" "}
-          {effectiveRole === "admin"
-            ? `${allChartItems.length} ${xAxisTitle.toLowerCase()} shown`
-            : `Only your students (${allChartItems.length} ${xAxisTitle.toLowerCase()})`}
-        </span>
-        <span>
-          {effectiveRole === "admin"
-            ? "Admin view"
-            : `Faculty view (${facultyDepartment})`}
-        </span>
-      </div>
-    </section>
+                  {/* Full-Width Scrollable Plot Area */}
+                  <div
+                    ref={chartScrollRef}
+                    className="flex-1 min-w-0 w-full h-full overflow-x-auto overflow-y-hidden scrollbar-themed"
+                  >
+                    <div
+                      style={{ width: `${chartInnerWidth}px`, height: "100%" }}
+                    >
+                      <BarChart
+                        width={chartInnerWidth}
+                        height={346}
+                        data={allChartItems}
+                        margin={{ top: 24, right: 20, left: 4, bottom: 34 }}
+                        barCategoryGap="36%"
+                      >
+                        <CartesianGrid
+                          stroke={
+                            isDark
+                              ? "rgba(51, 65, 85, 0.35)"
+                              : "rgba(148, 163, 184, 0.35)"
+                          }
+                          vertical={false}
+                        />
+                        <XAxis
+                          dataKey="name"
+                          axisLine={{
+                            stroke: isDark
+                              ? "rgba(51, 65, 85, 0.55)"
+                              : "#cbd5e1",
+                          }}
+                          tickLine={false}
+                          interval={0}
+                          height={42}
+                          tick={<AdaptiveXTick isDark={isDark} />}
+                        />
+                        <YAxis
+                          domain={[0, maxValue]}
+                          tickFormatter={formatYAxisTick}
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{
+                            fill: isDark ? "#94a3b8" : "#64748b",
+                            fontSize: 11,
+                          }}
+                          width={42}
+                        />
+                        <Tooltip
+                          content={<CustomTooltip isDark={isDark} />}
+                          cursor={{
+                            fill: isDark
+                              ? "rgba(255, 255, 255, 0.03)"
+                              : "rgba(15, 23, 42, 0.04)",
+                          }}
+                        />
+
+                        {/* Bottom Stack: Seen / Read */}
+                        <Bar
+                          dataKey="seen"
+                          stackId="engagement"
+                          fill="#2563eb"
+                          barSize={52}
+                          radius={[6, 6, 6, 6]}
+                          isAnimationActive={true}
+                        >
+                          <LabelList
+                            dataKey="seen"
+                            position="insideBottom"
+                            formatter={(val) =>
+                              val > 0 ? Number(val).toLocaleString() : ""
+                            }
+                            fill="#ffffff"
+                            fontSize={11}
+                            fontWeight={700}
+                          />
+                        </Bar>
+
+                        {/* Top Stack: Unread Remainder (Completes Total Sent Bar) */}
+                        <Bar
+                          dataKey="unread"
+                          stackId="engagement"
+                          fill={isDark ? "rgba(30, 41, 59, 0.65)" : "#f1f5f9"}
+                          stroke={isDark ? "#475569" : "#94a3b8"}
+                          strokeWidth={1.3}
+                          barSize={52}
+                          radius={[6, 6, 0, 0]}
+                          isAnimationActive={true}
+                        >
+                          <LabelList
+                            dataKey="totalSent"
+                            position="top"
+                            formatter={(val) => Number(val).toLocaleString()}
+                            fill={isDark ? "#cbd5e1" : "#334155"}
+                            fontSize={11}
+                            fontWeight={600}
+                          />
+                        </Bar>
+                      </BarChart>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Centered X-Axis Label */}
+                <div className="flex items-center justify-between px-6 pt-1">
+                  <span className="text-xs text-muted-text">
+                    {needsHorizontalScroll
+                      ? "Scroll horizontally to view all bars"
+                      : ""}
+                  </span>
+                  <span
+                    className={`text-xs font-medium ${
+                      isDark ? "text-slate-400" : "text-secondary-text"
+                    }`}
+                  >
+                    {xAxisTitle}
+                  </span>
+                  <span className="w-24 hidden sm:inline-block" />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Footer Note */}
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 text-xs border-t pt-3 mt-4 ${
+            isDark
+              ? "text-slate-400 border-slate-800"
+              : "text-secondary-text border-card-border"
+          }`}
+        >
+          <span>
+            Full bar = total sent · Filled portion = seen/read ·{" "}
+            {effectiveRole === "admin"
+              ? `${allChartItems.length} ${xAxisTitle.toLowerCase()} shown`
+              : `Only your students (${allChartItems.length} ${xAxisTitle.toLowerCase()})`}
+          </span>
+          <span>
+            {effectiveRole === "admin"
+              ? "Admin view"
+              : `Faculty view (${facultyDepartment})`}
+          </span>
+        </div>
+      </section>
+    </ScrollRevealCard>
   );
 };
 

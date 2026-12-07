@@ -1,0 +1,54 @@
+/*Auth Feature/Auth/Components & Pages/Global*/
+/*Typography*/
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-auth-heading: #0b1c30;
+  --color-auth-body-text: #434655;
+  --color-auth-muted-text: #4b5563;
+  --color-auth-subtle-text: #6b7280;
+  --color-auth-text-strong: #111827;
+  --color-auth-inverse: #ffffff;
+  --color-auth-brand: #004ac6;
+  --color-auth-brand-hover: #003ea8;
+  --color-auth-form-btn: #0066fe;
+  --color-auth-form-btn-hover: #1d4ed8;
+  --color-auth-link-hover: #2563eb;
+  --color-auth-icon-gray: #808080;
+
+  --color-auth-glass-card: rgba(255, 255, 255, 0.12);
+  --color-auth-glass-card-sm: rgba(255, 255, 255, 0.5);
+  --color-auth-glass-border: rgba(255, 255, 255, 0.4);
+  --color-auth-card-border: #e5e7eb;
+  --color-auth-role-box-bg: #eff4ff;
+  --color-auth-role-box-border: #c4c6cf;
+  --color-auth-tab-active-bg: #ffffff;
+  --color-auth-tab-active-text: #000000;
+  --color-auth-field-label: #52525b;
+  --color-auth-field-border: #d1d5db;
+  --color-auth-field-border-focus: #3b82f6;
+  --color-auth-field-bg: rgba(249, 250, 251, 0.35);
+  --color-auth-field-bg-focus: #ffffff;
+}
+
+.dark {
+  --color-auth-heading: #f1f5f9;
+  --color-auth-body-text: #cbd5e1;
+  --color-auth-muted-text: #94a3b8;
+  --color-auth-subtle-text: #94a3b8;
+  --color-auth-text-strong: #f8fafc;
+  --color-auth-glass-card: rgba(15, 29, 54, 0.72);
+  --color-auth-glass-card-sm: rgba(15, 29, 54, 0.85);
+  --color-auth-glass-border: rgba(59, 130, 246, 0.28);
+  --color-auth-card-border: #1e293b;
+  --color-auth-role-box-bg: #142137;
+  --color-auth-role-box-border: #2a3d59;
+  --color-auth-tab-active-bg: #2563eb;
+  --color-auth-tab-active-text: #ffffff;
+  --color-auth-field-label: #cbd5e1;
+  --color-auth-field-border: #334155;
+  --color-auth-field-bg: rgba(15, 23, 42, 0.65);
+  --color-auth-field-bg-focus: #0f172a;
+}

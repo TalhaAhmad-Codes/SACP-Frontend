@@ -6,6 +6,7 @@ import {
   Routes,
   useParams,
 } from "react-router-dom";
+import "./index2.css";
 import DashboardNavbar from "./shared/components/Dashboard/DashboardNavbar";
 import Layout from "./shared/components/Dashboard/Layout";
 import StatsSection from "./features/dashboard/components/adminDashboard/statsSection";
@@ -68,11 +69,11 @@ const App = () => {
   }, [theme]);
 
   return (
-    <div className={`app w-full max-w-full overflow-x-hidden ${theme === "dark" ? "dark" : ""}`}>
+    <div className="app w-full max-w-full overflow-hidden">
       <BrowserRouter>
         <Suspense
           fallback={
-            <div className="min-h-screen flex items-center justify-center text-base text-gray-600 dark:text-gray-300 overflow-auto">
+            <div className="min-h-screen flex items-center justify-center text-base text-secondary-text">
               Loading...
             </div>
           }
@@ -85,8 +86,8 @@ const App = () => {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/login" element={<Auth initialView={"login"} />} />
-            <Route path="/signup" element={<Auth initialView={"register"} />} />
+            <Route path="/login" element={<Auth initialView="login" />} />
+            <Route path="/signup" element={<Auth initialView="register" />} />
 
             {/* Dynamic Role Routes: /admin, /faculty, /student */}
             <Route

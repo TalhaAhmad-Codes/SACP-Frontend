@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import StatCardData from "@features/dashboard/data/StatCardData";
-import AnimatedNumber from "@shared/components/Dashboard/AnimatedNumber";
+import { CountUpOnScroll } from "@shared/components/Dashboard/CountUpOnScroll";
 
 const CARD_STAGGER = 0.16;
 const CARD_SETTLE_TIME = 0.45;
@@ -85,7 +85,9 @@ const StatCards = ({ cardData, role = "student" }) => {
         const TrendIcon = stat.trend?.positive ? ArrowUpRight : ArrowDownRight;
         const parsedValue = parseStatValue(stat.value);
 
-        const countUpDelay = CARD_SETTLE_TIME + index * CARD_STAGGER;
+        const countUpDelayMs = Math.round(
+          (CARD_SETTLE_TIME + index * CARD_STAGGER) * 1000
+        );
 
         return (
           <motion.div
@@ -134,17 +136,16 @@ const StatCards = ({ cardData, role = "student" }) => {
                   {stat.title}
                 </p>
 
-                {/* Number on top, trend arrow + text below on mobile */}
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
                   <p className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-primary-text tabular-nums leading-tight">
                     {parsedValue ? (
-                      <AnimatedNumber
-                        end={parsedValue.numeric}
+                      <CountUpOnScroll
+                        target={parsedValue.numeric}
                         decimals={parsedValue.decimals}
                         prefix={parsedValue.prefix}
                         suffix={parsedValue.suffix}
-                        delay={countUpDelay}
-                        duration={1.8}
+                        delay={countUpDelayMs}
+                        duration={1800}
                         resetKey={`${normalizedRole}-${stat.id}-${stat.value}`}
                       />
                     ) : (
@@ -158,7 +159,7 @@ const StatCards = ({ cardData, role = "student" }) => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
                         duration: 0.35,
-                        delay: countUpDelay + 0.2,
+                        delay: CARD_SETTLE_TIME + index * CARD_STAGGER + 0.2,
                       }}
                       className={`inline-flex items-center gap-0.5 text-[11px] sm:text-xs font-semibold shrink-0 ${stat.accent?.trendColor || ""}`}
                     >
