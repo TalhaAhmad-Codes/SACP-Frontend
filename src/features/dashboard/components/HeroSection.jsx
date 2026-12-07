@@ -5,7 +5,11 @@ import MessageActivityGraph from "./MessageActivityGraph";
 import QuickActionsCard from "./QuickActionsCard";
 import StatCards from "./StatCards";
 import AImessageAnalysis from "./adminDashboard/AImessageAnalysisGraph";
-import StatsSection from "./adminDashboard/statsSection";
+import {
+  CampaignMonitoring,
+  WorkflowHealth,
+} from "./adminDashboard/statsSection";
+import SystemAlerts from "./adminDashboard/SystemAlerts";
 import TodayCommunication from "./facultyDashboard/TodayCommunication";
 import CommunicationInsights from "./facultyDashboard/CommunicationInsights";
 import StudentMessages from "./facultyDashboard/StudentMessages";
@@ -145,34 +149,54 @@ const HeroSection = ({
           <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
             <MotionCard
               delay={0.24}
-              className={`w-full min-w-0 flex flex-col ${
-                automationSection || alertsSection ? "xl:w-2/3" : "xl:w-full"
-              }`}
+              className="w-full min-w-0 flex flex-col xl:flex-[2]"
             >
               <MessageActivityGraph role={role} theme={theme} />
             </MotionCard>
 
-            {(automationSection || alertsSection) && (
-              <div className="w-full xl:w-1/3 min-w-0 flex flex-col gap-4">
-                {automationSection && (
-                  <MotionCard delay={0.28} className="w-full min-w-0 flex-1 flex flex-col">
-                    {automationSection}
-                  </MotionCard>
-                )}
-                {alertsSection && (
-                  <MotionCard delay={0.32} className="w-full min-w-0 flex-1 flex flex-col">
-                    {alertsSection}
-                  </MotionCard>
-                )}
-              </div>
-            )}
+            <div className="w-full min-w-0 flex flex-col gap-4 xl:flex-1">
+              <MotionCard
+                delay={0.28}
+                className="w-full min-w-0 flex-1 flex flex-col"
+              >
+                <SystemAlerts />
+              </MotionCard>
+
+              {automationSection && (
+                <MotionCard
+                  delay={0.32}
+                  className="w-full min-w-0 flex-1 flex flex-col"
+                >
+                  {automationSection}
+                </MotionCard>
+              )}
+              {alertsSection && (
+                <MotionCard
+                  delay={0.36}
+                  className="w-full min-w-0 flex-1 flex flex-col"
+                >
+                  {alertsSection}
+                </MotionCard>
+              )}
+            </div>
           </div>
         )}
 
         {isAdmin && (
-          <MotionCard delay={0.36} className="w-full min-w-0">
-            <StatsSection />
-          </MotionCard>
+          <div className="flex flex-col xl:flex-row gap-4 items-stretch w-full">
+            <MotionCard
+              delay={0.36}
+              className="w-full min-w-0 flex flex-col xl:flex-[2]"
+            >
+              <CampaignMonitoring />
+            </MotionCard>
+            <MotionCard
+              delay={0.4}
+              className="w-full min-w-0 flex flex-col xl:flex-1"
+            >
+              <WorkflowHealth />
+            </MotionCard>
+          </div>
         )}
 
         {campaignsSection && (
