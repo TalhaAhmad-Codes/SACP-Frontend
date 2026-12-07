@@ -5,7 +5,7 @@ import { FadeUp } from "@shared/components/FadeUp";
 // Call to action - Home Page
 const CTASection = memo(function CTASection() {
   return (
-    <section className="py-20 px-4 md:px-6 bg-bg-features">
+    <section className="py-20 px-4 md:px-6 bg-bg-features ">
       <div className="max-w-300 mx-auto">
         <FadeUp>
           <div className="bg-white border border-border-surface rounded-3xl px-8 py-16 text-center shadow-sm">
