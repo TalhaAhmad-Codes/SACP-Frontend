@@ -2,38 +2,27 @@ import { useMemo } from "react";
 import Select from "react-select";
 import { Lock } from "lucide-react";
 
-const getSelectStyles = (isDark) => ({
+const getSelectStyles = () => ({
   control: (base, state) => ({
     ...base,
     minHeight: "42px",
+    fontSize: "var(--text-themed-select-control)",
     backgroundColor: state.isDisabled
-      ? isDark
-        ? "rgba(15, 23, 42, 0.45)"
-        : "#f1f5f9"
-      : isDark
-        ? "rgba(15, 23, 42, 0.85)"
-        : "#ffffff",
+      ? "var(--color-themed-select-bg-disabled)"
+      : "var(--color-themed-select-bg)",
     borderColor: state.isFocused
-      ? "#2563eb"
+      ? "var(--color-themed-select-border-focus)"
       : state.isDisabled
-        ? isDark
-          ? "rgba(51, 65, 85, 0.45)"
-          : "#e2e8f0"
-        : isDark
-          ? "rgba(51, 65, 85, 0.85)"
-          : "#cbd5e1",
+        ? "var(--color-themed-select-border-disabled)"
+        : "var(--color-themed-select-border)",
     borderRadius: "10px",
-    boxShadow: "none",
+    boxShadow: "var(--shadow-themed-select-control)",
     cursor: state.isDisabled ? "not-allowed" : "pointer",
     opacity: state.isDisabled ? 0.7 : 1,
     "&:hover": {
       borderColor: state.isDisabled
-        ? isDark
-          ? "rgba(51, 65, 85, 0.45)"
-          : "#e2e8f0"
-        : isDark
-          ? "#475569"
-          : "#94a3b8",
+        ? "var(--color-themed-select-hover-border-disabled)"
+        : "var(--color-themed-select-hover-border)",
     },
   }),
   valueContainer: (base) => ({
@@ -42,30 +31,30 @@ const getSelectStyles = (isDark) => ({
   }),
   singleValue: (base, state) => ({
     ...base,
-    color: state.isDisabled ? "#94a3b8" : isDark ? "#f1f5f9" : "#0f172a",
-    fontSize: "12px",
+    color: state.isDisabled
+      ? "var(--color-themed-select-value-disabled)"
+      : "var(--color-themed-select-value)",
+    fontSize: "var(--text-themed-select-control)",
     fontWeight: 600,
   }),
   input: (base) => ({
     ...base,
-    color: isDark ? "#f8fafc" : "#0f172a",
-    fontSize: "12px",
+    color: "var(--color-themed-select-input)",
+    fontSize: "var(--text-themed-select-control)",
     margin: 0,
     padding: 0,
   }),
   placeholder: (base) => ({
     ...base,
-    color: isDark ? "#64748b" : "#94a3b8",
-    fontSize: "12px",
+    color: "var(--color-themed-select-placeholder)",
+    fontSize: "var(--text-themed-select-control)",
   }),
   menu: (base) => ({
     ...base,
-    backgroundColor: isDark ? "#0f1e38" : "#ffffff",
-    border: isDark ? "1px solid rgba(51, 65, 85, 0.9)" : "1px solid #e2e8f0",
+    backgroundColor: "var(--color-themed-select-menu-bg)",
+    border: "1px solid var(--color-themed-select-menu-border)",
     borderRadius: "10px",
-    boxShadow: isDark
-      ? "0 12px 28px rgba(0, 0, 0, 0.45)"
-      : "0 10px 25px rgba(15, 23, 42, 0.08)",
+    boxShadow: "var(--shadow-themed-select-menu)",
     overflow: "hidden",
     zIndex: 40,
   }),
@@ -75,21 +64,25 @@ const getSelectStyles = (isDark) => ({
   }),
   option: (base, state) => ({
     ...base,
-    fontSize: "12px",
+    fontSize: "var(--text-themed-select-option)",
     borderRadius: "7px",
     cursor: "pointer",
     backgroundColor: state.isSelected
-      ? "#2563eb"
+      ? "var(--color-themed-select-option-selected-bg)"
       : state.isFocused
-        ? isDark
-          ? "rgba(37, 99, 235, 0.22)"
-          : "#eff6ff"
+        ? "var(--color-themed-select-option-hover-bg)"
         : "transparent",
-    color: state.isSelected ? "#ffffff" : isDark ? "#e2e8f0" : "#1e293b",
+    color: state.isSelected
+      ? "var(--color-themed-select-option-selected)"
+      : state.isFocused
+        ? "var(--color-themed-select-option-hover-text)"
+        : "var(--color-themed-select-option)",
   }),
   dropdownIndicator: (base, state) => ({
     ...base,
-    color: state.isDisabled ? "#94a3b8" : isDark ? "#94a3b8" : "#475569",
+    color: state.isDisabled
+      ? "var(--color-themed-select-indicator-disabled)"
+      : "var(--color-themed-select-indicator)",
     paddingRight: "8px",
   }),
   indicatorSeparator: () => ({ display: "none" }),
@@ -97,7 +90,6 @@ const getSelectStyles = (isDark) => ({
 
 const ThemedSelect = ({
   label,
-  isDark = false,
   isDisabled = false,
   showLockWhenDisabled = false,
   options = [],
@@ -105,19 +97,24 @@ const ThemedSelect = ({
   onChange,
   placeholder,
 }) => {
-  const styles = useMemo(() => getSelectStyles(isDark), [isDark]);
+  const styles = useMemo(() => getSelectStyles(), []);
 
   return (
     <div>
       {label && (
         <label
-          className={`flex items-center justify-between text-xs font-medium mb-1.5 ${
-            isDark ? "text-slate-400" : "text-secondary-text"
-          }`}
+          style={{
+            color: "var(--color-themed-select-label)",
+            fontSize: "var(--text-themed-select-label)",
+          }}
+          className="flex items-center justify-between font-medium mb-1.5"
         >
           <span>{label}</span>
           {isDisabled && showLockWhenDisabled && (
-            <Lock size={11} className="text-muted-text" />
+            <Lock
+              size={11}
+              style={{ color: "var(--color-themed-select-lock-icon)" }}
+            />
           )}
         </label>
       )}
