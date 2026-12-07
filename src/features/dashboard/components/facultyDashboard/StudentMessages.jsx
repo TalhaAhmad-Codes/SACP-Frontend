@@ -9,7 +9,7 @@ export default function StudentMessages({ data }) {
               <span className="w-2 h-2 rounded-full bg-red-400 mt-1.5"></span>
               <div><p className="text-sm font-medium">{m.name}</p><p className="text-xs text-gray-400">{m.msg}</p></div>
             </div>
-            <span className={`text-[11px] ${m.tagColor}`}>{m.tag}</span>
+            <span className={`text-xs ${m.tagColor}`}>{m.tag}</span>
           </div>
         ))}
       </div>
