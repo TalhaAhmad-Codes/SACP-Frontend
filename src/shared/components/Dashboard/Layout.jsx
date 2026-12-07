@@ -4,6 +4,14 @@ import { Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Sidebar from "@shared/components/Dashboard/Sidebar";
 import DashboardNavbar from "@shared/components/Dashboard/DashboardNavbar";
+import Footer from "./DashboardFooter";
+
+const FOOTER_DATA = {
+  title: "SACP Portal",
+  version: "v1.0.0",
+  links: ["Privacy", "Terms", "Support"],
+  sla: "99.9% Uptime",
+};
 
 const Layout = ({ role, theme, setTheme }) => {
   const location = useLocation();
@@ -48,20 +56,24 @@ const Layout = ({ role, theme, setTheme }) => {
           user={user}
         />
 
-        {/* Independent scroll area for route content */}
-        <main className="flex flex-col flex-1 pt-6 pb-20 sm:pb-8 px-3 sm:px-6 min-w-0 overflow-y-auto scrollbar-themed">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="flex-1 min-w-0"
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+        {/* Independent scroll area for route content + Footer */}
+        <main className="flex flex-col flex-1 pb-16 sm:pb-0 min-w-0 overflow-y-auto scrollbar-themed">
+          <div className="flex-1 flex flex-col pt-6 pb-8 px-3 sm:px-6 min-w-0">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="flex-1 min-w-0"
+              >
+                <Outlet />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <Footer data={FOOTER_DATA} />
         </main>
       </div>
     </div>

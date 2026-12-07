@@ -6,7 +6,10 @@ import {
   Routes,
   useParams,
 } from "react-router-dom";
+import DashboardNavbar from "./shared/components/Dashboard/DashboardNavbar";
 import Layout from "./shared/components/Dashboard/Layout";
+import StatsSection from "./features/dashboard/components/adminDashboard/statsSection";
+import AiMessageGraph from "./features/dashboard/components/adminDashboard/AImessageAnalysisGraph.jsx";
 
 // Landing & Auth Pages
 const HomePage = lazy(() => import("@features/landing-page/pages/HomePage"));
@@ -75,6 +78,9 @@ const App = () => {
           }
         >
           <Routes>
+            <Route path="/stats" element={<StatsSection />} />
+            <Route path="/aimessage" element={<AiMessageGraph />} />
+            <Route path="/dashboard" element={<DashboardNavbar />} />
             {/* Public Landing & Auth Routes */}
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />

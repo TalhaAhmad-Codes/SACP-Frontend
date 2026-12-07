@@ -9,6 +9,7 @@ const AdminDashboard = ({ role, cardData }) => {
   return (
     <div className="min-w-0 h-full flex flex-col gap-4">
       <MainSection cardData={resolvedCards} role={role} user={user} />
+    
     </div>
   );
 };

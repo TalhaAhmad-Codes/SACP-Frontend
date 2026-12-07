@@ -42,6 +42,11 @@ html {
   /* Primary & Secondary Text Tokens (defined first) */
   --color-primary-text: #0f172a;
   --color-secondary-text: #64748b;
+    /* ── Body text ── */
+  --color-body-text: #434655;          /* paragraphs → text-body-text */
+  --color-body-muted: #737686;         /* small captions → text-body-muted */
+  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
+  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
 
   /* Fonts */
   --font-poppins: "Poppins", sans-serif;
@@ -51,15 +56,9 @@ html {
      previously hard-coded in the components, so the design is unchanged)
      ════════════════════════════════════════════════════════════════ */
 
-  /* ── Headings ── */
-  --color-heading: #0b1c30;            /* primary heading  → text-heading */
-  --color-heading-secondary: #1e293b;  /* card / sub heading → text-heading-secondary */
 
-  /* ── Body text ── */
-  --color-body-text: #434655;          /* paragraphs → text-body-text */
-  --color-body-muted: #737686;         /* small captions → text-body-muted */
-  --color-body-subtle: #64748b;        /* card descriptions → text-body-subtle */
-  --color-inverse: #ffffff;            /* text on dark / brand surfaces → text-inverse */
+  
+
 
   /* ── Brand ── */
   --color-brand: #004ac6;              /* landing primary blue → bg-brand / text-brand */
@@ -322,6 +321,7 @@ html {
 
   /* Extra non-class sizes */
   --text-xxs: 6px;
+  --text-small: 10px;
 
   --color-primary-text-hover: #1d4ed8;
   --color-muted-text: #94a3b8;
@@ -434,6 +434,40 @@ html {
     border-color: var(--color-action-secondary-hover-border);
     box-shadow: 0 6px 18px -4px rgb(37 99 235 / 0.28);
   }}
+  .search-popup-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.search-popup-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-popup-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 4px;
+}
+
+.search-popup-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.search-popup-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+:is(.dark, .dark *) .search-popup-scroll {
+  scrollbar-color: #334155 transparent;
+}
+
+:is(.dark, .dark *) .search-popup-scroll::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
+
+:is(.dark, .dark *) .search-popup-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #475569;
+}
 
 .dark {
   --color-layout-bg: #0f1628;
