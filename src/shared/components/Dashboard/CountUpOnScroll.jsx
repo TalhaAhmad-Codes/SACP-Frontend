@@ -131,18 +131,33 @@ export function ScrollRevealCard({
   threshold = 0.15,
   delayMs = 0,
   className = "",
+  isLocked = false, // ⭐ YE ADD KIYA HAI
 }) {
-  const [visible, setVisible] = useState(false);
+  const [visibilityState, setVisibilityState] = useState(() => ({
+    isLocked,
+    visible: false,
+  }));
+
+  if (visibilityState.isLocked !== isLocked) {
+    setVisibilityState({ isLocked, visible: false });
+  }
+
+  const visible = visibilityState.visible;
   const containerRef = useRef(null);
 
   useEffect(() => {
+    // ⭐ Gate band hai to observe hi mat karo, chhupa raho
+    if (isLocked) {
+      return;
+    }
+
     const node = containerRef.current;
     if (!node) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setVisibilityState((current) => ({ ...current, visible: true }));
           observer.disconnect();
         }
       },
@@ -151,7 +166,7 @@ export function ScrollRevealCard({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, isLocked]); // ⭐ isLocked change hone pe dobara check karo
 
   return (
     <div
