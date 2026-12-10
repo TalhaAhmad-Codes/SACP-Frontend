@@ -5,6 +5,7 @@ import PlatfornSection from "@features/landing-page/components/about/PlatformSec
 import TeamSection from "@features/landing-page/components/about/Team";
 import { FadeUp } from "@shared/components/FadeUp";
 import Footer from "@shared/components/Footer";
+import "../LandingPage.css";
 
 function AboutPage() {
   return (

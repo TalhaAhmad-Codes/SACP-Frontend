@@ -355,21 +355,7 @@ html {
 }
 
 /* Themed scrollbar for the dashboard main area */
-.scrollbar-themed {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
-}
-.scrollbar-themed::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-.scrollbar-themed::-webkit-scrollbar-track {
-  background: var(--color-scrollbar-track);
-}
-.scrollbar-themed::-webkit-scrollbar-thumb {
-  background: var(--color-scrollbar-thumb);
-  border-radius: 9999px;
-}
+
 
 @layer components {
   .card {
@@ -552,42 +538,7 @@ html {
   --color-header-pill-text: #cbd5e1;
 }
 
-@keyframes badge-breathe {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35);
-  }
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
-  }
-}
 
-@keyframes bell-wiggle {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  20% {
-    transform: rotate(-10deg);
-  }
-  40% {
-    transform: rotate(8deg);
-  }
-  60% {
-    transform: rotate(-5deg);
-  }
-  80% {
-    transform: rotate(3deg);
-  }
-}
-
-@utility animate-badge-breathe {
-  animation: badge-breathe 2.4s ease-in-out infinite;
-}
-
-@utility animate-bell-wiggle {
-  animation: bell-wiggle 0.6s ease-in-out;
-}
 
 @layer base {
   /* Default Theme */

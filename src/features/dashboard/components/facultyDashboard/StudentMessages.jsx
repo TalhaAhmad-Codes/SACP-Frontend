@@ -1,9 +1,15 @@
 import { motion } from "framer-motion";
 import Card from "@shared/components/Dashboard/Card";
+import "../../Dashboard.css";
 
-export default function StudentMessages({ data }) {
+export default function StudentMessages({ data = [] }) {
   return (
-    <Card title="Student messages" subtitle="All prioritized queries from your students" footer="View all messages →">
+    <Card
+      title="Student messages"
+      subtitle="All prioritized queries from your students"
+      footer="View all messages →"
+      className="h-full"
+    >
       <div className="space-y-4">
         {data.map((m, index) => (
           <motion.div
@@ -15,10 +21,16 @@ export default function StudentMessages({ data }) {
             className="flex justify-between items-start"
           >
             <div className="flex gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-400 mt-1.5"></span>
-              <div><p className="text-sm font-medium text-gray-800 dark:text-gray-100">{m.name}</p><p className="text-xs text-gray-400 dark:text-gray-400">{m.msg}</p></div>
+              <span
+                style={{ backgroundColor: "var(--color-dash-accent-rose)" }}
+                className="w-2 h-2 rounded-full mt-1.5 shrink-0"
+              />
+              <div>
+                <p className="text-sm font-medium text-primary-text">{m.name}</p>
+                <p className="text-xs text-secondary-text">{m.msg}</p>
+              </div>
             </div>
-            <span className={`text-xs ${m.tagColor}`}>{m.tag}</span>
+            <span className={`text-xs ${m.tagColor || "text-secondary-text"}`}>{m.tag}</span>
           </motion.div>
         ))}
       </div>

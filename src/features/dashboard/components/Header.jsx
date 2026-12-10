@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Calendar, Download, Mail, Megaphone, Plus } from "lucide-react";
+import { Calendar, Mail } from "lucide-react";
+import ButtonPrimary from "@shared/components/Dashboard/ButtonPrimary";
 
 const headerContainerVariants = {
   hidden: { opacity: 0 },
@@ -26,7 +27,7 @@ const headerElementVariants = {
   },
 };
 
-const Header = ({ user, role, onExportReport }) => {
+const Header = ({ user, role }) => {
   const navigate = useNavigate();
   const isFaculty = role === "faculty";
   const isAdmin = role === "admin";
@@ -77,7 +78,7 @@ const Header = ({ user, role, onExportReport }) => {
       {isFaculty && (
         <motion.div
           variants={headerElementVariants}
-          className="flex flex-wrap items-center gap-2.5 font-poppins shrink-0"
+          className="hidden lg:flex items-center gap-2.5 font-poppins shrink-0"
         >
           <motion.div
             variants={headerElementVariants}
@@ -86,18 +87,6 @@ const Header = ({ user, role, onExportReport }) => {
             <Calendar size={14} />
             <span>Dec 1, 2026</span>
           </motion.div>
-
-          <motion.button
-            type="button"
-            variants={headerElementVariants}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate("/announcements/new")}
-            className="header-btn-primary"
-          >
-            <Megaphone size={15} />
-            <span>Send announcement</span>
-          </motion.button>
         </motion.div>
       )}
 
@@ -108,30 +97,27 @@ const Header = ({ user, role, onExportReport }) => {
         >
           <motion.div
             variants={headerElementVariants}
-            className="header-date-pill"
+            className="hidden lg:flex header-date-pill"
           >
             <Calendar size={14} />
             <span>Dec 1, 2026</span>
           </motion.div>
 
-          <motion.button
-            type="button"
-            variants={headerElementVariants}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate("/messages")}
-            className="header-btn-primary"
-          >
-            <Mail size={15} />
-            <span>Open messages</span>
-          </motion.button>
+          <motion.div variants={headerElementVariants}>
+            <ButtonPrimary
+              icon={Mail}
+              onClick={() => navigate("/messages")}
+            >
+              <span>Open messages</span>
+            </ButtonPrimary>
+          </motion.div>
         </motion.div>
       )}
 
       {isAdmin && (
         <motion.div
           variants={headerElementVariants}
-          className="flex flex-col items-start md:items-end gap-2 font-poppins shrink-0"
+          className="hidden lg:flex flex-col items-end gap-2 font-poppins shrink-0"
         >
           <motion.span
             variants={headerElementVariants}
@@ -139,37 +125,6 @@ const Header = ({ user, role, onExportReport }) => {
           >
             Tuesday, 1 December 2026
           </motion.span>
-
-          <motion.div
-            variants={headerElementVariants}
-            className="flex flex-wrap items-center gap-2.5"
-          >
-            <motion.button
-              type="button"
-              variants={headerElementVariants}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() =>
-                onExportReport ? onExportReport() : navigate("/reports/export")
-              }
-              className="header-btn-outline"
-            >
-              <Download size={15} />
-              <span>Export report</span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              variants={headerElementVariants}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => navigate("/campaigns/new")}
-              className="header-btn-primary"
-            >
-              <Plus size={15} />
-              <span>Create campaign</span>
-            </motion.button>
-          </motion.div>
         </motion.div>
       )}
     </motion.div>

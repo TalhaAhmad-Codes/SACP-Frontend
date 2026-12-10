@@ -11,6 +11,10 @@ import DashboardNavbar from "./shared/components/Dashboard/DashboardNavbar";
 import Layout from "./shared/components/Dashboard/Layout";
 import StatsSection from "./features/dashboard/components/adminDashboard/statsSection";
 import AiMessageGraph from "./features/dashboard/components/adminDashboard/AImessageAnalysisGraph.jsx";
+import QuickActions2 from "./features/dashboard/components/QuickActions2.jsx";
+import ButtonPrimary from "./shared/components/Dashboard/ButtonPrimary.jsx";
+import ButtonSecondary from "./shared/components/Dashboard/ButtonSecondary.jsx";
+import ButtonThird from "./shared/components/Dashboard/ButtonThird.jsx";
 
 // Landing & Auth Pages
 const HomePage = lazy(() => import("@features/landing-page/pages/HomePage"));
@@ -79,6 +83,12 @@ const App = () => {
           }
         >
           <Routes>
+            <Route className="" path={"/Button1"} element={<ButtonPrimary>Hello</ButtonPrimary>}/>
+            <Route path={"/Button2"} element={<ButtonSecondary>Hello</ButtonSecondary>}/>
+          <Route path={"/Button3"} element={<ButtonThird>Hello</ButtonThird>}/>
+
+
+            <Route path="/practice" element={<QuickActions2/>} />
             <Route path="/stats" element={<StatsSection />} />
             <Route path="/aimessage" element={<AiMessageGraph />} />
             <Route path="/dashboard" element={<DashboardNavbar />} />
