@@ -1,4 +1,5 @@
-import { Brain, Sparkles } from "lucide-react";
+// src/features/dashboard/components/adminDashboard/AImessageAnalysisGraph.jsx
+import { Brain } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
@@ -11,41 +12,32 @@ const data = [
   { name: "Spam", value: 300, fill: "#f59e0b" },
   { name: "Other", value: 200, fill: "#14b8a6" },
 ];
-
 const ranges = ["monthly", "weekly", "daily"];
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.25, delay },
+});
 
 function AiMessageGraph() {
   const [range, setRange] = useState("monthly");
   const totalMessages = data.reduce((total, item) => total + item.value, 0);
-
   return (
     <Card
-      title={
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
-            <Brain aria-hidden="true" size={20} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="truncate text-sm font-bold text-slate-900 dark:text-slate-100 sm:text-base">
-              AI Message Analysis
-            </h2>
-          </div>
-          <span className="hidden shrink-0 items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-200 sm:flex">
-            <Sparkles aria-hidden="true" size={12} />
-            AI insights
-          </span>
-        </div>
-      }
+      title="AI Message Analysis"
       subtitle="Message priority breakdown"
+      icon={Brain}
+      iconColor="violet"
+      badge="AI insights"
       className="flex w-full min-w-0 flex-col transition-all duration-300 hover:shadow-lg"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+      <div className="flex min-w-0 items-center justify-between gap-2">
+        <span className="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-400">
           Time range
         </span>
         <div
           aria-label="Message analysis time range"
-          className="flex items-center rounded-lg bg-slate-100 p-1 dark:bg-slate-700/70"
+          className="flex shrink-0 items-center rounded-lg bg-slate-100 p-1 dark:bg-slate-700/70"
           role="group"
         >
           {ranges.map((option) => (
@@ -54,18 +46,13 @@ function AiMessageGraph() {
               type="button"
               aria-pressed={range === option}
               onClick={() => setRange(option)}
-              className={`rounded-md px-2 py-1 text-[11px] font-semibold capitalize transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 ${
-                range === option
-                  ? "bg-white text-violet-700 shadow-sm dark:bg-slate-600 dark:text-violet-200"
-                  : "text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
-              }`}
+              className={`whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold capitalize transition-colors focus-visible:outline focus-visible:outline-violet-500 ${range === option ? "bg-white text-violet-700 shadow-sm dark:bg-slate-600 dark:text-violet-200" : "text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"}`}
             >
               {option}
             </button>
           ))}
         </div>
       </div>
-
       <div className="mt-2 min-w-0 flex-1">
         <motion.div
           aria-label={`Message analysis chart, ${totalMessages.toLocaleString()} messages`}
@@ -92,7 +79,6 @@ function AiMessageGraph() {
               <Tooltip
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;
-
                   const item = payload[0].payload;
                   return (
                     <Card className="px-3 py-2 shadow-lg">
@@ -119,39 +105,46 @@ function AiMessageGraph() {
             </span>
           </div>
         </motion.div>
-
-        <div className="mt-1 grid grid-cols-1 gap-2">
-          {data.map((item, index) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: index * 0.06 }}
-              whileHover={{ y: -2 }}
-              className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50/80 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-700/40"
-            >
-              <span className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: item.fill }}
-                />
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  {item.name}
+        <div className="mt-1 grid min-w-0 grid-cols-1 gap-2">
+          {data.map((item, index) => {
+            const rowBg = {
+              Important:
+                "bg-violet-50/80 border-violet-100 dark:bg-violet-500/10 dark:border-violet-500/20",
+              "Low priority":
+                "bg-blue-50/80 border-blue-100 dark:bg-blue-500/10 dark:border-blue-500/20",
+              Spam: "bg-amber-50/80 border-amber-100 dark:bg-amber-500/10 dark:border-amber-500/20",
+              Other:
+                "bg-teal-50/80 border-teal-100 dark:bg-teal-500/10 dark:border-teal-500/20",
+            }[item.name];
+            return (
+              <motion.div
+                key={item.name}
+                {...fadeUp(index * 0.06)}
+                whileHover={{ y: -2 }}
+                className={`flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border px-3 py-2.5 ${rowBg}`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: item.fill }}
+                  />
+                  <span className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
+                    {item.name}
+                  </span>
                 </span>
-              </span>
-              <CountUpOnScroll
-                target={item.value}
-                duration={1400}
-                delay={100 + index * 60}
-                className="shrink-0 text-xs font-bold text-slate-900 dark:text-slate-100"
-              />
-            </motion.div>
-          ))}
+                <CountUpOnScroll
+                  target={item.value}
+                  duration={1400}
+                  delay={100 + index * 60}
+                  className="shrink-0 whitespace-nowrap text-xs font-bold tabular-nums text-slate-900 dark:text-slate-100"
+                />
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </Card>
   );
 }
-
 export default AiMessageGraph;

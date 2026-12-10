@@ -1,46 +1,42 @@
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+
 
 @theme {
-  /* ── Quick Actions Strip (Refined Blue) ── */
   --text-quick-action-label: 0.6875rem;
   --text-quick-action-btn: 0.75rem;
   --color-quick-action-label: #64748b;
   --color-quick-action-first: #1d4ed8;
   --color-quick-action: #1e3a8a;
-  --color-quick-action-active-text: #ffffff;
-  --color-quick-action-focus-text: #ffffff;
   --color-quick-action-bar-bg: #ffffff;
   --color-quick-action-first-bg: #eff6ff;
   --color-quick-action-bg: #ffffff;
   --color-quick-action-active: #2563eb;
-  --color-quick-action-focus-bg: #2563eb;
-  --color-hover-quick-action-first-text: #ffffff;
-  --color-hover-quick-action-text: #ffffff;
-  --color-hover-quick-action-first: #1d4ed8;
-  --color-hover-quick-action-first-border: #1d4ed8;
-  --color-hover-quick-action: #2563eb;
-  --color-hover-quick-action-border: #2563eb;
-  --color-hover-quick-action-active: #1d4ed8;
   --color-quick-action-bar-border: #e2e8f0;
   --color-quick-action-first-border: #93c5fd;
   --color-quick-action-border: #dbeafe;
   --color-quick-action-active-border: transparent;
-  --color-quick-action-focus-border: #1d4ed8;
-  --color-quick-action-focus-ring: rgba(37, 99, 235, 0.24);
-  --shadow-quick-action-bar: none;
-  --shadow-quick-action-first: none;
-  --shadow-quick-action-first-hover: 0 4px 12px -2px rgba(29, 78, 216, 0.28);
-  --shadow-quick-action-btn: none;
-  --shadow-quick-action-btn-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.24);
-  --shadow-quick-action-active: none;
-  --shadow-quick-action-active-hover: 0 4px 14px -2px rgba(29, 78, 216, 0.3);
-  --shadow-quick-action-focus: 0 0 0 2px rgba(37, 99, 235, 0.22), 0 4px 10px -2px rgba(37, 99, 235, 0.2);
   --color-quick-action-first-icon: #2563eb;
   --color-quick-action-icon: #2563eb;
-  --color-quick-action-active-icon: #ffffff;
-
-  /* ── StatCards ── */
+  --color-quick-action-active-text: #ffffff;
+  --color-quick-action-focus-text: var(--color-quick-action-active-text);
+  --color-quick-action-focus-bg: var(--color-quick-action-active);
+  --color-quick-action-focus-border: var(--color-quick-action-first);
+  --color-quick-action-focus-ring: rgba(37, 99, 235, 0.24);
+  --color-quick-action-active-icon: var(--color-quick-action-active-text);
+  --color-hover-quick-action-first-text: var(--color-quick-action-active-text);
+  --color-hover-quick-action-text: var(--color-quick-action-active-text);
+  --color-hover-quick-action-first: var(--color-quick-action-first);
+  --color-hover-quick-action-first-border: var(--color-quick-action-first);
+  --color-hover-quick-action: var(--color-quick-action-active);
+  --color-hover-quick-action-border: var(--color-quick-action-active);
+  --color-hover-quick-action-active: var(--color-quick-action-first);
+  --shadow-quick-action-bar: none;
+  --shadow-quick-action-first: none;
+  --shadow-quick-action-btn: none;
+  --shadow-quick-action-active: none;
+  --shadow-quick-action-first-hover: 0 4px 12px -2px rgba(29, 78, 216, 0.28);
+  --shadow-quick-action-btn-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.24);
+  --shadow-quick-action-active-hover: 0 4px 14px -2px rgba(29, 78, 216, 0.3);
+  --shadow-quick-action-focus: 0 0 0 2px rgba(37, 99, 235, 0.22), 0 4px 10px -2px rgba(37, 99, 235, 0.2);
   --text-stat-card-title: 0.875rem;
   --text-stat-card-value: 1.875rem;
   --text-stat-card-trend: 0.75rem;
@@ -58,8 +54,6 @@
   --shadow-stat-card-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --color-stat-card-icon: #2563eb;
   --color-stat-card-action-icon: #94a3b8;
-
-  /* ── Header ── */
   --text-role-sm: clamp(0.75rem, 0.75rem, 0.875rem);
   --text-welcome: 1.5rem;
   --text-welcome-md: 1.6rem;
@@ -70,28 +64,26 @@
   --color-role: #2461F5;
   --color-subText: #607694;
   --color-header-pill-text: #334155;
+  --color-header-pill-bg: #ffffff;
+  --color-header-pill-border: #e2e8f0;
+  --color-header-pill-icon: #334155;
+  --color-header-icon: #1d4ed8;
+  --font-dash-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-action-primary-text: #ffffff;
   --color-action-secondary-text: #1d4ed8;
-  --color-header-pill-bg: #ffffff;
   --color-action-primary-bg: #2563eb;
   --color-action-secondary-bg: #ffffff;
   --color-action-secondary-hover-text: #1d4ed8;
   --color-action-primary-hover: #1d4ed8;
   --color-action-secondary-hover: #f8fafc;
   --color-action-secondary-hover-bg: #f8fafc;
-  --color-header-pill-border: #e2e8f0;
   --color-action-secondary-border: #e2e8f0;
   --color-action-primary-hover-border: transparent;
   --color-action-secondary-hover-border: #cbd5e1;
   --shadow-header-btn-primary: 0 8px 22px -4px rgb(37 99 235 / 0.45);
   --shadow-header-btn-outline: 0 6px 18px -4px rgb(37 99 235 / 0.28);
-  --color-header-icon: #1d4ed8;
-  --color-header-pill-icon: #334155;
-  --font-dash-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-
-  /* ── Dashboard Panels, Graphs, Alerts, Campaigns, Workflows & AI ── */
   --color-dash-subcard-bg: #f8fafc;
---color-dash-subcard-border: #e2e8f0;
+  --color-dash-subcard-border: #e2e8f0;
   --color-dash-surface-subtle: #f8fafc;
   --color-dash-surface-muted: #f1f5f9;
   --color-dash-surface-hover: #f8fafc;
@@ -126,19 +118,14 @@
     border-color: var(--color-hover-quick-action-border);
     box-shadow: var(--shadow-quick-action-btn-hover);
   }
-  .qa-btn:hover svg {
-    color: var(--color-hover-quick-action-text) !important;
-  }
+  .qa-btn:hover svg { color: var(--color-hover-quick-action-text) !important; }
   .qa-btn:focus-visible {
     color: var(--color-quick-action-focus-text);
     background-color: var(--color-quick-action-focus-bg);
     border-color: var(--color-quick-action-focus-border);
     box-shadow: var(--shadow-quick-action-focus);
   }
-  .qa-btn:focus-visible svg {
-    color: var(--color-quick-action-focus-text) !important;
-  }
-
+  .qa-btn:focus-visible svg { color: var(--color-quick-action-focus-text) !important; }
   .qa-btn-first {
     font-size: var(--text-quick-action-btn);
     color: var(--color-quick-action-first);
@@ -152,19 +139,14 @@
     border-color: var(--color-hover-quick-action-first-border);
     box-shadow: var(--shadow-quick-action-first-hover);
   }
-  .qa-btn-first:hover svg {
-    color: var(--color-hover-quick-action-first-text) !important;
-  }
+  .qa-btn-first:hover svg { color: var(--color-hover-quick-action-first-text) !important; }
   .qa-btn-first:focus-visible {
     color: var(--color-quick-action-focus-text);
     background-color: var(--color-quick-action-focus-bg);
     border-color: var(--color-quick-action-focus-border);
     box-shadow: var(--shadow-quick-action-focus);
   }
-  .qa-btn-first:focus-visible svg {
-    color: var(--color-quick-action-focus-text) !important;
-  }
-
+  .qa-btn-first:focus-visible svg { color: var(--color-quick-action-focus-text) !important; }
   .qa-btn-active {
     font-size: var(--text-quick-action-btn);
     color: var(--color-quick-action-active-text);
@@ -172,9 +154,7 @@
     border-color: var(--color-quick-action-active-border);
     box-shadow: var(--shadow-quick-action-active);
   }
-  .qa-btn-active svg {
-    color: var(--color-quick-action-active-icon) !important;
-  }
+  .qa-btn-active svg { color: var(--color-quick-action-active-icon) !important; }
   .qa-btn-active:hover {
     background-color: var(--color-hover-quick-action-active);
     box-shadow: var(--shadow-quick-action-active-hover);
@@ -183,114 +163,95 @@
     background-color: var(--color-hover-quick-action-active);
     box-shadow: var(--shadow-quick-action-focus);
   }
+  .header-date-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-header-pill-text);
+    background-color: var(--color-header-pill-bg);
+    border: 1px solid var(--color-header-pill-border);
+  }
 }
 
 .dark {
-  /* ── Quick Actions Strip (Refined Blue - Dark) ── */
-  --text-quick-action-label: 0.6875rem;
-  --text-quick-action-btn: 0.75rem;
-  --color-quick-action-label: #7b8ca6;
+  --color-quick-action-label: #94a3b8;
   --color-quick-action-first: #93c5fd;
-  --color-quick-action: #cbd5e1;
-  --color-quick-action-active-text: #ffffff;
-  --color-quick-action-focus-text: #ffffff;
-  --color-quick-action-bar-bg: #0f1d36;
-  --color-quick-action-first-bg: rgba(37, 99, 235, 0.22);
-  --color-quick-action-bg: #142137;
-  --color-quick-action-active: #2563eb;
-  --color-quick-action-focus-bg: #2563eb;
-  --color-hover-quick-action-first-text: #ffffff;
-  --color-hover-quick-action-text: #ffffff;
-  --color-hover-quick-action-first: #1d4ed8;
-  --color-hover-quick-action-first-border: #60a5fa;
-  --color-hover-quick-action: #2563eb;
-  --color-hover-quick-action-border: #60a5fa;
-  --color-hover-quick-action-active: #1d4ed8;
-  --color-quick-action-bar-border: #1e293b;
-  --color-quick-action-first-border: rgba(96, 165, 250, 0.45);
-  --color-quick-action-border: #2a3d59;
-  --color-quick-action-active-border: transparent;
+  --color-quick-action: #e2e8f0;
+  --color-quick-action-bar-bg: #101c33;
+  --color-quick-action-first-bg: rgba(37, 99, 235, 0.28);
+  --color-quick-action-bg: #16263f;
+  --color-quick-action-bar-border: #22354f;
+  --color-quick-action-first-border: rgba(96, 165, 250, 0.55);
+  --color-quick-action-border: #2e4460;
   --color-quick-action-focus-border: #93c5fd;
-  --color-quick-action-focus-ring: rgba(96, 165, 250, 0.28);
-  --shadow-quick-action-bar: none;
-  --shadow-quick-action-first: none;
-  --shadow-quick-action-first-hover: 0 4px 14px -2px rgba(37, 99, 235, 0.36);
-  --shadow-quick-action-btn: none;
-  --shadow-quick-action-btn-hover: 0 4px 14px -2px rgba(37, 99, 235, 0.32);
-  --shadow-quick-action-active: none;
-  --shadow-quick-action-active-hover: 0 4px 14px -2px rgba(37, 99, 235, 0.38);
-  --shadow-quick-action-focus: 0 0 0 2px rgba(96, 165, 250, 0.28), 0 4px 12px -2px rgba(37, 99, 235, 0.28);
-  --color-quick-action-first-icon: #60a5fa;
-  --color-quick-action-icon: #60a5fa;
-  --color-quick-action-active-icon: #ffffff;
-
-  /* ── StatCards ── */
-  --text-stat-card-title: 0.875rem;
-  --text-stat-card-value: 1.875rem;
-  --text-stat-card-trend: 0.75rem;
-  --text-stat-card-subtext: 0.75rem;
-  --color-stat-card-title: #94a3b8;
-  --color-stat-card-value: #f1f5f9;
-  --color-stat-card-subtext: #64748b;
-  --color-stat-card-bg: #0f1d36;
-  --color-stat-card-secondary-bg: #142137;
-  --color-stat-card-hover-text: #60a5fa;
-  --color-stat-card-hover-bg: rgba(59, 130, 246, 0.12);
-  --color-stat-card-border: #1e293b;
-  --color-stat-card-secondary-border: #2a3d59;
-  --shadow-stat-card: none;
-  --shadow-stat-card-hover: 0 12px 28px -6px rgb(2 6 23 / 0.55);
-  --color-stat-card-icon: #94a3b8;
-  --color-stat-card-action-icon: #64748b;
-
-  /* ── Header ── */
-  --text-role-sm: clamp(0.75rem, 0.75rem, 0.875rem);
-  --text-welcome: 1.5rem;
-  --text-welcome-md: 1.6rem;
-  --text-welcome-lg: 2rem;
-  --color-dash-eyebrow: #cbd5e1;
+  --color-quick-action-focus-ring: rgba(96, 165, 250, 0.35);
+  --color-quick-action-first-icon: #7db4ff;
+  --color-quick-action-icon: #7db4ff;
+  --color-hover-quick-action-first-border: #60a5fa;
+  --color-hover-quick-action-border: #60a5fa;
+  --shadow-quick-action-first-hover: 0 6px 18px -2px rgba(37, 99, 235, 0.45);
+  --shadow-quick-action-btn-hover: 0 6px 18px -2px rgba(37, 99, 235, 0.4);
+  --shadow-quick-action-active-hover: 0 6px 18px -2px rgba(37, 99, 235, 0.45);
+  --shadow-quick-action-focus: 0 0 0 2px rgba(96, 165, 250, 0.35), 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+  --color-stat-card-title: #aab8cc;
+  --color-stat-card-value: #ffffff;
+  --color-stat-card-subtext: #8a9ab0;
+  --color-stat-card-bg: #101c33;
+  --color-stat-card-secondary-bg: #16263f;
+  --color-stat-card-hover-text: #7db4ff;
+  --color-stat-card-hover-bg: rgba(59, 130, 246, 0.18);
+  --color-stat-card-border: #22354f;
+  --color-stat-card-secondary-border: #2e4460;
+  --shadow-stat-card: 0 2px 10px -2px rgb(0 0 0 / 0.45);
+  --shadow-stat-card-hover: 0 14px 30px -6px rgb(0 0 0 / 0.65);
+  --color-stat-card-icon: #aab8cc;
+  --color-stat-card-action-icon: #8a9ab0;
+  --color-dash-eyebrow: #dbe6f5;
   --color-dash-welcome: #ffffff;
-  --color-dash-name: #2563eb;
-  --color-role: #8CB2FF;
-  --color-subText: #94a3b8;
-  --color-header-pill-text: #cbd5e1;
-  --color-action-primary-text: #ffffff;
-  --color-action-secondary-text: #60a5fa;
-  --color-header-pill-bg: #142137;
-  --color-action-primary-bg: #2563eb;
-  --color-action-secondary-bg: #142137;
-  --color-action-secondary-hover-text: #93c5fd;
-  --color-action-primary-hover: #1d4ed8;
-  --color-action-secondary-hover: #1a2c48;
-  --color-action-secondary-hover-bg: #1a2c48;
-  --color-header-pill-border: #2a3d59;
-  --color-action-secondary-border: #2a3d59;
-  --color-action-primary-hover-border: transparent;
-  --color-action-secondary-hover-border: #3b557a;
-  --shadow-header-btn-primary: 0 8px 22px -4px rgb(37 99 235 / 0.45);
-  --shadow-header-btn-outline: 0 6px 18px -4px rgb(37 99 235 / 0.28);
-  --color-header-icon: #60a5fa;
-  --color-header-pill-icon: #cbd5e1;
-
-  /* ── Dashboard Panels, Graphs, Alerts, Campaigns, Workflows & AI (Dark) ── */
-  --color-dash-subcard-bg: #142238;
---color-dash-subcard-border: #243652;
-  --color-dash-surface-subtle: #0b1528;
-  --color-dash-surface-muted: #142137;
-  --color-dash-surface-hover: rgba(59, 130, 246, 0.12);
-  --color-dash-border-subtle: #1e293b;
-  --color-dash-accent-blue: #60a5fa;
-  --color-dash-accent-blue-soft: rgba(37, 99, 235, 0.18);
-  --color-dash-accent-emerald: #34d399;
-  --color-dash-accent-emerald-soft: rgba(16, 185, 129, 0.16);
+  --color-dash-name: #60a5fa;
+  --color-role: #9cc2ff;
+  --color-subText: #aab8cc;
+  --color-header-pill-text: #e2e8f0;
+  --color-header-pill-bg: #16263f;
+  --color-header-pill-border: #2e4460;
+  --color-header-pill-icon: #e2e8f0;
+  --color-header-icon: #7db4ff;
+  --color-action-secondary-text: #7db4ff;
+  --color-action-secondary-bg: #16263f;
+  --color-action-secondary-hover-text: #a5c8ff;
+  --color-action-secondary-hover: #1e3050;
+  --color-action-secondary-hover-bg: #1e3050;
+  --color-action-secondary-border: #2e4460;
+  --color-action-secondary-hover-border: #46648f;
+  --color-dash-subcard-bg: #16263f;
+  --color-dash-subcard-border: #2e4460;
+  --color-dash-surface-subtle: #0d182b;
+  --color-dash-surface-muted: #16263f;
+  --color-dash-surface-hover: rgba(59, 130, 246, 0.18);
+  --color-dash-border-subtle: #2e4460;
+  --color-dash-accent-blue: #7db4ff;
+  --color-dash-accent-blue-soft: rgba(37, 99, 235, 0.28);
+  --color-dash-accent-emerald: #4ade80;
+  --color-dash-accent-emerald-soft: rgba(16, 185, 129, 0.22);
   --color-dash-accent-amber: #fbbf24;
-  --color-dash-accent-amber-soft: rgba(245, 158, 11, 0.16);
+  --color-dash-accent-amber-soft: rgba(245, 158, 11, 0.22);
   --color-dash-accent-rose: #fb7185;
-  --color-dash-accent-rose-soft: rgba(244, 63, 94, 0.16);
-  --color-dash-accent-violet: #a78bfa;
-  --color-dash-accent-violet-soft: rgba(139, 92, 246, 0.18);
-  --color-dash-pie-important: #a78bfa;
-  --color-dash-pie-low: #60a5fa;
+  --color-dash-accent-rose-soft: rgba(244, 63, 94, 0.22);
+  --color-dash-accent-violet: #c4b5fd;
+  --color-dash-accent-violet-soft: rgba(139, 92, 246, 0.28);
+  --color-dash-pie-important: #c4b5fd;
+  --color-dash-pie-low: #7db4ff;
   --color-dash-pie-spam: #fbbf24;
   --color-dash-pie-other: #2dd4bf;
+  /* My campaigns + Student messages - Dark labels fix */
+  --color-campaign-completed-text: #6ee7b7;
+  --color-campaign-scheduled-text: #93c5fd;
+  --color-campaign-draft-text: #cbd5e1;
+  --color-tag-high: #fda4af;
+  --color-tag-progress: #fcd34d;
+  --color-tag-resolved: #6ee7b7;
 }

@@ -9,7 +9,6 @@ import Card from "@shared/components/Dashboard/Card";
 
 const CARD_STAGGER = 0.16;
 const CARD_SETTLE_TIME = 0.45;
-
 const cardsGridVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -17,7 +16,6 @@ const cardsGridVariants = {
     transition: { when: "beforeChildren", staggerChildren: CARD_STAGGER },
   },
 };
-
 const cardVariants = {
   hidden: { opacity: 0, y: 18, scale: 0.97 },
   visible: {
@@ -42,13 +40,17 @@ const parseStatValue = (rawValue) => {
 
 const StatCards = ({ cardData, role = "student", onComplete }) => {
   const navigate = useNavigate();
-  const normalizedRole = typeof role === "object" ? role?.role : role || "student";
+  const normalizedRole =
+    typeof role === "object" ? role?.role : role || "student";
   const allRoleData = StatCardData();
-  const baseCards = cardData || allRoleData[normalizedRole] || allRoleData.student;
+  const baseCards =
+    cardData || allRoleData[normalizedRole] || allRoleData.student;
 
   useEffect(() => {
     if (!onComplete) return;
-    const totalTime = Math.round((CARD_SETTLE_TIME + baseCards.length * CARD_STAGGER + 0.4) * 1000);
+    const totalTime = Math.round(
+      (CARD_SETTLE_TIME + baseCards.length * CARD_STAGGER + 0.4) * 1000,
+    );
     const timer = setTimeout(() => onComplete(), totalTime);
     return () => clearTimeout(timer);
   }, [normalizedRole, baseCards.length, onComplete]);
@@ -57,11 +59,13 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
     baseCards.length === 3
       ? "grid-cols-2 md:grid-cols-3"
       : "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
-
   const handleCardAction = (stat) => {
-    const destination = `/${normalizedRole}/${stat.subpath || "academic"}`;
-    navigate(destination, {
-      state: { fromStatId: stat.id, fromStatTitle: stat.title, role: normalizedRole },
+    navigate(`/${normalizedRole}/${stat.subpath || "academic"}`, {
+      state: {
+        fromStatId: stat.id,
+        fromStatTitle: stat.title,
+        role: normalizedRole,
+      },
     });
   };
 
@@ -78,14 +82,18 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
         const IconComponent = stat.icon;
         const TrendIcon = stat.trend?.positive ? ArrowUpRight : ArrowDownRight;
         const parsedValue = parseStatValue(stat.value);
-        const countUpDelayMs = Math.round((CARD_SETTLE_TIME + index * CARD_STAGGER) * 1000);
+        const countUpDelayMs = Math.round(
+          (CARD_SETTLE_TIME + index * CARD_STAGGER) * 1000,
+        );
         const detailText = stat.subtext || stat.comparison;
-
         return (
           <motion.div
             key={stat.id}
             variants={cardVariants}
-            whileHover={{ y: -4, transition: { type: "spring", stiffness: 420, damping: 24 } }}
+            whileHover={{
+              y: -4,
+              transition: { type: "spring", stiffness: 420, damping: 24 },
+            }}
             whileTap={{ scale: 0.985 }}
             className="group min-w-0 cursor-default"
           >
@@ -98,7 +106,10 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
                     className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 transition-shadow duration-200 ${stat.accent?.iconShadow || ""} ${stat.accent?.iconBg || ""} ${stat.accent?.iconColor || ""}`}
                   >
                     {IconComponent && (
-                      <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.1} />
+                      <IconComponent
+                        className="w-4 h-4 sm:w-5 sm:h-5"
+                        strokeWidth={2.1}
+                      />
                     )}
                   </motion.div>
                   <button
@@ -110,14 +121,15 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
                     }}
                     className={`flex items-center justify-center overflow-hidden text-gray-400 cursor-pointer dark:hover:text-gray-200 dark:hover:bg-slate-700 hover:bg-gray-100 p-1.5 sm:p-2.5 rounded-full transition-all duration-200 absolute right-0 top-0 -translate-y-1/4 translate-x-1/4 opacity-80 group-hover:opacity-100 group-hover:scale-110 ${stat.accent?.iconShadow || ""}`}
                   >
-                    <ArrowUpRight className="w-4 h-4 sm:w-6 sm:h-6" strokeWidth={1.75} />
+                    <ArrowUpRight
+                      className="w-4 h-4 sm:w-6 sm:h-6"
+                      strokeWidth={1.75}
+                    />
                   </button>
                 </div>
-
                 <p className="text-xs sm:text-sm font-medium text-secondary-text line-clamp-2 pr-4">
                   {stat.title}
                 </p>
-
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
                   <p className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-primary-text tabular-nums leading-tight">
                     {parsedValue ? (
@@ -145,8 +157,15 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
                       className={`inline-flex items-center gap-0.5 text-xs font-semibold shrink-0 ${stat.accent?.trendColor || ""}`}
                     >
                       <motion.span
-                        animate={{ y: stat.trend.positive ? [0, -2, 0] : [0, 2, 0] }}
-                        transition={{ repeat: Infinity, repeatDelay: 2.8, duration: 0.9, ease: "easeInOut" }}
+                        animate={{
+                          y: stat.trend.positive ? [0, -2, 0] : [0, 2, 0],
+                        }}
+                        transition={{
+                          repeat: Infinity,
+                          repeatDelay: 2.8,
+                          duration: 0.9,
+                          ease: "easeInOut",
+                        }}
                       >
                         <TrendIcon size={12} strokeWidth={2.5} />
                       </motion.span>
@@ -155,7 +174,6 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
                   )}
                 </div>
               </div>
-
               {detailText && (
                 <p className="text-xs text-muted-text leading-snug line-clamp-2 mt-1">
                   {detailText}
@@ -168,5 +186,4 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
     </motion.div>
   );
 };
-
 export default StatCards;

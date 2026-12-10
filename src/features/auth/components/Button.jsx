@@ -1,3 +1,4 @@
+// src/features/auth/components/Button.jsx
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 

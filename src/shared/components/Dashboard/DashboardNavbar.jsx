@@ -1,8 +1,9 @@
+// src/shared/components/Dashboard/DashboardNavbar.jsx
 import {
   ArrowLeft,
   ArrowUpRight,
-  BellIcon,
-  MessageCircleIcon,
+  Bell,
+  MessageCircle,
   Sun,
   Moon,
   Menu,
@@ -40,15 +41,9 @@ function DashboardNavbar({
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const desktopSearchRef = useRef(null);
-
   const [active, setActive] = useState("light");
   const [localSearch, setLocalSearch] = useState("");
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.innerWidth < 640 &&
-      pathname.replace(/\/+$/, "").endsWith("/search")
-  );
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
 
   const userRole =
@@ -66,7 +61,6 @@ function DashboardNavbar({
     normalizedPath === communicationPath ||
     normalizedPath.startsWith(`${communicationPath}/`);
   const isSearchRoute = normalizedPath.endsWith("/search");
-
   const currentTheme = theme ?? active;
   const currentSearch =
     setSearchQuery !== undefined ? searchQuery : localSearch;
@@ -75,83 +69,64 @@ function DashboardNavbar({
     const q = currentSearch.trim().toLowerCase();
     if (!q) return SEARCH_DESTINATIONS;
     return SEARCH_DESTINATIONS.filter((item) =>
-      item.label.toLowerCase().includes(q)
+      item.label.toLowerCase().includes(q),
     );
   }, [currentSearch]);
 
   useEffect(() => {
     if (!popupOpen) return;
-
-    const handleOutsideClick = (event) => {
+    const handleOutside = (e) => {
       if (
         desktopSearchRef.current &&
-        !desktopSearchRef.current.contains(event.target)
-      ) {
+        !desktopSearchRef.current.contains(e.target)
+      )
         setPopupOpen(false);
-      }
     };
-
-    const handleEscape = (event) => {
-      if (event.key === "Escape") {
-        setPopupOpen(false);
-      }
+    const handleEscape = (e) => {
+      if (e.key === "Escape") setPopupOpen(false);
     };
-
-    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleEscape);
     return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, [popupOpen]);
 
   const handleSearchChange = (val) => {
-    if (setSearchQuery) {
-      setSearchQuery(val);
-    } else {
-      setLocalSearch(val);
-    }
+    setSearchQuery ? setSearchQuery(val) : setLocalSearch(val);
     setPopupOpen(true);
   };
-
   const handleSelectItem = (item) => {
     if (!item) return;
     setPopupOpen(false);
     navigate(`/${userRole}/${item.pathSuffix}`);
   };
-
   const handleSearchSubmit = () => {
     if (filteredItems.length > 0) {
       handleSelectItem(filteredItems[0]);
       return;
     }
-    const trimmed = currentSearch.trim();
     const params = new URLSearchParams();
-    if (trimmed) params.set("q", trimmed);
+    if (currentSearch.trim()) params.set("q", currentSearch.trim());
     const qs = params.toString();
     setPopupOpen(false);
     navigate(qs ? `${targetSearchPath}?${qs}` : targetSearchPath);
   };
-
   const handleMobileSearchOpen = () => {
     setMobileSearchOpen(true);
-    const trimmed = currentSearch.trim();
     const params = new URLSearchParams();
-    if (trimmed) params.set("q", trimmed);
+    if (currentSearch.trim()) params.set("q", currentSearch.trim());
     const qs = params.toString();
     navigate(qs ? `${targetSearchPath}?${qs}` : targetSearchPath);
   };
-
   const handleMobileSearchClose = () => {
     setMobileSearchOpen(false);
-    if (isSearchRoute) {
-      navigate(-1);
-    }
+    if (isSearchRoute) navigate(-1);
   };
-
-  const handleSelectTheme = (nextTheme) => {
-    setActive(nextTheme);
-    setTheme?.(nextTheme);
+  const handleSelectTheme = (next) => {
+    setActive(next);
+    setTheme?.(next);
   };
 
   return (
@@ -164,15 +139,13 @@ function DashboardNavbar({
       {mobileSearchOpen ? (
         <div className="flex sm:hidden items-center gap-2 w-full">
           <motion.button
-            type="button"
             whileTap={{ scale: 0.92 }}
             aria-label="Close mobile search"
             onClick={handleMobileSearchClose}
-            className="rounded-full w-10 h-10 flex items-center justify-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
+            className="rounded-full w-10 h-10 flex items-center justify-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover cursor-pointer shrink-0"
           >
             <ArrowLeft strokeWidth={2.2} size={20} />
           </motion.button>
-
           <div className="flex-1 min-w-0">
             <SearchInput
               value={currentSearch}
@@ -183,33 +156,21 @@ function DashboardNavbar({
         </div>
       ) : (
         <>
-          <motion.span
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, delay: 0.05 }}
-            className="hidden tracking-wide text-page-title text-primary-text md:block font-bold font-mono text-center px-4"
-          >
+          <span className="hidden tracking-wide text-page-title text-primary-text md:block font-bold font-mono text-center px-4">
             Dashboard
-          </motion.span>
-
-          {/* Left: Menu Button (sm to md) + Mobile Logo (< sm) */}
+          </span>
           <div className="flex items-center gap-3 min-w-0">
             <motion.button
-              type="button"
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
               aria-label="Open navigation menu"
               onClick={() => setOpen(true)}
-              className="hidden sm:flex md:hidden bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
+              className="hidden sm:flex md:hidden bg-transparent rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover cursor-pointer shrink-0"
             >
               <Menu strokeWidth={2.2} size={23} />
             </motion.button>
-
             {!open && (
-              <motion.div
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.25 }}
+              <div
                 onClick={() => navigate(`/${userRole}/dashboard`)}
                 className="flex sm:hidden items-center gap-2.5 shrink-0 cursor-pointer"
               >
@@ -218,27 +179,25 @@ function DashboardNavbar({
                   alt="SACP"
                   className="w-10 h-10 object-contain shrink-0"
                 />
-                <span className="brand text-brand-wordmark text-brand-text-SAC whitespace-nowrap">
+                <span className="text-brand-wordmark text-brand-text-SAC whitespace-nowrap">
                   S<span className="lam">Λ</span>C
                   <span className="text-brand-text-P">P</span>
                 </span>
-              </motion.div>
+              </div>
             )}
           </div>
 
-          {/* Middle: Desktop-Only (lg+) Search Input + 6-Item Pop-up */}
           <div
             ref={desktopSearchRef}
             onClick={() => setPopupOpen(true)}
             onFocus={() => setPopupOpen(true)}
-            className="relative hidden sm:flex sm:max-w-sm md:max-w-xs  lg:max-w-sm 2xl:max-w-lg w-full min-w-0 mx-3"
+            className="relative hidden sm:flex sm:max-w-sm md:max-w-xs lg:max-w-sm 2xl:max-w-lg w-full min-w-0 mx-3"
           >
             <SearchInput
               value={currentSearch}
               onChange={handleSearchChange}
               onSearch={handleSearchSubmit}
             />
-
             <AnimatePresence>
               {popupOpen && (
                 <motion.div
@@ -256,7 +215,6 @@ function DashboardNavbar({
                     </span>
                     <button
                       type="button"
-                      aria-label="Close search popup"
                       onClick={(e) => {
                         e.stopPropagation();
                         setPopupOpen(false);
@@ -266,8 +224,6 @@ function DashboardNavbar({
                       <X size={14} />
                     </button>
                   </div>
-
-                  {/* ~44px per item * 6 items = 264px viewport height; scrolls if > 6 */}
                   <div className="max-h-66 overflow-y-auto pr-0.5 flex flex-col gap-1">
                     {filteredItems.length > 0 ? (
                       filteredItems.map((item) => (
@@ -295,142 +251,99 @@ function DashboardNavbar({
             </AnimatePresence>
           </div>
 
-          {/* Right Controls */}
           <div className="flex gap-2 md:gap-3 items-center justify-end shrink-0">
-            {/* Theme Switcher (Desktop) */}
             <div
               role="group"
               aria-label="Theme switcher"
               className="relative rounded-full lg:w-28 lg:h-11 p-1 items-center bg-navbar-switch-bg border border-navbar-border shadow-navbar-switch transition-colors duration-200 shrink-0 hidden lg:flex"
             >
-              <button
-                type="button"
-                onClick={() => handleSelectTheme("light")}
-                aria-label="Light theme"
-                aria-pressed={currentTheme === "light"}
-                className={`relative w-1/2 h-full rounded-l-full flex justify-center items-center cursor-pointer transition-colors duration-200 ${
-                  currentTheme === "light"
-                    ? "text-inverse"
-                    : "text-navbar-icon hover:text-navbar-icon-hover"
-                }`}
-              >
-                {currentTheme === "light" && (
-                  <motion.span
-                    layoutId="themeActiveThumb"
-                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-navbar-switch-active-bg shadow-navbar-switch-active"
-                  />
-                )}
-                <motion.span
-                  animate={{ rotate: currentTheme === "light" ? 0 : -25 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                  className="relative z-10 inline-flex"
+              {["light", "dark"].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => handleSelectTheme(t)}
+                  aria-label={`${t} theme`}
+                  aria-pressed={currentTheme === t}
+                  className={`relative w-1/2 h-full ${t === "light" ? "rounded-l-full" : "rounded-r-full"} flex justify-center items-center cursor-pointer transition-colors duration-200 ${currentTheme === t ? "text-inverse" : "text-navbar-icon hover:text-navbar-icon-hover"}`}
                 >
-                  <Sun
-                    strokeWidth={2.2}
-                    size={20}
-                    className={currentTheme === "light" ? "fill-current" : ""}
-                  />
-                </motion.span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleSelectTheme("dark")}
-                aria-label="Dark theme"
-                aria-pressed={currentTheme === "dark"}
-                className={`relative w-1/2 h-full rounded-r-full flex justify-center items-center cursor-pointer transition-colors duration-200 ${
-                  currentTheme === "dark"
-                    ? "text-inverse"
-                    : "text-navbar-icon hover:text-navbar-icon-hover"
-                }`}
-              >
-                {currentTheme === "dark" && (
-                  <motion.span
-                    layoutId="themeActiveThumb"
-                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-navbar-switch-active-bg shadow-navbar-switch-active"
-                  />
-                )}
-                <motion.span
-                  animate={{ rotate: currentTheme === "dark" ? 0 : 25 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                  className="relative z-10 inline-flex"
-                >
-                  <Moon
-                    strokeWidth={2.2}
-                    size={20}
-                    className={currentTheme === "dark" ? "fill-current" : ""}
-                  />
-                </motion.span>
-              </button>
+                  {currentTheme === t && (
+                    <motion.span
+                      layoutId="themeActiveThumb"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 30,
+                      }}
+                      className="absolute inset-0 rounded-full bg-navbar-switch-active-bg shadow-navbar-switch-active"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex">
+                    {t === "light" ? (
+                      <Sun
+                        strokeWidth={2.2}
+                        size={20}
+                        className={
+                          currentTheme === "light" ? "fill-current" : ""
+                        }
+                      />
+                    ) : (
+                      <Moon
+                        strokeWidth={2.2}
+                        size={20}
+                        className={
+                          currentTheme === "dark" ? "fill-current" : ""
+                        }
+                      />
+                    )}
+                  </span>
+                </button>
+              ))}
             </div>
 
             <div className="flex md:gap-3 items-center justify-end">
-              {/* Mobile Search Icon Button (< sm) */}
               <motion.button
-                type="button"
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.92 }}
                 aria-label="Search"
                 onClick={handleMobileSearchOpen}
-                className="flex sm:hidden rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover cursor-pointer transition-colors duration-200 shrink-0"
+                className="flex sm:hidden rounded-full w-11 h-11 justify-center items-center text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover cursor-pointer shrink-0"
               >
                 <Search strokeWidth={2.2} size={21} />
               </motion.button>
-
-              {/* Notifications */}
               <motion.button
-                type="button"
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.92 }}
                 aria-label="Notifications"
-                aria-current={isNotificationsActive ? "page" : undefined}
                 onClick={() => navigate(notificationsPath)}
-                className={`group flex rounded-full w-11 h-11 justify-center items-center cursor-pointer transition-colors duration-200 shrink-0 ${
-                  isNotificationsActive
-                    ? "bg-navbar-icon-hover-bg text-navbar-icon-hover ring-1 ring-navbar-border shadow-navbar-icon-hover"
-                    : "bg-transparent text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover"
-                }`}
+                className={`group flex rounded-full w-11 h-11 justify-center items-center cursor-pointer shrink-0 ${isNotificationsActive ? "bg-navbar-icon-hover-bg text-navbar-icon-hover ring-1 ring-navbar-border shadow-navbar-icon-hover" : "bg-transparent text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover"}`}
               >
                 <span className="inline-flex group-hover:animate-bell-wiggle">
-                  <BellIcon
+                  <Bell
                     strokeWidth={isNotificationsActive ? 2.4 : 2}
                     size={21}
                     className={isNotificationsActive ? "fill-current/15" : ""}
                   />
                 </span>
               </motion.button>
-
-              {/* Messages */}
               <motion.button
-                type="button"
                 whileHover={{ scale: 1.06, y: -1 }}
                 whileTap={{ scale: 0.92 }}
                 aria-label="Messages"
-                aria-current={isMessagesActive ? "page" : undefined}
                 onClick={() => navigate(communicationPath)}
-                className={`hidden sm:flex rounded-full w-11 h-11 justify-center items-center cursor-pointer transition-colors duration-200 shrink-0 ${
-                  isMessagesActive
-                    ? "bg-navbar-icon-hover-bg text-navbar-icon-hover ring-1 ring-navbar-border shadow-navbar-icon-hover"
-                    : "bg-transparent text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover"
-                }`}
+                className={`hidden sm:flex rounded-full w-11 h-11 justify-center items-center cursor-pointer shrink-0 ${isMessagesActive ? "bg-navbar-icon-hover-bg text-navbar-icon-hover ring-1 ring-navbar-border shadow-navbar-icon-hover" : "bg-transparent text-navbar-icon hover:bg-navbar-icon-hover-bg hover:text-navbar-icon-hover hover:shadow-navbar-icon-hover"}`}
               >
-                <MessageCircleIcon
+                <MessageCircle
                   strokeWidth={isMessagesActive ? 2.4 : 2}
                   size={21}
                   className={isMessagesActive ? "fill-current/15" : ""}
                 />
               </motion.button>
-
-              {/* User Avatar */}
               <motion.button
-                type="button"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Open profile"
                 onClick={() => navigate(profilePath)}
-                className="sm:flex hidden items-center gap-2 rounded-full pl-1 pr-2 h-11 justify-center cursor-pointer transition-colors duration-200 hover:bg-navbar-avatar-hover-bg shrink-0"
+                className="sm:flex hidden items-center gap-2 rounded-full pl-1 pr-2 h-11 justify-center cursor-pointer hover:bg-navbar-avatar-hover-bg shrink-0"
               >
                 <img
                   src={

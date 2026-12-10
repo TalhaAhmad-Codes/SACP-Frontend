@@ -1,5 +1,6 @@
+// src/features/dashboard/components/EngagementGraph.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { BarChart3, RotateCcw } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart,
@@ -27,13 +28,14 @@ import {
   getDegreesForDepartment,
   normalizeDeptKey,
 } from "../data/engagementData";
-import { CountUpOnScroll, ScrollRevealCard } from "@shared/components/Dashboard/CountUpOnScroll";
+import {
+  CountUpOnScroll,
+  ScrollRevealCard,
+} from "@shared/components/Dashboard/CountUpOnScroll";
 
 const splitLabelLines = (text = "") => {
   const parenMatch = text.match(/^(.*?)\s*(\(.*\))$/);
-  if (parenMatch && text.length > 18) {
-    return [parenMatch[1], parenMatch[2]];
-  }
+  if (parenMatch && text.length > 18) return [parenMatch[1], parenMatch[2]];
   if (text.length > 24) {
     const words = text.split(" ");
     const mid = Math.ceil(words.length / 2);
@@ -41,13 +43,11 @@ const splitLabelLines = (text = "") => {
   }
   return [text];
 };
-
 const AdaptiveXTick = ({ x, y, payload, isDark }) => {
   const raw = String(payload?.value ?? "");
   const lines = splitLabelLines(raw);
   const fontSize = raw.length > 26 ? 9.5 : raw.length > 18 ? 10 : 11;
   const fill = isDark ? "#cbd5e1" : "#334155";
-
   return (
     <g transform={`translate(${x},${y})`}>
       {lines.map((line, idx) => (
@@ -67,24 +67,20 @@ const AdaptiveXTick = ({ x, y, payload, isDark }) => {
     </g>
   );
 };
-
 const CustomTooltip = ({ active, payload, isDark }) => {
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
   const rate =
-    item.totalSent > 0 ? ((item.seen / item.totalSent) * 100).toFixed(1) : "0.0";
-
+    item.totalSent > 0
+      ? ((item.seen / item.totalSent) * 100).toFixed(1)
+      : "0.0";
   return (
     <Card className="px-3.5 py-2.5 shadow-xl text-xs min-w-44">
       <div
-        className={`flex items-center justify-between gap-2 border-b pb-1.5 mb-1.5 ${
-          isDark ? "border-slate-700" : "border-slate-200"
-        }`}
+        className={`flex items-center justify-between gap-2 border-b pb-1.5 mb-1.5 ${isDark ? "border-slate-700" : "border-slate-200"}`}
       >
         <span
-          className={`font-semibold truncate ${
-            isDark ? "text-white" : "text-slate-900"
-          }`}
+          className={`font-semibold truncate ${isDark ? "text-white" : "text-slate-900"}`}
         >
           {item.name}
         </span>
@@ -94,15 +90,11 @@ const CustomTooltip = ({ active, payload, isDark }) => {
       </div>
       <div className="space-y-1">
         <div
-          className={`flex justify-between ${
-            isDark ? "text-slate-300" : "text-slate-600"
-          }`}
+          className={`flex justify-between ${isDark ? "text-slate-300" : "text-slate-600"}`}
         >
           <span>Total sent:</span>
           <span
-            className={`font-semibold ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
+            className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}
           >
             {item.totalSent.toLocaleString()}
           </span>
@@ -110,17 +102,13 @@ const CustomTooltip = ({ active, payload, isDark }) => {
         <div className="flex justify-between text-blue-600">
           <span>Seen / read:</span>
           <span
-            className={`font-semibold ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
+            className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}
           >
             {item.seen.toLocaleString()}
           </span>
         </div>
         <div
-          className={`flex justify-between text-emerald-600 pt-1 border-t ${
-            isDark ? "border-slate-800" : "border-slate-100"
-          }`}
+          className={`flex justify-between text-emerald-600 pt-1 border-t ${isDark ? "border-slate-800" : "border-slate-100"}`}
         >
           <span>Read rate:</span>
           <span className="font-bold">{rate}%</span>
@@ -129,7 +117,6 @@ const CustomTooltip = ({ active, payload, isDark }) => {
     </Card>
   );
 };
-
 const formatYAxisTick = (val) => {
   if (val >= 1000) {
     const k = val / 1000;
@@ -146,22 +133,17 @@ const EngagementGraph = ({
   const [domDark, setDomDark] = useState(() =>
     typeof document !== "undefined"
       ? document.documentElement.classList.contains("dark")
-      : false
+      : false,
   );
-
   useEffect(() => {
-    if (typeof document === "undefined") return;
     const root = document.documentElement;
     const syncTheme = () => setDomDark(root.classList.contains("dark"));
     syncTheme();
-
     const observer = new MutationObserver(syncTheme);
     observer.observe(root, { attributes: true, attributeFilter: ["class"] });
     return () => observer.disconnect();
   }, []);
-
   const isDark = theme === "dark" || domDark;
-
   const activeRole = useEngagementStore((s) => s.activeRole);
   const timeline = useEngagementStore((s) => s.timeline);
   const compareBy = useEngagementStore((s) => s.compareBy);
@@ -172,9 +154,8 @@ const EngagementGraph = ({
   const setCompareBy = useEngagementStore((s) => s.setCompareBy);
   const setFilter = useEngagementStore((s) => s.setFilter);
   const resetFilters = useEngagementStore((s) => s.resetFilters);
-
   const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 768 : false
+    typeof window !== "undefined" ? window.innerWidth < 768 : false,
   );
   const chartScrollRef = useRef(null);
   const [scrollViewportWidth, setScrollViewportWidth] = useState(760);
@@ -182,27 +163,22 @@ const EngagementGraph = ({
   useEffect(() => {
     initForRole(role, facultyDepartment);
   }, [role, facultyDepartment, initForRole]);
-
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
   useEffect(() => {
     const el = chartScrollRef.current;
     if (!el) return;
-
     const updateWidth = () => setScrollViewportWidth(el.clientWidth || 760);
     updateWidth();
-
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(updateWidth);
       ro.observe(el);
       return () => ro.disconnect();
     }
-
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
@@ -212,22 +188,19 @@ const EngagementGraph = ({
     effectiveRole === "admin" && compareBy === "Department";
   const allowAllDegrees =
     effectiveRole === "admin" && compareBy === "Department";
-
   const departmentList = useMemo(
     () =>
       Array.from(
         new Set([
           ...(DEPARTMENTS || []),
           ...records.map((r) => r.department).filter(Boolean),
-        ])
+        ]),
       ),
-    [records]
+    [records],
   );
-
   const departmentOptions = useMemo(() => {
-    if (effectiveRole === "faculty") {
+    if (effectiveRole === "faculty")
       return [{ value: facultyDepartment, label: facultyDepartment }];
-    }
     const items = departmentList.map((d) => ({ value: d, label: d }));
     return allowAllDepartments
       ? [
@@ -239,7 +212,6 @@ const EngagementGraph = ({
         ]
       : items;
   }, [effectiveRole, facultyDepartment, departmentList, allowAllDepartments]);
-
   const selectedDepartment = useMemo(() => {
     if (effectiveRole === "faculty") return facultyDepartment;
     if (allowAllDepartments) return filters.department || "ALL_DEPARTMENTS";
@@ -247,9 +219,8 @@ const EngagementGraph = ({
       filters.department &&
       filters.department !== "ALL_DEPARTMENTS" &&
       departmentList.includes(filters.department)
-    ) {
+    )
       return filters.department;
-    }
     return departmentList[0] || "Computer Science";
   }, [
     effectiveRole,
@@ -258,44 +229,36 @@ const EngagementGraph = ({
     filters.department,
     departmentList,
   ]);
-
   const availableDegreesForDept = useMemo(
     () => getDegreesForDepartment(selectedDepartment, records),
-    [selectedDepartment, records]
+    [selectedDepartment, records],
   );
-
   const degreeOptions = useMemo(() => {
     const items = availableDegreesForDept.map((d) => ({ value: d, label: d }));
     return allowAllDegrees
       ? [{ value: "ALL_DEGREES", label: "All degrees" }, ...items]
       : items;
   }, [availableDegreesForDept, allowAllDegrees]);
-
   const selectedDegree = useMemo(() => {
     if (allowAllDegrees) return filters.degree || "ALL_DEGREES";
-    if (filters.degree && availableDegreesForDept.includes(filters.degree)) {
+    if (filters.degree && availableDegreesForDept.includes(filters.degree))
       return filters.degree;
-    }
     return availableDegreesForDept[0] || "";
   }, [allowAllDegrees, filters.degree, availableDegreesForDept]);
 
   useEffect(() => {
     if (effectiveRole !== "admin") return;
-
-    if (!allowAllDepartments && filters.department !== selectedDepartment) {
+    if (!allowAllDepartments && filters.department !== selectedDepartment)
       setFilter("department", selectedDepartment);
-    }
-
-    if (!allowAllDegrees && selectedDegree && filters.degree !== selectedDegree) {
+    if (!allowAllDegrees && selectedDegree && filters.degree !== selectedDegree)
       setFilter("degree", selectedDegree);
-    } else if (
+    else if (
       allowAllDegrees &&
       filters.degree &&
       filters.degree !== "ALL_DEGREES" &&
       !availableDegreesForDept.includes(filters.degree)
-    ) {
+    )
       setFilter("degree", "ALL_DEGREES");
-    }
   }, [
     effectiveRole,
     allowAllDepartments,
@@ -309,15 +272,13 @@ const EngagementGraph = ({
   ]);
 
   const semesterOptions = useMemo(() => {
-    if (effectiveRole === "admin" && compareBy === "Course") {
+    if (effectiveRole === "admin" && compareBy === "Course")
       return (SEMESTERS || []).map((s) => ({ value: s, label: s }));
-    }
     return [
       { value: "ALL_SEMESTERS", label: "All semesters" },
       ...(SEMESTERS || []).map((s) => ({ value: s, label: s })),
     ];
   }, [effectiveRole, compareBy]);
-
   const courseOptions = useMemo(() => {
     const scoped = records.filter((item) => {
       if (effectiveRole === "faculty") {
@@ -334,7 +295,8 @@ const EngagementGraph = ({
       const deptOk =
         !selectedDepartment ||
         selectedDepartment === "ALL_DEPARTMENTS" ||
-        normalizeDeptKey(item.department) === normalizeDeptKey(selectedDepartment);
+        normalizeDeptKey(item.department) ===
+          normalizeDeptKey(selectedDepartment);
       const degOk =
         !selectedDegree ||
         selectedDegree === "ALL_DEGREES" ||
@@ -345,7 +307,6 @@ const EngagementGraph = ({
         item.semester === filters.semester;
       return deptOk && degOk && semOk;
     });
-
     return [
       {
         value: "ALL_COURSES",
@@ -370,25 +331,21 @@ const EngagementGraph = ({
     filters.semester,
     filters.section,
   ]);
-
   const sectionOptions = useMemo(
     () => [
       { value: "ALL_SECTIONS", label: "All sections" },
       ...(SECTIONS || []).map((sec) => ({ value: sec, label: sec })),
     ],
-    []
+    [],
   );
-
   const audienceOptions = useMemo(
     () => (AUDIENCES || []).map((a) => ({ value: a, label: a })),
-    []
+    [],
   );
-
   const dateRangeOptions = useMemo(
     () => (DATE_RANGES || []).map((d) => ({ value: d, label: d })),
-    []
+    [],
   );
-
   const allChartItems = useMemo(
     () =>
       buildEngagementChartData({
@@ -410,54 +367,48 @@ const EngagementGraph = ({
       facultyDepartment,
       compareBy,
       timeline,
-    ]
+    ],
   );
-
   const summary = useMemo(() => {
     const sent = allChartItems.reduce((sum, item) => sum + item.totalSent, 0);
     const read = allChartItems.reduce((sum, item) => sum + item.seen, 0);
-    const rate = sent > 0 ? Number(((read / sent) * 100).toFixed(1)) : 0;
-    return { sent, read, rate };
+    return {
+      sent,
+      read,
+      rate: sent > 0 ? Number(((read / sent) * 100).toFixed(1)) : 0,
+    };
   }, [allChartItems]);
-
   const maxValue = useMemo(() => {
     if (!allChartItems.length) return 100;
     const peak = Math.max(...allChartItems.map((d) => d.totalSent));
     return Math.max(10, Math.ceil(peak * 1.18));
   }, [allChartItems]);
-
-  const countKey = `${effectiveRole}-${timeline}-${compareBy}-${selectedDepartment}-${selectedDegree}-${JSON.stringify(
-    filters
-  )}`;
-
+  const countKey = `${effectiveRole}-${timeline}-${compareBy}-${selectedDepartment}-${selectedDegree}-${JSON.stringify(filters)}`;
   const isCourseDisabled =
     (effectiveRole === "admin" &&
       (compareBy === "Department" || compareBy === "Semester")) ||
     (effectiveRole === "faculty" && compareBy === "Semester");
-
   const isDepartmentDisabled = effectiveRole === "faculty";
-
   const xAxisTitle =
     compareBy === "Department"
       ? "Departments"
       : compareBy === "Semester"
         ? "Semesters"
         : "Courses";
-
   const yAxisTitle = `${filters.audience || "All"} · Messages`;
-
-  const maxLabelChars = useMemo(() => {
-    if (!allChartItems.length) return 14;
-    return Math.max(
-      ...allChartItems.map((item) => String(item.name || "").length)
-    );
-  }, [allChartItems]);
-
+  const maxLabelChars = useMemo(
+    () =>
+      allChartItems.length
+        ? Math.max(
+            ...allChartItems.map((item) => String(item.name || "").length),
+          )
+        : 14,
+    [allChartItems],
+  );
   const perBarSlotWidth = useMemo(() => {
     const base = isMobile ? 136 : 160;
     return Math.min(240, Math.max(base, maxLabelChars * 7.8 + 48));
   }, [isMobile, maxLabelChars]);
-
   const availablePlotWidth = Math.max(280, scrollViewportWidth - 8);
   const naturalBarsWidth = allChartItems.length * perBarSlotWidth + 64;
   const chartInnerWidth = Math.max(availablePlotWidth, naturalBarsWidth);
@@ -466,12 +417,10 @@ const EngagementGraph = ({
   const handleDepartmentChange = (opt) => {
     if (!opt) return;
     setFilter("department", opt.value);
-
     if (opt.value === "ALL_DEPARTMENTS") {
       setFilter("degree", "ALL_DEGREES");
       return;
     }
-
     const normDept = normalizeDeptKey(opt.value);
     const nextDegrees =
       DEPARTMENT_DEGREES_MAP[opt.value] ||
@@ -484,46 +433,28 @@ const EngagementGraph = ({
   return (
     <ScrollRevealCard className="w-full min-w-0">
       <Card
-        title={
-          <div className="flex items-start justify-between gap-4">
-            <h2
-              className={`text-lg sm:text-xl font-bold tracking-tight ${
-                isDark ? "text-white" : "text-primary-text"
-              }`}
-            >
-              Engagement graph
-            </h2>
-
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={resetFilters}
-              className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                isDark
-                  ? "text-slate-300 hover:text-white"
-                  : "text-secondary-text hover:text-primary-text-hover"
-              }`}
-            >
-              <RotateCcw size={13} />
-              Reset filters
-            </motion.button>
-          </div>
-        }
+        title="Engagement graph"
         subtitle={
           effectiveRole === "admin"
-            ? `Total sent and seen/read messages by ${(
-                compareBy || "course"
-              ).toLowerCase()}`
+            ? `Total sent and seen/read messages by ${(compareBy || "course").toLowerCase()}`
             : "Total sent and seen/read messages for your students"
+        }
+        icon={BarChart3}
+        iconColor="blue"
+        headerAction={
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={resetFilters}
+            className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${isDark ? "text-slate-300 hover:text-white" : "text-secondary-text hover:text-primary-text-hover"}`}
+          >
+            <RotateCcw size={13} /> Reset filters
+          </motion.button>
         }
         footer={
           <div
-            className={`flex flex-wrap items-center justify-between gap-2 text-xs font-normal border-t pt-3 ${
-              isDark
-                ? "text-slate-400 border-slate-800"
-                : "text-secondary-text border-card-border"
-            }`}
+            className={`flex flex-wrap items-center justify-between gap-2 text-xs font-normal border-t pt-3 ${isDark ? "text-slate-400 border-slate-800" : "text-secondary-text border-card-border"}`}
           >
             <span>
               Full bar = total sent · Filled portion = seen/read ·{" "}
@@ -540,22 +471,15 @@ const EngagementGraph = ({
         }
         className="w-full min-w-0"
       >
-        {/* Timeline & Compare By */}
         <div className="flex flex-wrap items-center gap-6 mt-1">
           <div>
             <span
-              className={`block text-xs font-medium mb-1.5 ${
-                isDark ? "text-slate-400" : "text-secondary-text"
-              }`}
+              className={`block text-xs font-medium mb-1.5 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
             >
               Timeline
             </span>
             <div
-              className={`inline-flex rounded-xl border p-1 ${
-                isDark
-                  ? "bg-slate-950 border-slate-800"
-                  : "bg-slate-100 border-slate-200"
-              }`}
+              className={`inline-flex rounded-xl border p-1 ${isDark ? "bg-slate-950 border-slate-800" : "bg-slate-100 border-slate-200"}`}
             >
               {["Day", "Week", "Month", "Year"].map((t) => (
                 <motion.button
@@ -563,34 +487,21 @@ const EngagementGraph = ({
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setTimeline(t)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
-                    timeline === t
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : isDark
-                        ? "text-slate-400 hover:text-slate-200"
-                        : "text-secondary-text hover:text-primary-text"
-                  }`}
+                  className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${timeline === t ? "bg-blue-600 text-white shadow-xs" : isDark ? "text-slate-400 hover:text-slate-200" : "text-secondary-text hover:text-primary-text"}`}
                 >
                   {t}
                 </motion.button>
               ))}
             </div>
           </div>
-
           <div>
             <span
-              className={`block text-xs font-medium mb-1.5 ${
-                isDark ? "text-slate-400" : "text-secondary-text"
-              }`}
+              className={`block text-xs font-medium mb-1.5 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
             >
               Compare by
             </span>
             <div
-              className={`inline-flex rounded-xl border p-1 ${
-                isDark
-                  ? "bg-slate-950 border-slate-800"
-                  : "bg-slate-100 border-slate-200"
-              }`}
+              className={`inline-flex rounded-xl border p-1 ${isDark ? "bg-slate-950 border-slate-800" : "bg-slate-100 border-slate-200"}`}
             >
               {(effectiveRole === "admin"
                 ? ["Department", "Semester", "Course"]
@@ -601,13 +512,7 @@ const EngagementGraph = ({
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setCompareBy(mode)}
-                  className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
-                    compareBy === mode
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : isDark
-                        ? "text-slate-400 hover:text-slate-200"
-                        : "text-secondary-text hover:text-primary-text"
-                  }`}
+                  className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${compareBy === mode ? "bg-blue-600 text-white shadow-xs" : isDark ? "text-slate-400 hover:text-slate-200" : "text-secondary-text hover:text-primary-text"}`}
                 >
                   {mode}
                 </motion.button>
@@ -615,8 +520,6 @@ const EngagementGraph = ({
             </div>
           </div>
         </div>
-
-        {/* Filter Row 1 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
           <ThemedSelect
             label="Department"
@@ -631,7 +534,6 @@ const EngagementGraph = ({
             }
             onChange={handleDepartmentChange}
           />
-
           {effectiveRole === "admin" && (
             <ThemedSelect
               label="Degree"
@@ -645,21 +547,18 @@ const EngagementGraph = ({
               onChange={(opt) => opt && setFilter("degree", opt.value)}
             />
           )}
-
           <ThemedSelect
             label="Semester"
             isDark={isDark}
             options={semesterOptions}
             value={
               semesterOptions.find(
-                (o) => o.value === (filters.semester || "ALL_SEMESTERS")
+                (o) => o.value === (filters.semester || "ALL_SEMESTERS"),
               ) || null
             }
             onChange={(opt) => opt && setFilter("semester", opt.value)}
           />
         </div>
-
-        {/* Filter Row 2 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-3.5">
           <ThemedSelect
             label={effectiveRole === "faculty" ? "Assigned course" : "Course"}
@@ -671,14 +570,16 @@ const EngagementGraph = ({
             options={courseOptions}
             value={
               isCourseDisabled
-                ? { value: "ALL_COURSES", label: "Disabled for this comparison" }
+                ? {
+                    value: "ALL_COURSES",
+                    label: "Disabled for this comparison",
+                  }
                 : courseOptions.find(
-                    (o) => o.value === (filters.course || "ALL_COURSES")
+                    (o) => o.value === (filters.course || "ALL_COURSES"),
                   ) || null
             }
             onChange={(opt) => opt && setFilter("course", opt.value)}
           />
-
           {effectiveRole === "admin" ? (
             <ThemedSelect
               label="Audience"
@@ -698,13 +599,12 @@ const EngagementGraph = ({
               options={sectionOptions}
               value={
                 sectionOptions.find(
-                  (o) => o.value === (filters.section || "ALL_SECTIONS")
+                  (o) => o.value === (filters.section || "ALL_SECTIONS"),
                 ) || null
               }
               onChange={(opt) => opt && setFilter("section", opt.value)}
             />
           )}
-
           <ThemedSelect
             label="Date range"
             isDark={isDark}
@@ -717,28 +617,19 @@ const EngagementGraph = ({
             onChange={(opt) => opt && setFilter("dateRange", opt.value)}
           />
         </div>
-
         <p className="text-xs mt-2 text-muted-text">
           {effectiveRole === "admin"
             ? "These filters apply to engagement only."
             : "Only students enrolled in your assigned courses."}
         </p>
-
-        {/* Summary Strip */}
         <motion.div
           layout
           transition={{ duration: 0.25 }}
-          className={`grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 rounded-xl border px-5 py-4 ${
-            isDark
-              ? "border-slate-800 bg-slate-950"
-              : "border-card-border bg-slate-50"
-          }`}
+          className={`grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 rounded-xl border px-5 py-4 ${isDark ? "border-slate-800 bg-slate-950" : "border-card-border bg-slate-50"}`}
         >
           <div>
             <p
-              className={`text-xl sm:text-2xl font-bold tabular-nums ${
-                isDark ? "text-white" : "text-primary-text"
-              }`}
+              className={`text-xl sm:text-2xl font-bold tabular-nums ${isDark ? "text-white" : "text-primary-text"}`}
             >
               <CountUpOnScroll
                 target={summary.sent}
@@ -747,22 +638,16 @@ const EngagementGraph = ({
               />
             </p>
             <p
-              className={`text-xs mt-0.5 ${
-                isDark ? "text-slate-400" : "text-secondary-text"
-              }`}
+              className={`text-xs mt-0.5 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
             >
               Messages sent
             </p>
           </div>
           <div
-            className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${
-              isDark ? "border-slate-800" : "border-card-border"
-            }`}
+            className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${isDark ? "border-slate-800" : "border-card-border"}`}
           >
             <p
-              className={`text-xl sm:text-2xl font-bold tabular-nums ${
-                isDark ? "text-white" : "text-primary-text"
-              }`}
+              className={`text-xl sm:text-2xl font-bold tabular-nums ${isDark ? "text-white" : "text-primary-text"}`}
             >
               <CountUpOnScroll
                 target={summary.read}
@@ -771,17 +656,13 @@ const EngagementGraph = ({
               />
             </p>
             <p
-              className={`text-xs mt-0.5 ${
-                isDark ? "text-slate-400" : "text-secondary-text"
-              }`}
+              className={`text-xs mt-0.5 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
             >
               Messages read
             </p>
           </div>
           <div
-            className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${
-              isDark ? "border-slate-800" : "border-card-border"
-            }`}
+            className={`sm:border-l sm:pl-5 pt-2 sm:pt-0 border-t sm:border-t-0 ${isDark ? "border-slate-800" : "border-card-border"}`}
           >
             <p className="text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums">
               <CountUpOnScroll
@@ -793,28 +674,18 @@ const EngagementGraph = ({
               />
             </p>
             <p
-              className={`text-xs mt-0.5 ${
-                isDark ? "text-slate-400" : "text-secondary-text"
-              }`}
+              className={`text-xs mt-0.5 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
             >
               Read rate
             </p>
           </div>
         </motion.div>
-
-        {/* Legend */}
         <div
-          className={`flex flex-wrap items-center gap-5 text-xs mt-5 mb-2 ${
-            isDark ? "text-slate-300" : "text-secondary-text"
-          }`}
+          className={`flex flex-wrap items-center gap-5 text-xs mt-5 mb-2 ${isDark ? "text-slate-300" : "text-secondary-text"}`}
         >
           <span className="inline-flex items-center gap-2">
             <span
-              className={`w-3.5 h-3.5 rounded-xs border inline-block ${
-                isDark
-                  ? "border-slate-500 bg-slate-800"
-                  : "border-slate-400 bg-slate-100"
-              }`}
+              className={`w-3.5 h-3.5 rounded-xs border inline-block ${isDark ? "border-slate-500 bg-slate-800" : "border-slate-400 bg-slate-100"}`}
             />
             Total sent (unread remainder)
           </span>
@@ -823,14 +694,8 @@ const EngagementGraph = ({
             Seen / read
           </span>
         </div>
-
-        {/* Chart Area */}
         <div
-          className={`mt-1 w-full rounded-xl border px-2 sm:px-4 pt-4 pb-2 ${
-            isDark
-              ? "border-slate-800 bg-slate-950"
-              : "border-card-border bg-slate-50"
-          }`}
+          className={`mt-1 w-full rounded-xl border px-2 sm:px-4 pt-4 pb-2 ${isDark ? "border-slate-800 bg-slate-950" : "border-card-border bg-slate-50"}`}
         >
           <AnimatePresence mode="wait">
             {allChartItems.length === 0 ? (
@@ -843,16 +708,12 @@ const EngagementGraph = ({
                 className="h-80 flex flex-col items-center justify-center text-center px-4"
               >
                 <p
-                  className={`text-sm font-semibold ${
-                    isDark ? "text-slate-200" : "text-primary-text"
-                  }`}
+                  className={`text-sm font-semibold ${isDark ? "text-slate-200" : "text-primary-text"}`}
                 >
                   No data available for this selection
                 </p>
                 <p
-                  className={`text-xs mt-1 ${
-                    isDark ? "text-slate-400" : "text-secondary-text"
-                  }`}
+                  className={`text-xs mt-1 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
                 >
                   Try changing the department, degree, semester, or audience
                   filter.
@@ -867,22 +728,17 @@ const EngagementGraph = ({
                 transition={{ duration: 0.28, ease: "easeOut" }}
               >
                 <div className="flex items-stretch h-88 w-full">
-                  {/* Pinned Left Y-Axis Title */}
                   <div className="w-6 shrink-0 flex items-center justify-center select-none">
                     <span
                       style={{
                         writingMode: "vertical-rl",
                         transform: "rotate(180deg)",
                       }}
-                      className={`text-xs font-medium tracking-wide whitespace-nowrap ${
-                        isDark ? "text-slate-400" : "text-secondary-text"
-                      }`}
+                      className={`text-xs font-medium tracking-wide whitespace-nowrap ${isDark ? "text-slate-400" : "text-secondary-text"}`}
                     >
                       {yAxisTitle}
                     </span>
                   </div>
-
-                  {/* Full-Width Scrollable Plot Area */}
                   <div
                     ref={chartScrollRef}
                     className="flex-1 min-w-0 w-full h-full overflow-x-auto overflow-y-hidden scrollbar-themed"
@@ -936,15 +792,13 @@ const EngagementGraph = ({
                               : "rgba(15, 23, 42, 0.04)",
                           }}
                         />
-
-                        {/* Bottom Stack: Seen / Read */}
                         <Bar
                           dataKey="seen"
                           stackId="engagement"
                           fill="#2563eb"
                           barSize={52}
                           radius={[6, 6, 6, 6]}
-                          isAnimationActive={true}
+                          isAnimationActive
                         >
                           <LabelList
                             dataKey="seen"
@@ -957,8 +811,6 @@ const EngagementGraph = ({
                             fontWeight={700}
                           />
                         </Bar>
-
-                        {/* Top Stack: Unread Remainder (Completes Total Sent Bar) */}
                         <Bar
                           dataKey="unread"
                           stackId="engagement"
@@ -967,7 +819,7 @@ const EngagementGraph = ({
                           strokeWidth={1.3}
                           barSize={52}
                           radius={[6, 6, 0, 0]}
-                          isAnimationActive={true}
+                          isAnimationActive
                         >
                           <LabelList
                             dataKey="totalSent"
@@ -982,8 +834,6 @@ const EngagementGraph = ({
                     </div>
                   </div>
                 </div>
-
-                {/* Centered X-Axis */}
                 <div className="flex items-center justify-between px-6 pt-1">
                   <span className="text-xs text-muted-text">
                     {needsHorizontalScroll
@@ -991,9 +841,7 @@ const EngagementGraph = ({
                       : ""}
                   </span>
                   <span
-                    className={`text-xs font-medium ${
-                      isDark ? "text-slate-400" : "text-secondary-text"
-                    }`}
+                    className={`text-xs font-medium ${isDark ? "text-slate-400" : "text-secondary-text"}`}
                   >
                     {xAxisTitle}
                   </span>
@@ -1007,5 +855,4 @@ const EngagementGraph = ({
     </ScrollRevealCard>
   );
 };
-
 export default EngagementGraph;

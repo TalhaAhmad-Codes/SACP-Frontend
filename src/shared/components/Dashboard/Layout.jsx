@@ -4,7 +4,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Sidebar from "@shared/components/Dashboard/Sidebar";
 import DashboardNavbar from "@shared/components/Dashboard/DashboardNavbar";
-import Footer from "./DashboardFooter";
+import DashboardFooter from "./DashboardFooter";
 
 const FOOTER_DATA = {
   title: "SACP Portal",
@@ -25,9 +25,7 @@ const Layout = ({ role, theme, setTheme }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 768) {
-        setOpen(false);
-      }
+      if (window.innerWidth < 768) setOpen(false);
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -35,7 +33,6 @@ const Layout = ({ role, theme, setTheme }) => {
 
   return (
     <div className="flex h-screen w-full bg-layout-bg relative overflow-hidden">
-      {/* Sidebar stays fixed to viewport height */}
       <Sidebar
         open={open}
         setOpen={setOpen}
@@ -44,19 +41,14 @@ const Layout = ({ role, theme, setTheme }) => {
         theme={theme}
         setTheme={setTheme}
       />
-
-      {/* Main Column */}
       <div className="flex flex-col flex-1 h-full min-w-0 transition-all duration-300 ease-in-out">
         <DashboardNavbar
-          onToggleSidebar={() => setOpen(!open)}
           open={open}
           setOpen={setOpen}
           theme={theme}
           setTheme={setTheme}
           user={user}
         />
-
-        {/* Independent scroll area for route content + Footer */}
         <main className="flex flex-col flex-1 pb-16 sm:pb-0 min-w-0 overflow-y-auto scrollbar-themed">
           <div className="flex-1 flex flex-col pt-6 pb-8 px-3 sm:px-6 min-w-0">
             <AnimatePresence mode="wait">
@@ -72,8 +64,7 @@ const Layout = ({ role, theme, setTheme }) => {
               </motion.div>
             </AnimatePresence>
           </div>
-
-          <Footer data={FOOTER_DATA} />
+          <DashboardFooter data={FOOTER_DATA} />
         </main>
       </div>
     </div>

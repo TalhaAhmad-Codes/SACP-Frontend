@@ -1,4 +1,6 @@
+// src/features/dashboard/components/MessageActivityGraph.jsx
 import { useEffect, useMemo, useState } from "react";
+import { Activity } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import {
   AreaChart,
@@ -23,18 +25,20 @@ const formatYAxis = (value) => {
   }
   return String(value);
 };
-
 const CustomActivityTooltip = ({ active, payload, isDark }) => {
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
-
   return (
     <Card className="px-3.5 py-2 shadow-lg text-xs">
-      <p className={`font-semibold mb-1 ${isDark ? "text-white" : "text-slate-900"}`}>
+      <p
+        className={`font-semibold mb-1 ${isDark ? "text-white" : "text-slate-900"}`}
+      >
         {item.label}
       </p>
       <div className="flex items-center justify-between gap-4">
-        <span className={isDark ? "text-slate-400" : "text-slate-500"}>Messages sent</span>
+        <span className={isDark ? "text-slate-400" : "text-slate-500"}>
+          Messages sent
+        </span>
         <span className="font-semibold text-blue-600 tabular-nums">
           {Number(item.sent).toLocaleString()}
         </span>
@@ -49,65 +53,55 @@ const MessageActivityGraph = ({
   theme = "light",
 }) => {
   const [domDark, setDomDark] = useState(() =>
-    typeof document !== "undefined" ? document.documentElement.classList.contains("dark") : false
+    typeof document !== "undefined"
+      ? document.documentElement.classList.contains("dark")
+      : false,
   );
-
   useEffect(() => {
-    if (typeof document === "undefined") return;
     const root = document.documentElement;
     const syncTheme = () => setDomDark(root.classList.contains("dark"));
     syncTheme();
-
     const observer = new MutationObserver(syncTheme);
     observer.observe(root, { attributes: true, attributeFilter: ["class"] });
     return () => observer.disconnect();
   }, []);
-
   const isDark = theme === "dark" || domDark;
-
   const activeRole = useMessageActivityStore((s) => s.role);
-  const activeDept = useMessageActivityStore((s) => s.department);
+  // const activeDept = useMessageActivityStore((s) => s.department);
   const range = useMessageActivityStore((s) => s.range);
   const setRoleContext = useMessageActivityStore((s) => s.setRoleContext);
   const setRange = useMessageActivityStore((s) => s.setRange);
   const getCurrentDataset = useMessageActivityStore((s) => s.getCurrentDataset);
-
   useEffect(() => {
     setRoleContext(role, facultyDepartment);
   }, [role, facultyDepartment, setRoleContext]);
-
   const effectiveRole = role === "faculty" ? "faculty" : activeRole;
   const dataset = useMemo(
     () => getCurrentDataset(),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeRole, activeDept, range, getCurrentDataset]
+    [getCurrentDataset],
   );
-
   const points = useMemo(() => dataset?.points || [], [dataset]);
   const totalSent = useMemo(
     () => points.reduce((sum, p) => sum + Number(p.sent || 0), 0),
-    [points]
+    [points],
   );
-
   const maxY = useMemo(() => {
     if (!points.length) return 6000;
     const peak = Math.max(...points.map((p) => Number(p.sent || 0)));
     if (peak <= 1200) return 1200;
     return Math.ceil(peak / 2000) * 2000;
   }, [points]);
-
   const tickLabels = useMemo(() => {
     if (points.length <= 3) return points.map((p) => p.label);
-    const first = points[0].label;
-    const mid = points[Math.floor((points.length - 1) / 2)].label;
-    const last = points[points.length - 1].label;
-    return [first, mid, last];
+    return [
+      points[0].label,
+      points[Math.floor((points.length - 1) / 2)].label,
+      points[points.length - 1].label,
+    ];
   }, [points]);
-
   const cycleRange = () => {
     const idx = ACTIVITY_RANGES.indexOf(range);
-    const next = ACTIVITY_RANGES[(idx + 1) % ACTIVITY_RANGES.length];
-    setRange(next);
+    setRange(ACTIVITY_RANGES[(idx + 1) % ACTIVITY_RANGES.length]);
   };
 
   return (
@@ -119,39 +113,31 @@ const MessageActivityGraph = ({
         className="w-full min-w-0"
       >
         <Card
-          title={
-            <div className="flex items-start justify-between gap-4">
-              <h2
-                className={`text-lg sm:text-xl font-bold tracking-tight ${
-                  isDark ? "text-white" : "text-primary-text"
-                }`}
-              >
-                Message activity
-              </h2>
-
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={cycleRange}
-                title="Click to switch date range"
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  isDark
-                    ? "bg-blue-950 text-blue-300 hover:bg-blue-900"
-                    : "bg-blue-50 text-blue-600 hover:bg-blue-100"
-                }`}
-              >
-                {range}
-              </motion.button>
-            </div>
-          }
+          title="Message activity"
           subtitle={
             <>
               {effectiveRole === "faculty"
                 ? `Messages sent in ${facultyDepartment} over the ${range.toLowerCase()} · `
                 : `Messages sent over the ${range.toLowerCase()} · `}
-              <span className="font-medium tabular-nums">{totalSent.toLocaleString()}</span> total
+              <span className="font-medium tabular-nums">
+                {totalSent.toLocaleString()}
+              </span>{" "}
+              total
             </>
+          }
+          icon={Activity}
+          iconColor="blue"
+          headerAction={
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={cycleRange}
+              title="Click to switch date range"
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${isDark ? "bg-blue-950 text-blue-300 hover:bg-blue-900" : "bg-blue-50 text-blue-600 hover:bg-blue-100"}`}
+            >
+              {range}
+            </motion.button>
           }
           footer={
             <motion.div
@@ -159,16 +145,13 @@ const MessageActivityGraph = ({
               className="pt-2 flex items-center justify-between gap-4 text-xs font-normal"
             >
               <span
-                className={`inline-flex items-center gap-2 ${
-                  isDark ? "text-slate-400" : "text-secondary-text"
-                }`}
+                className={`inline-flex items-center gap-2 ${isDark ? "text-slate-400" : "text-secondary-text"}`}
               >
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block" />
                 {effectiveRole === "faculty"
                   ? `Messages sent (${facultyDepartment})`
                   : "Messages sent"}
               </span>
-
               <span className="font-semibold text-emerald-600 tabular-nums">
                 {dataset.responseRate}% response rate
               </span>
@@ -176,7 +159,6 @@ const MessageActivityGraph = ({
           }
           className="w-full min-w-0"
         >
-          {/* Full-Width Animated Chart Container */}
           <div className="mt-2 w-full min-w-0 h-56">
             <AnimatePresence mode="wait">
               <motion.div
@@ -193,7 +175,13 @@ const MessageActivityGraph = ({
                     margin={{ top: 10, right: 8, left: -16, bottom: 4 }}
                   >
                     <defs>
-                      <linearGradient id="messageActivityFill" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient
+                        id="messageActivityFill"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
                         <stop
                           offset="0%"
                           stopColor="#2563eb"
@@ -206,12 +194,10 @@ const MessageActivityGraph = ({
                         />
                       </linearGradient>
                     </defs>
-
                     <CartesianGrid
                       stroke={isDark ? "rgba(51, 65, 85, 0.35)" : "#e2e8f0"}
                       vertical={false}
                     />
-
                     <XAxis
                       dataKey="label"
                       ticks={tickLabels}
@@ -222,7 +208,8 @@ const MessageActivityGraph = ({
                         const textAnchor =
                           payload.value === tickLabels[0]
                             ? "start"
-                            : payload.value === tickLabels[tickLabels.length - 1]
+                            : payload.value ===
+                                tickLabels[tickLabels.length - 1]
                               ? "end"
                               : "middle";
                         return (
@@ -239,32 +226,44 @@ const MessageActivityGraph = ({
                         );
                       }}
                     />
-
                     <YAxis
                       domain={[0, maxY]}
-                      ticks={[0, Math.round(maxY / 3), Math.round((maxY * 2) / 3), maxY]}
+                      ticks={[
+                        0,
+                        Math.round(maxY / 3),
+                        Math.round((maxY * 2) / 3),
+                        maxY,
+                      ]}
                       tickFormatter={formatYAxis}
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
+                      tick={{
+                        fill: isDark ? "#94a3b8" : "#64748b",
+                        fontSize: 11,
+                      }}
                       width={44}
                     />
-
                     <Tooltip
                       content={<CustomActivityTooltip isDark={isDark} />}
                       cursor={{
-                        stroke: isDark ? "rgba(148, 163, 184, 0.35)" : "#cbd5e1",
+                        stroke: isDark
+                          ? "rgba(148, 163, 184, 0.35)"
+                          : "#cbd5e1",
                         strokeWidth: 1,
                       }}
                     />
-
                     <Area
                       type="linear"
                       dataKey="sent"
                       stroke="#2563eb"
                       strokeWidth={2}
                       fill="url(#messageActivityFill)"
-                      activeDot={{ r: 4, fill: "#2563eb", stroke: "#ffffff", strokeWidth: 1.5 }}
+                      activeDot={{
+                        r: 4,
+                        fill: "#2563eb",
+                        stroke: "#ffffff",
+                        strokeWidth: 1.5,
+                      }}
                       isAnimationActive={true}
                     />
                   </AreaChart>
@@ -277,5 +276,4 @@ const MessageActivityGraph = ({
     </MotionConfig>
   );
 };
-
 export default MessageActivityGraph;

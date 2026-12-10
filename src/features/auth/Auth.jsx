@@ -1,3 +1,4 @@
+// src/features/auth/Auth.jsx
 import { useState } from "react";
 import Login from "./pages/Login";
 import Register from "./pages/Register";

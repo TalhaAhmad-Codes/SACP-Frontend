@@ -1,13 +1,20 @@
+// src/features/dashboard/components/HeroSection.jsx
 import { useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MotionParent, MotionCard } from "@shared/components/Motion/DashboardMotion";
+import {
+  MotionParent,
+  MotionCard,
+} from "@shared/components/Motion/DashboardMotion";
 import { ScrollRevealCard } from "@shared/components/Dashboard/CountUpOnScroll";
 import QuickActions2 from "./QuickActions2";
 import EngagementGraph from "./EngagementGraph";
 import MessageActivityGraph from "./MessageActivityGraph";
 import StatCards from "./StatCards";
 import AImessageAnalysis from "./adminDashboard/AImessageAnalysisGraph";
-import { CampaignMonitoring, WorkflowHealth } from "./adminDashboard/statsSection";
+import {
+  CampaignMonitoring,
+  WorkflowHealth,
+} from "./adminDashboard/statsSection";
 import SystemAlerts from "./adminDashboard/SystemAlerts";
 import TodayCommunication from "./facultyDashboard/TodayCommunication";
 import CommunicationInsights from "./facultyDashboard/CommunicationInsights";
@@ -26,9 +33,7 @@ const HeroSection = ({
   onQuickActionTrigger,
 }) => {
   const [statCardsDone, setStatCardsDone] = useState(false);
-
   const handleStatComplete = useCallback(() => setStatCardsDone(true), []);
-
   const isAdmin = role === "admin";
   const isFaculty = role === "faculty";
   const showQuickActions = isAdmin || isFaculty;
@@ -36,7 +41,6 @@ const HeroSection = ({
   const showMessageActivityGraph = isAdmin;
   const showAImessageAnalysis = isAdmin;
   const hasAdminSidePanel = isAdmin && showAImessageAnalysis;
-
   const {
     todayCommunication = [],
     communicationInsights = [],
@@ -50,13 +54,15 @@ const HeroSection = ({
       {showQuickActions && (
         <QuickActions2 role={role} onActionTrigger={onQuickActionTrigger} />
       )}
-
       <MotionParent className="flex flex-col gap-4 sm:gap-5 lg:gap-6">
         <MotionCard className="w-full min-w-0">
-          <StatCards cardData={cardData} role={role} onComplete={handleStatComplete} />
+          <StatCards
+            cardData={cardData}
+            role={role}
+            onComplete={handleStatComplete}
+          />
         </MotionCard>
       </MotionParent>
-
       <AnimatePresence>
         {statCardsDone && (
           <motion.div
@@ -72,14 +78,11 @@ const HeroSection = ({
               >
                 {showEngagementGraph && (
                   <div
-                    className={`w-full min-w-0 flex flex-col ${
-                      hasAdminSidePanel ? "xl:w-2/3" : "xl:w-full"
-                    }`}
+                    className={`w-full min-w-0 flex flex-col ${hasAdminSidePanel ? "xl:w-2/3" : "xl:w-full"}`}
                   >
                     <EngagementGraph role={role} theme={theme} />
                   </div>
                 )}
-
                 {hasAdminSidePanel && (
                   <div className="w-full xl:w-1/3 min-w-0 flex flex-col">
                     <AImessageAnalysis role={role} />
@@ -87,7 +90,6 @@ const HeroSection = ({
                 )}
               </ScrollRevealCard>
             )}
-
             {isFaculty && (
               <div className="flex flex-col gap-4 w-full">
                 <ScrollRevealCard
@@ -104,7 +106,6 @@ const HeroSection = ({
                     <StudentMessages data={studentMessages} />
                   </div>
                 </ScrollRevealCard>
-
                 <ScrollRevealCard
                   isLocked={!statCardsDone}
                   delayMs={80}
@@ -119,7 +120,6 @@ const HeroSection = ({
                 </ScrollRevealCard>
               </div>
             )}
-
             {showMessageActivityGraph && (
               <ScrollRevealCard
                 isLocked={!statCardsDone}
@@ -145,7 +145,6 @@ const HeroSection = ({
                 </div>
               </ScrollRevealCard>
             )}
-
             {isAdmin && (
               <ScrollRevealCard
                 isLocked={!statCardsDone}
@@ -159,9 +158,11 @@ const HeroSection = ({
                 </div>
               </ScrollRevealCard>
             )}
-
             {campaignsSection && (
-              <ScrollRevealCard isLocked={!statCardsDone} className="w-full min-w-0">
+              <ScrollRevealCard
+                isLocked={!statCardsDone}
+                className="w-full min-w-0"
+              >
                 {campaignsSection}
               </ScrollRevealCard>
             )}
@@ -171,5 +172,4 @@ const HeroSection = ({
     </div>
   );
 };
-
 export default HeroSection;

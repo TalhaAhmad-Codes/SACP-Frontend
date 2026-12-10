@@ -1,8 +1,8 @@
-
+// src/main.jsx
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import "./index.css"; // Sirf Global yahan aayega
+// Auth.css -> Auth.jsx se import hogi
+// Dashboard.css -> Dashboard.jsx se import hogi
 import App from "./App.jsx";
-// Entry function
-createRoot(document.getElementById("root")).render(
-    <App />
-);
+
+createRoot(document.getElementById("root")).render(<App />);

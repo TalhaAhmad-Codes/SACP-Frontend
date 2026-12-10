@@ -1,3 +1,4 @@
+// src/shared/components/Dashboard/ButtonPrimary.jsx
 import { motion } from "framer-motion";
 
 const ButtonPrimary = ({
@@ -10,7 +11,6 @@ const ButtonPrimary = ({
   ...props
 }) => {
   const { iconColor, ...buttonStyle } = style;
-
   return (
     <motion.button
       type={type}
