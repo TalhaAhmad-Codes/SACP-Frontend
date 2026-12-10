@@ -1,23 +1,18 @@
-/*Auth Feature/Auth/Components & Pages/Global*/
-/*Typography*/
-
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+/* src/features/auth/Auth.css - FINAL FIXED */
 
 @theme {
-  --color-auth-heading: #0b1c30;
-  --color-auth-body-text: #434655;
-  --color-auth-muted-text: #4b5563;
-  --color-auth-subtle-text: #6b7280;
-  --color-auth-text-strong: #111827;
-  --color-auth-inverse: #ffffff;
   --color-auth-brand: #004ac6;
   --color-auth-brand-hover: #003ea8;
   --color-auth-form-btn: #0066fe;
   --color-auth-form-btn-hover: #1d4ed8;
   --color-auth-link-hover: #2563eb;
   --color-auth-icon-gray: #808080;
-
+  --color-auth-heading: #0b1c30;
+  --color-auth-body-text: #434655;
+  --color-auth-muted-text: #4b5563;
+  --color-auth-subtle-text: #6b7280;
+  --color-auth-text-strong: #111827;
+  --color-auth-inverse: #ffffff;
   --color-auth-glass-card: rgba(255, 255, 255, 0.12);
   --color-auth-glass-card-sm: rgba(255, 255, 255, 0.5);
   --color-auth-glass-border: rgba(255, 255, 255, 0.4);
@@ -51,4 +46,43 @@
   --color-auth-field-border: #334155;
   --color-auth-field-bg: rgba(15, 23, 42, 0.65);
   --color-auth-field-bg-focus: #0f172a;
+}
+
+/* Plain CSS - @apply mat use karo yahan */
+.auth-card {
+  width: 100%;
+  max-width: 32rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: all 200ms;
+}
+@media (min-width: 640px) {
+  .auth-card {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.auth-field-input {
+  width: 100%;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-auth-field-border);
+  background-color: var(--color-auth-field-bg);
+  color: var(--color-auth-text-strong);
+  outline: none;
+  transition: all 200ms;
+}
+.auth-field-input:hover {
+  border-color: var(--color-auth-field-border-focus);
+}
+.auth-field-input:focus {
+  border-width: 2px;
+  border-color: var(--color-auth-field-border-focus);
+  background-color: var(--color-auth-field-bg-focus);
 }

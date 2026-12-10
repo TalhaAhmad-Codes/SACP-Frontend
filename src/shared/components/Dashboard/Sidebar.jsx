@@ -1,8 +1,7 @@
-// src/components/Sidebar.jsx
+// src/shared/components/Dashboard/Sidebar.jsx
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import sacpNewLogo from "../../../assets/sacp-new-logo.svg";
-
 import {
   ChevronLeft,
   LayoutDashboard,
@@ -14,7 +13,7 @@ import {
 } from "lucide-react";
 
 const FloatingLabel = ({ title }) => (
-  <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 rounded-lg bg-tooltip-bg border border-tooltip-border text-inverse text-tooltip font-medium whitespace-nowrap shadow-sidebar-tooltip opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none z-50">
+  <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 rounded-lg bg-sidebar-tooltip-bg border border-sidebar-tooltip-border text-inverse text-tooltip font-medium whitespace-nowrap shadow-sidebar-tooltip opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none z-50">
     {title}
   </div>
 );
@@ -36,27 +35,19 @@ const SectionHeader = ({ label, open }) =>
 const Sidebar = ({ open, setOpen, role, user }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-
   const userRole = typeof role === "object" ? role?.role : role || "student";
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const dashboardBasePath = `/${userRole}`;
   const isOnDashboard =
     normalizedPathname === dashboardBasePath ||
     normalizedPathname === `${dashboardBasePath}/dashboard`;
-
   const closeDrawerOnMobile = () => {
-    if (window.innerWidth < 1024) {
-      setOpen?.(false);
-    }
+    if (window.innerWidth < 1024) setOpen?.(false);
   };
-
   const handleLogoClick = () => {
     closeDrawerOnMobile();
-    if (isOnDashboard) {
-      alert("You are already on the dashboard page.");
-    } else {
-      navigate(dashboardBasePath);
-    }
+    if (isOnDashboard) alert("You are already on the dashboard page.");
+    else navigate(dashboardBasePath);
   };
 
   const currentUser = {
@@ -95,7 +86,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
       badge: "3",
     },
   ];
-
   const workspaceMenu = [
     {
       id: "automation",
@@ -106,7 +96,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
       role: ["admin", "faculty"],
     },
   ];
-
   const bottomMenu = [
     {
       id: "settings",
@@ -118,16 +107,13 @@ const Sidebar = ({ open, setOpen, role, user }) => {
   ];
 
   const filterItems = (item) => item.role.includes(userRole);
-
   const filteredMain = mainMenu.filter(filterItems);
   const filteredWorkspace = workspaceMenu.filter(filterItems);
   const filteredBottom = bottomMenu.filter(filterItems);
-
   const mobilePrimaryTabs = [
-    ...mainMenu.filter((item) => item.role.includes(userRole)),
-    ...workspaceMenu.filter((item) => item.role.includes(userRole)),
+    ...mainMenu.filter((i) => i.role.includes(userRole)),
+    ...workspaceMenu.filter((i) => i.role.includes(userRole)),
   ];
-
   const resolveItemActive = (item, navIsActive) =>
     item.id === "dashboard" ? navIsActive || isOnDashboard : navIsActive;
 
@@ -139,18 +125,14 @@ const Sidebar = ({ open, setOpen, role, user }) => {
         onClick={closeDrawerOnMobile}
         className={({ isActive }) => {
           const active = resolveItemActive(item, isActive);
-          const base = `group relative flex items-center h-10 w-full px-3 rounded-lg text-sidebar-item transition-all duration-200 ${
-            open ? "justify-between" : "justify-center"
-          }`;
-
+          const base = `group relative flex items-center h-10 w-full px-3 rounded-lg text-sidebar-item transition-all duration-200 ${open ? "justify-between" : "justify-center"}`;
           return active
             ? `${base} bg-sidebar-active-soft text-sidebar-text-active font-semibold shadow-sidebar-active ring-1 ring-sidebar-active-ring`
-            : `${base} text-sidebar-text font-medium hover:bg-sidebar-hover hover:text-sidebar-text-active hover:shadow-sidebar-item-hover hover:translate-x-0.5`;
+            : `${base} text-sidebar-text font-medium hover:bg-sidebar-hover-bg hover:text-sidebar-text-active hover:shadow-sidebar-item-hover hover:translate-x-0.5`;
         }}
       >
         {({ isActive }) => {
           const active = resolveItemActive(item, isActive);
-
           return (
             <>
               {active && (
@@ -160,39 +142,29 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                   className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-sidebar-active"
                 />
               )}
-
-              <div className={`flex items-center ${open ? "gap-3 min-w-0" : ""}`}>
+              <div
+                className={`flex items-center ${open ? "gap-3 min-w-0" : ""}`}
+              >
                 <motion.span
                   whileHover={{ scale: 1.12 }}
                   whileTap={{ scale: 0.92 }}
                   transition={{ type: "spring", stiffness: 450, damping: 22 }}
-                  className={`shrink-0 flex items-center justify-center transition-colors duration-200 ${
-                    active
-                      ? "text-sidebar-active"
-                      : "text-sidebar-text-muted group-hover:text-sidebar-active"
-                  }`}
+                  className={`shrink-0 flex items-center justify-center transition-colors duration-200 ${active ? "text-sidebar-active" : "text-sidebar-text-muted group-hover:text-sidebar-active"}`}
                 >
                   {item.icon}
                 </motion.span>
                 {open && <span className="truncate">{item.title}</span>}
               </div>
-
               {open && item.badge && (
                 <span
-                  className={`ml-2 px-1.5 py-0.5 text-sidebar-caption font-semibold rounded-md border animate-badge-breathe transition-colors ${
-                    active
-                      ? "bg-sidebar-active text-inverse border-sidebar-active"
-                      : "bg-sidebar-bg text-sidebar-text-active border-sidebar-border group-hover:border-sidebar-border-hover"
-                  }`}
+                  className={`ml-2 px-1.5 py-0.5 text-sidebar-caption font-semibold rounded-md border animate-badge-breathe-blue transition-colors shadow-[0_0_10px_rgba(37,99,235,0.65),0_0_3px_rgba(37,99,235,0.9)] ring-1 ring-blue-500/30 ${active ? "bg-sidebar-active text-inverse border-sidebar-active" : "bg-sidebar-bg text-sidebar-text-active border-sidebar-border"}`}
                 >
                   {item.badge}
                 </span>
               )}
-
               {!open && item.badge && (
-                <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-notify-badge animate-badge-breathe" />
+                <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-notify-badge animate-badge-breathe shadow-[0_0_10px_rgba(239,68,68,0.85),0_0_3px_rgba(239,68,68,1)] ring-2 ring-red-500/30" />
               )}
-
               {!open && <FloatingLabel title={item.title} />}
             </>
           );
@@ -217,9 +189,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
       </AnimatePresence>
 
       <aside
-        className={`hidden fixed sm:flex md:static inset-y-0 left-0 z-40 md:z-30 h-screen bg-sidebar-bg border-r border-sidebar-border shadow-sidebar py-6 px-4 transition-all duration-300 ease-in-out flex-col justify-between shrink-0 select-none overflow-hidden md:overflow-visible ${
-          open ? "w-60 translate-x-0" : "w-20 -translate-x-full md:translate-x-0"
-        }`}
+        className={`hidden fixed sm:flex md:static inset-y-0 left-0 z-40 md:z-30 h-screen bg-sidebar-bg border-r border-sidebar-border shadow-sidebar py-6 px-4 transition-all duration-300 ease-in-out flex-col justify-between shrink-0 select-none overflow-hidden md:overflow-visible ${open ? "w-60 translate-x-0" : "w-20 -translate-x-full md:translate-x-0"}`}
       >
         <motion.button
           type="button"
@@ -237,20 +207,22 @@ const Sidebar = ({ open, setOpen, role, user }) => {
         </motion.button>
 
         <div className="flex flex-col min-h-0 gap-7">
-          <div className={`flex items-center h-10 ${open ? "gap-2.5 px-1" : "justify-center"}`}>
+          <div
+            className={`flex items-center h-10 ${open ? "gap-2.5 px-1" : "justify-center"}`}
+          >
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
               onClick={handleLogoClick}
-              className="flex items-center gap-2 text-left cursor-pointer focus:outline-none"
+              className="flex items-center gap-3 text-left cursor-pointer focus:outline-none"
             >
               <motion.img
                 whileHover={{ rotate: [0, -6, 6, 0] }}
                 transition={{ duration: 0.45 }}
                 src={sacpNewLogo}
                 alt="SACP"
-                className="w-11 h-11 shrink-0"
+                className="w-12 h-12 shrink-0"
               />
               {open && (
                 <motion.div
@@ -259,10 +231,11 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                   transition={{ duration: 0.25 }}
                   className="flex flex-col"
                 >
-                  <h1 className="brand text-brand-wordmark text-brand-text-SAC">
-                    S<span className="lam">Λ</span>C<span className="text-brand-text-P">P</span>
+                  <h1 className="text-brand-wordmark text-brand-text-SAC font-bold">
+                    S<span className="lam">Λ</span>C
+                    <span className="text-brand-text-P">P</span>
                   </h1>
-                  <p className="text-xxs text-center text-brand-abbreviation">
+                  <p className="text-xxs text-brand-abbreviation">
                     Smart Academic Communication Platform
                   </p>
                 </motion.div>
@@ -277,7 +250,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                 {filteredMain.map((item) => renderDesktopItem(item))}
               </ul>
             </div>
-
             {filteredWorkspace.length > 0 && (
               <div className="flex flex-col gap-1">
                 <SectionHeader label="Workspace" open={open} />
@@ -289,17 +261,15 @@ const Sidebar = ({ open, setOpen, role, user }) => {
           </div>
         </div>
 
-        <div className={`flex flex-col shrink-0 gap-2 ${!open ? "items-center" : ""}`}>
+        <div
+          className={`flex flex-col shrink-0 gap-2 ${!open ? "items-center" : ""}`}
+        >
           <ul className="flex flex-col gap-1">
             {filteredBottom.map((item) => renderDesktopItem(item))}
           </ul>
-
           <div className="border-t border-sidebar-border" />
-
           <div
-            className={`flex items-center h-11 rounded-xl transition-colors ${
-              open ? "justify-between px-1.5 hover:bg-sidebar-surface" : "justify-center"
-            }`}
+            className={`flex items-center h-11 rounded-xl transition-colors ${open ? "justify-between px-1.5 hover:bg-sidebar-surface" : "justify-center"}`}
           >
             <NavLink
               to={`/${userRole}/profile`}
@@ -314,9 +284,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                     transition={{ type: "spring", stiffness: 400, damping: 22 }}
                     src={currentUser.avatar}
                     alt={currentUser.name}
-                    className={`w-9 h-9 rounded-full object-cover border border-sidebar-border ring-2 shrink-0 ${
-                      isActive ? "ring-sidebar-active" : "ring-sidebar-avatar-ring"
-                    }`}
+                    className={`w-9 h-9 rounded-full object-cover border border-sidebar-border ring-2 shrink-0 ${isActive ? "ring-sidebar-active" : "ring-sidebar-avatar-ring"}`}
                   />
                   {open ? (
                     <div className="flex flex-col min-w-0 leading-tight">
@@ -333,7 +301,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                 </>
               )}
             </NavLink>
-
             {open && (
               <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
                 <NavLink
@@ -349,7 +316,6 @@ const Sidebar = ({ open, setOpen, role, user }) => {
         </div>
       </aside>
 
-      {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile Navigation"
         className="sm:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-sidebar-bg/95 backdrop-blur-md border-t border-sidebar-border px-2 pb-safe flex items-center justify-around select-none"
@@ -361,9 +327,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
             end={item.end}
             className={({ isActive }) => {
               const active = resolveItemActive(item, isActive);
-              return `relative flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
-                active ? "text-sidebar-active font-semibold" : "text-sidebar-text-muted hover:text-sidebar-text-active"
-              }`;
+              return `relative flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${active ? "text-sidebar-active font-semibold" : "text-sidebar-text-muted hover:text-sidebar-text-active"}`;
             }}
           >
             {({ isActive }) => {
@@ -375,20 +339,16 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                 >
                   <div className="relative flex items-center justify-center">
                     <span
-                      className={`px-3 py-1 rounded-full transition-colors duration-200 ${
-                        active ? "bg-sidebar-active-soft" : ""
-                      }`}
+                      className={`px-3 py-1 rounded-full transition-colors duration-200 ${active ? "bg-sidebar-active-soft" : ""}`}
                     >
                       {item.icon}
                     </span>
-
                     {item.badge && (
                       <span className="absolute -top-0.5 right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-notify-badge text-inverse text-tab-label font-bold leading-none animate-badge-breathe">
                         {item.badge}
                       </span>
                     )}
                   </div>
-
                   <span className="text-tab-label tracking-tight truncate max-w-16">
                     {item.mobileTitle || item.title}
                   </span>
@@ -397,13 +357,10 @@ const Sidebar = ({ open, setOpen, role, user }) => {
             }}
           </NavLink>
         ))}
-
         <NavLink
           to={`/${userRole}/profile`}
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
-              isActive ? "text-sidebar-active font-semibold" : "text-sidebar-text-muted hover:text-sidebar-text-active"
-            }`
+            `flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${isActive ? "text-sidebar-active font-semibold" : "text-sidebar-text-muted hover:text-sidebar-text-active"}`
           }
         >
           {({ isActive }) => (
@@ -415,9 +372,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                 <img
                   src={currentUser.avatar}
                   alt={currentUser.name}
-                  className={`w-6 h-6 rounded-full object-cover transition-all duration-200 ${
-                    isActive ? "ring-2 ring-sidebar-active scale-105" : "border border-sidebar-border"
-                  }`}
+                  className={`w-6 h-6 rounded-full object-cover transition-all duration-200 ${isActive ? "ring-2 ring-sidebar-active scale-105" : "border border-sidebar-border"}`}
                 />
               </div>
               <span className="text-tab-label tracking-tight">You</span>

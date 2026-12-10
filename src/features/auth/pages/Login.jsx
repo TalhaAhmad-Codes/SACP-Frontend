@@ -1,3 +1,4 @@
+// src/features/auth/pages/Login.jsx
 import { useForm } from "react-hook-form";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
@@ -12,7 +13,7 @@ const Login = ({ onNavigate }) => {
   };
 
   return (
-    <div className="bg-transparent sm:bg-auth-glass-card-sm sm:backdrop-blur-xl sm:border sm:border-auth-glass-border space-y-6 w-full max-w-lg sm:py-10 sm:px-8 rounded-2xl sm:shadow-xl hover:sm:shadow-2xl transition-all duration-200">
+    <div className="auth-card bg-transparent sm:bg-auth-glass-card-sm sm:backdrop-blur-xl sm:border sm:border-auth-glass-border sm:shadow-xl hover:sm:shadow-2xl">
       <div>
         <motion.h1
           initial={{ opacity: 0, y: 15 }}
@@ -50,13 +51,12 @@ const Login = ({ onNavigate }) => {
           name="password"
           register={register}
         />
-
         <Button label="Login" />
       </form>
 
       <div className="flex justify-center items-center space-x-2 mt-7 md:mt-5">
         <p className="text-center text-sm text-auth-muted-text">
-          Don't have an account?
+          Don&apos;t have an account?
         </p>
         <button
           type="button"

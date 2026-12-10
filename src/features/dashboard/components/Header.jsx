@@ -1,3 +1,4 @@
+// src/features/dashboard/components/Header.jsx
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Calendar, Mail } from "lucide-react";
@@ -7,23 +8,15 @@ const headerContainerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      duration: 0.35,
-      staggerChildren: 0.16,
-      delayChildren: 0.05,
-    },
+    transition: { duration: 0.35, staggerChildren: 0.16, delayChildren: 0.05 },
   },
 };
-
 const headerElementVariants = {
   hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.65,
-      ease: [0.22, 1, 0.36, 1],
-    },
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -32,7 +25,6 @@ const Header = ({ user, role }) => {
   const isFaculty = role === "faculty";
   const isAdmin = role === "admin";
   const isStudent = role === "student";
-
   return (
     <motion.div
       variants={headerContainerVariants}
@@ -50,7 +42,6 @@ const Header = ({ user, role }) => {
             >
               {role} Workspace
             </motion.span>
-
             <div className="flex flex-wrap text-welcome md:text-welcome-md lg:text-welcome-lg items-baseline gap-x-2">
               <motion.span variants={headerElementVariants}>
                 Welcome back,
@@ -63,7 +54,6 @@ const Header = ({ user, role }) => {
               </motion.span>
             </div>
           </div>
-
           {user?.subText && (
             <motion.p
               variants={headerElementVariants}
@@ -74,7 +64,6 @@ const Header = ({ user, role }) => {
           )}
         </div>
       </div>
-
       {isFaculty && (
         <motion.div
           variants={headerElementVariants}
@@ -89,7 +78,6 @@ const Header = ({ user, role }) => {
           </motion.div>
         </motion.div>
       )}
-
       {isStudent && (
         <motion.div
           variants={headerElementVariants}
@@ -102,18 +90,13 @@ const Header = ({ user, role }) => {
             <Calendar size={14} />
             <span>Dec 1, 2026</span>
           </motion.div>
-
           <motion.div variants={headerElementVariants}>
-            <ButtonPrimary
-              icon={Mail}
-              onClick={() => navigate("/messages")}
-            >
+            <ButtonPrimary icon={Mail} onClick={() => navigate("/messages")}>
               <span>Open messages</span>
             </ButtonPrimary>
           </motion.div>
         </motion.div>
       )}
-
       {isAdmin && (
         <motion.div
           variants={headerElementVariants}
@@ -130,5 +113,4 @@ const Header = ({ user, role }) => {
     </motion.div>
   );
 };
-
 export default Header;

@@ -1,48 +1,71 @@
+// src/features/dashboard/components/QuickActions2.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle2, FileText, Mail, Megaphone, Send, Settings2, X } from "lucide-react";
+import {
+  CheckCircle2,
+  FileText,
+  Mail,
+  Megaphone,
+  Send,
+  Settings2,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import ButtonPrimary from "@shared/components/Dashboard/ButtonPrimary";
 import ButtonSecondary from "@shared/components/Dashboard/ButtonSecondary";
 import Card from "@shared/components/Dashboard/Card";
-import "../Dashboard.css";
 
 const parentVariants = {
   hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.04,
-    },
-  },
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } },
 };
-
 const childVariants = {
   hidden: { opacity: 0, y: 6 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.25, ease: "easeOut" },
-  },
-  exit: {
-    opacity: 0,
-    y: -6,
-    transition: { duration: 0.18, ease: "easeIn" },
-  },
+  show: { opacity: 1, y: 0, transition: { duration: 0.25, ease: "easeOut" } },
+  exit: { opacity: 0, y: -6, transition: { duration: 0.18, ease: "easeIn" } },
 };
-
 const QUICK_ACTIONS_BY_ROLE = {
   admin: [
-    { id: "announcement", title: "Send Announcement", icon: Megaphone, route: "/announcements/new" },
-    { id: "template", title: "Create Template", icon: FileText, route: "/templates/new" },
+    {
+      id: "announcement",
+      title: "Send Announcement",
+      icon: Megaphone,
+      route: "/announcements/new",
+    },
+    {
+      id: "template",
+      title: "Create Template",
+      icon: FileText,
+      route: "/templates/new",
+    },
     { id: "rule", title: "Create Rule", icon: Settings2, route: "/rules/new" },
     { id: "messages", title: "Open Messages", icon: Mail, route: "/messages" },
-    { id: "campaign", title: "Create Campaign", icon: Send, route: "/campaigns/new" },
+    {
+      id: "campaign",
+      title: "Create Campaign",
+      icon: Send,
+      route: "/campaigns/new",
+    },
   ],
   faculty: [
-    { id: "announcement", title: "Send Announcement", icon: Megaphone, route: "/announcements/new" },
-    { id: "template", title: "Create Template", icon: FileText, route: "/templates/new" },
-    { id: "campaign", title: "Create Campaign", icon: Send, route: "/campaigns/new" },
+    {
+      id: "announcement",
+      title: "Send Announcement",
+      icon: Megaphone,
+      route: "/announcements/new",
+    },
+    {
+      id: "template",
+      title: "Create Template",
+      icon: FileText,
+      route: "/templates/new",
+    },
+    {
+      id: "campaign",
+      title: "Create Campaign",
+      icon: Send,
+      route: "/campaigns/new",
+    },
     { id: "messages", title: "Open Messages", icon: Mail, route: "/messages" },
   ],
 };
@@ -51,23 +74,17 @@ const QuickActions2 = ({ role = "faculty", onActionTrigger }) => {
   const [selectedId, setSelectedId] = useState(null);
   const [lastTriggered, setLastTriggered] = useState(null);
   const navigate = useNavigate();
-
   const normalizedRole = role?.toLowerCase();
-  if (normalizedRole !== "admin" && normalizedRole !== "faculty") {
-    return null;
-  }
-
+  if (normalizedRole !== "admin" && normalizedRole !== "faculty") return null;
   const actions = QUICK_ACTIONS_BY_ROLE[normalizedRole];
-
   const handleSelect = (action) => {
     setSelectedId(action.id);
     setLastTriggered(action);
-
-    if (onActionTrigger) {
-      onActionTrigger(action);
-    } else if (action.route) {
-      navigate(action.route, { state: { action: action.id, role: normalizedRole } });
-    }
+    if (onActionTrigger) onActionTrigger(action);
+    else if (action.route)
+      navigate(action.route, {
+        state: { action: action.id, role: normalizedRole },
+      });
   };
 
   return (
@@ -92,27 +109,29 @@ const QuickActions2 = ({ role = "faculty", onActionTrigger }) => {
               >
                 Quick Actions
               </span>
-
               <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
                 {actions.map((item, index) => {
                   const isSelected = selectedId === item.id;
                   const isFirst = index === 0;
-                  const ButtonComponent = isSelected ? ButtonPrimary : ButtonSecondary;
-
+                  const ButtonComponent = isSelected
+                    ? ButtonPrimary
+                    : ButtonSecondary;
                   const stateClass = isSelected
                     ? "qa-btn-active"
                     : isFirst
-                    ? "qa-btn-first"
-                    : "qa-btn";
-
+                      ? "qa-btn-first"
+                      : "qa-btn";
                   const iconColor = isSelected
                     ? "var(--color-quick-action-active-icon)"
                     : isFirst
-                    ? "var(--color-quick-action-first-icon)"
-                    : "var(--color-quick-action-icon)";
-
+                      ? "var(--color-quick-action-first-icon)"
+                      : "var(--color-quick-action-icon)";
                   return (
-                    <motion.div key={item.id} variants={childVariants} className="shrink-0">
+                    <motion.div
+                      key={item.id}
+                      variants={childVariants}
+                      className="shrink-0"
+                    >
                       <ButtonComponent
                         icon={item.icon}
                         aria-pressed={isSelected}
@@ -130,7 +149,6 @@ const QuickActions2 = ({ role = "faculty", onActionTrigger }) => {
           </Card>
         </motion.div>
       </AnimatePresence>
-
       <AnimatePresence>
         {lastTriggered && (
           <motion.div
@@ -142,7 +160,8 @@ const QuickActions2 = ({ role = "faculty", onActionTrigger }) => {
               <div className="flex items-center gap-2 min-w-0">
                 <CheckCircle2 size={14} className="shrink-0 text-main-brand" />
                 <span className="truncate">
-                  Triggered <strong>{lastTriggered.title}</strong> ({normalizedRole})
+                  Triggered <strong>{lastTriggered.title}</strong> (
+                  {normalizedRole})
                 </span>
               </div>
               <button
@@ -163,5 +182,4 @@ const QuickActions2 = ({ role = "faculty", onActionTrigger }) => {
     </div>
   );
 };
-
 export default QuickActions2;
