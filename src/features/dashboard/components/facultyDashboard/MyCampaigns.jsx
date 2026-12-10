@@ -1,9 +1,15 @@
 import { motion } from "framer-motion";
 import Card from "@shared/components/Dashboard/Card";
+import "../../Dashboard.css";
 
-export default function MyCampaigns({ data }) {
+export default function MyCampaigns({ data = [] }) {
   return (
-    <Card title="My campaigns" subtitle="Your recent and scheduled communication" footer="Manage campaigns →">
+    <Card
+      title="My campaigns"
+      subtitle="Your recent and scheduled communication"
+      footer="Manage campaigns →"
+      className="h-full"
+    >
       <div className="space-y-4">
         {data.map((c, index) => (
           <motion.div
@@ -14,8 +20,19 @@ export default function MyCampaigns({ data }) {
             whileHover={{ y: -2 }}
             className="flex justify-between items-start"
           >
-            <div><p className="text-sm font-medium text-gray-800 dark:text-gray-100">{c.title}</p><p className="text-xs text-gray-400 dark:text-gray-400">{c.sub}</p></div>
-            <span className={`text-sidebar-caption px-2 py-0.5 rounded-full dark:bg-slate-700 dark:text-slate-100 ${c.color}`}>{c.status}</span>
+            <div>
+              <p className="text-sm font-medium text-primary-text">{c.title}</p>
+              <p className="text-xs text-secondary-text">{c.sub}</p>
+            </div>
+            <span
+              style={{
+                backgroundColor: "var(--color-dash-surface-muted)",
+                borderColor: "var(--color-dash-border-subtle)",
+              }}
+              className={`text-sidebar-caption px-2 py-0.5 rounded-full border text-primary-text ${c.color || ""}`}
+            >
+              {c.status}
+            </span>
           </motion.div>
         ))}
       </div>

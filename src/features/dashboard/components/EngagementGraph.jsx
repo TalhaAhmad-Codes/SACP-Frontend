@@ -10,6 +10,7 @@ import {
   Tooltip,
   LabelList,
 } from "recharts";
+import Card from "@shared/components/Dashboard/Card";
 import {
   AUDIENCES,
   DATE_RANGES,
@@ -74,13 +75,7 @@ const CustomTooltip = ({ active, payload, isDark }) => {
     item.totalSent > 0 ? ((item.seen / item.totalSent) * 100).toFixed(1) : "0.0";
 
   return (
-    <div
-      className={`rounded-xl border px-3.5 py-2.5 shadow-xl text-xs min-w-44 ${
-        isDark
-          ? "bg-slate-900 border-slate-700 text-slate-100"
-          : "bg-white border-slate-200 text-slate-800"
-      }`}
-    >
+    <Card className="px-3.5 py-2.5 shadow-xl text-xs min-w-44">
       <div
         className={`flex items-center justify-between gap-2 border-b pb-1.5 mb-1.5 ${
           isDark ? "border-slate-700" : "border-slate-200"
@@ -131,7 +126,7 @@ const CustomTooltip = ({ active, payload, isDark }) => {
           <span className="font-bold">{rate}%</span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -488,10 +483,9 @@ const EngagementGraph = ({
 
   return (
     <ScrollRevealCard className="w-full min-w-0">
-      <section className="card w-full min-w-0">
-        {/* Top Header */}
-        <div className="flex items-start justify-between gap-4">
-          <div>
+      <Card
+        title={
+          <div className="flex items-start justify-between gap-4">
             <h2
               className={`text-lg sm:text-xl font-bold tracking-tight ${
                 isDark ? "text-white" : "text-primary-text"
@@ -499,37 +493,55 @@ const EngagementGraph = ({
             >
               Engagement graph
             </h2>
-            <p
-              className={`text-xs mt-0.5 ${
-                isDark ? "text-slate-400" : "text-secondary-text"
+
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={resetFilters}
+              className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                isDark
+                  ? "text-slate-300 hover:text-white"
+                  : "text-secondary-text hover:text-primary-text-hover"
               }`}
             >
-              {effectiveRole === "admin"
-                ? `Total sent and seen/read messages by ${(
-                    compareBy || "course"
-                  ).toLowerCase()}`
-                : "Total sent and seen/read messages for your students"}
-            </p>
+              <RotateCcw size={13} />
+              Reset filters
+            </motion.button>
           </div>
-
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={resetFilters}
-            className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
+        }
+        subtitle={
+          effectiveRole === "admin"
+            ? `Total sent and seen/read messages by ${(
+                compareBy || "course"
+              ).toLowerCase()}`
+            : "Total sent and seen/read messages for your students"
+        }
+        footer={
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 text-xs font-normal border-t pt-3 ${
               isDark
-                ? "text-slate-300 hover:text-white"
-                : "text-secondary-text hover:text-primary-text-hover"
+                ? "text-slate-400 border-slate-800"
+                : "text-secondary-text border-card-border"
             }`}
           >
-            <RotateCcw size={13} />
-            Reset filters
-          </motion.button>
-        </div>
-
+            <span>
+              Full bar = total sent · Filled portion = seen/read ·{" "}
+              {effectiveRole === "admin"
+                ? `${allChartItems.length} ${xAxisTitle.toLowerCase()} shown`
+                : `Only your students (${allChartItems.length} ${xAxisTitle.toLowerCase()})`}
+            </span>
+            <span>
+              {effectiveRole === "admin"
+                ? "Admin view"
+                : `Faculty view (${facultyDepartment})`}
+            </span>
+          </div>
+        }
+        className="w-full min-w-0"
+      >
         {/* Timeline & Compare By */}
-        <div className="flex flex-wrap items-center gap-6 mt-5">
+        <div className="flex flex-wrap items-center gap-6 mt-1">
           <div>
             <span
               className={`block text-xs font-medium mb-1.5 ${
@@ -971,7 +983,7 @@ const EngagementGraph = ({
                   </div>
                 </div>
 
-                {/* Centered X-Axis Label */}
+                {/* Centered X-Axis */}
                 <div className="flex items-center justify-between px-6 pt-1">
                   <span className="text-xs text-muted-text">
                     {needsHorizontalScroll
@@ -991,28 +1003,7 @@ const EngagementGraph = ({
             )}
           </AnimatePresence>
         </div>
-
-        {/* Footer Note */}
-        <div
-          className={`flex flex-wrap items-center justify-between gap-2 text-xs border-t pt-3 mt-4 ${
-            isDark
-              ? "text-slate-400 border-slate-800"
-              : "text-secondary-text border-card-border"
-          }`}
-        >
-          <span>
-            Full bar = total sent · Filled portion = seen/read ·{" "}
-            {effectiveRole === "admin"
-              ? `${allChartItems.length} ${xAxisTitle.toLowerCase()} shown`
-              : `Only your students (${allChartItems.length} ${xAxisTitle.toLowerCase()})`}
-          </span>
-          <span>
-            {effectiveRole === "admin"
-              ? "Admin view"
-              : `Faculty view (${facultyDepartment})`}
-          </span>
-        </div>
-      </section>
+      </Card>
     </ScrollRevealCard>
   );
 };

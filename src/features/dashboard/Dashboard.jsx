@@ -3,6 +3,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import FacultyDashboard from "./pages/FacultyDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
 import StatCardData from "./data/StatCardData";
+import "./Dashboard.css";
 
 const Dashboard = ({ role }) => {
   return (

@@ -9,6 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import Card from "@shared/components/Dashboard/Card";
 import {
   ACTIVITY_RANGES,
   useMessageActivityStore,
@@ -28,13 +29,7 @@ const CustomActivityTooltip = ({ active, payload, isDark }) => {
   const item = payload[0].payload;
 
   return (
-    <div
-      className={`rounded-xl border px-3.5 py-2 shadow-lg text-xs ${
-        isDark
-          ? "bg-slate-900 border-slate-700 text-slate-100"
-          : "bg-white border-slate-200 text-slate-800"
-      }`}
-    >
+    <Card className="px-3.5 py-2 shadow-lg text-xs">
       <p className={`font-semibold mb-1 ${isDark ? "text-white" : "text-slate-900"}`}>
         {item.label}
       </p>
@@ -44,7 +39,7 @@ const CustomActivityTooltip = ({ active, payload, isDark }) => {
           {Number(item.sent).toLocaleString()}
         </span>
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -117,164 +112,168 @@ const MessageActivityGraph = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.section
+      <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="card w-full  min-w-0"
+        className="w-full min-w-0"
       >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h2
-              className={`text-lg sm:text-xl font-bold tracking-tight ${
-                isDark ? "text-white" : "text-primary-text"
-              }`}
-            >
-              Message activity
-            </h2>
-            <p className={`text-xs mt-1 ${isDark ? "text-slate-400" : "text-secondary-text"}`}>
+        <Card
+          title={
+            <div className="flex items-start justify-between gap-4">
+              <h2
+                className={`text-lg sm:text-xl font-bold tracking-tight ${
+                  isDark ? "text-white" : "text-primary-text"
+                }`}
+              >
+                Message activity
+              </h2>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={cycleRange}
+                title="Click to switch date range"
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  isDark
+                    ? "bg-blue-950 text-blue-300 hover:bg-blue-900"
+                    : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+                }`}
+              >
+                {range}
+              </motion.button>
+            </div>
+          }
+          subtitle={
+            <>
               {effectiveRole === "faculty"
                 ? `Messages sent in ${facultyDepartment} over the ${range.toLowerCase()} · `
                 : `Messages sent over the ${range.toLowerCase()} · `}
               <span className="font-medium tabular-nums">{totalSent.toLocaleString()}</span> total
-            </p>
-          </div>
-
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={cycleRange}
-            title="Click to switch date range"
-            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              isDark
-                ? "bg-blue-950 text-blue-300 hover:bg-blue-900"
-                : "bg-blue-50 text-blue-600 hover:bg-blue-100"
-            }`}
-          >
-            {range}
-          </motion.button>
-        </div>
-
-        {/* Full-Width Animated Chart Container */}
-        <div className="mt-6 w-full min-w-0 h-56">
-          <AnimatePresence mode="wait">
+            </>
+          }
+          footer={
             <motion.div
-              key={`${effectiveRole}-${facultyDepartment}-${range}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="w-full h-full"
+              layout
+              className="pt-2 flex items-center justify-between gap-4 text-xs font-normal"
             >
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={points}
-                  margin={{ top: 10, right: 8, left: -16, bottom: 4 }}
-                >
-                  <defs>
-                    <linearGradient id="messageActivityFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="0%"
-                        stopColor="#2563eb"
-                        stopOpacity={isDark ? 0.28 : 0.14}
-                      />
-                      <stop
-                        offset="100%"
-                        stopColor="#2563eb"
-                        stopOpacity={0.01}
-                      />
-                    </linearGradient>
-                  </defs>
+              <span
+                className={`inline-flex items-center gap-2 ${
+                  isDark ? "text-slate-400" : "text-secondary-text"
+                }`}
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block" />
+                {effectiveRole === "faculty"
+                  ? `Messages sent (${facultyDepartment})`
+                  : "Messages sent"}
+              </span>
 
-                  <CartesianGrid
-                    stroke={isDark ? "rgba(51, 65, 85, 0.35)" : "#e2e8f0"}
-                    vertical={false}
-                  />
-
-                  <XAxis
-                    dataKey="label"
-                    ticks={tickLabels}
-                    axisLine={false}
-                    tickLine={false}
-                    padding={{ left: 6, right: 6 }}
-                    tick={({ x, y, payload }) => {
-                      const textAnchor =
-                        payload.value === tickLabels[0]
-                          ? "start"
-                          : payload.value === tickLabels[tickLabels.length - 1]
-                            ? "end"
-                            : "middle";
-                      return (
-                        <text
-                          x={x}
-                          y={y + 14}
-                          textAnchor={textAnchor}
-                          fill={isDark ? "#94a3b8" : "#64748b"}
-                          fontSize={11}
-                          fontWeight={500}
-                        >
-                          {payload.value}
-                        </text>
-                      );
-                    }}
-                  />
-
-                  <YAxis
-                    domain={[0, maxY]}
-                    ticks={[0, Math.round(maxY / 3), Math.round((maxY * 2) / 3), maxY]}
-                    tickFormatter={formatYAxis}
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
-                    width={44}
-                  />
-
-                  <Tooltip
-                    content={<CustomActivityTooltip isDark={isDark} />}
-                    cursor={{
-                      stroke: isDark ? "rgba(148, 163, 184, 0.35)" : "#cbd5e1",
-                      strokeWidth: 1,
-                    }}
-                  />
-
-                  <Area
-                    type="linear"
-                    dataKey="sent"
-                    stroke="#2563eb"
-                    strokeWidth={2}
-                    fill="url(#messageActivityFill)"
-                    activeDot={{ r: 4, fill: "#2563eb", stroke: "#ffffff", strokeWidth: 1.5 }}
-                    isAnimationActive={true}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              <span className="font-semibold text-emerald-600 tabular-nums">
+                {dataset.responseRate}% response rate
+              </span>
             </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Bottom Legend & Response Rate */}
-        <motion.div
-          layout
-          className="mt-4 pt-2 flex items-center justify-between gap-4 text-xs"
+          }
+          className="w-full min-w-0"
         >
-          <span
-            className={`inline-flex items-center gap-2 ${
-              isDark ? "text-slate-400" : "text-secondary-text"
-            }`}
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block" />
-            {effectiveRole === "faculty"
-              ? `Messages sent (${facultyDepartment})`
-              : "Messages sent"}
-          </span>
+          {/* Full-Width Animated Chart Container */}
+          <div className="mt-2 w-full min-w-0 h-56">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${effectiveRole}-${facultyDepartment}-${range}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="w-full h-full"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart
+                    data={points}
+                    margin={{ top: 10, right: 8, left: -16, bottom: 4 }}
+                  >
+                    <defs>
+                      <linearGradient id="messageActivityFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop
+                          offset="0%"
+                          stopColor="#2563eb"
+                          stopOpacity={isDark ? 0.28 : 0.14}
+                        />
+                        <stop
+                          offset="100%"
+                          stopColor="#2563eb"
+                          stopOpacity={0.01}
+                        />
+                      </linearGradient>
+                    </defs>
 
-          <span className="font-semibold text-emerald-600 tabular-nums">
-            {dataset.responseRate}% response rate
-          </span>
-        </motion.div>
-      </motion.section>
+                    <CartesianGrid
+                      stroke={isDark ? "rgba(51, 65, 85, 0.35)" : "#e2e8f0"}
+                      vertical={false}
+                    />
+
+                    <XAxis
+                      dataKey="label"
+                      ticks={tickLabels}
+                      axisLine={false}
+                      tickLine={false}
+                      padding={{ left: 6, right: 6 }}
+                      tick={({ x, y, payload }) => {
+                        const textAnchor =
+                          payload.value === tickLabels[0]
+                            ? "start"
+                            : payload.value === tickLabels[tickLabels.length - 1]
+                              ? "end"
+                              : "middle";
+                        return (
+                          <text
+                            x={x}
+                            y={y + 14}
+                            textAnchor={textAnchor}
+                            fill={isDark ? "#94a3b8" : "#64748b"}
+                            fontSize={11}
+                            fontWeight={500}
+                          >
+                            {payload.value}
+                          </text>
+                        );
+                      }}
+                    />
+
+                    <YAxis
+                      domain={[0, maxY]}
+                      ticks={[0, Math.round(maxY / 3), Math.round((maxY * 2) / 3), maxY]}
+                      tickFormatter={formatYAxis}
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fill: isDark ? "#94a3b8" : "#64748b", fontSize: 11 }}
+                      width={44}
+                    />
+
+                    <Tooltip
+                      content={<CustomActivityTooltip isDark={isDark} />}
+                      cursor={{
+                        stroke: isDark ? "rgba(148, 163, 184, 0.35)" : "#cbd5e1",
+                        strokeWidth: 1,
+                      }}
+                    />
+
+                    <Area
+                      type="linear"
+                      dataKey="sent"
+                      stroke="#2563eb"
+                      strokeWidth={2}
+                      fill="url(#messageActivityFill)"
+                      activeDot={{ r: 4, fill: "#2563eb", stroke: "#ffffff", strokeWidth: 1.5 }}
+                      isAnimationActive={true}
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </Card>
+      </motion.div>
     </MotionConfig>
   );
 };

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { CountUpOnScroll } from "@shared/components/Dashboard/CountUpOnScroll";
+import Card from "@shared/components/Dashboard/Card";
 
 const data = [
   { name: "Important", value: 400, fill: "#8b5cf6" },
@@ -18,26 +19,27 @@ function AiMessageGraph() {
   const totalMessages = data.reduce((total, item) => total + item.value, 0);
 
   return (
-    <section className="flex w-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 sm:p-5">
-      <header className="flex min-w-0 items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
-          <Brain aria-hidden="true" size={20} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="truncate text-sm font-bold text-slate-900 dark:text-slate-100 sm:text-base">
-            AI Message Analysis
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Message priority breakdown
-          </p>
+    <Card
+      title={
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
+            <Brain aria-hidden="true" size={20} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-sm font-bold text-slate-900 dark:text-slate-100 sm:text-base">
+              AI Message Analysis
+            </h2>
+          </div>
+          <span className="hidden shrink-0 items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-200 sm:flex">
+            <Sparkles aria-hidden="true" size={12} />
+            AI insights
+          </span>
         </div>
-        <span className="hidden shrink-0 items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-200 sm:flex">
-          <Sparkles aria-hidden="true" size={12} />
-          AI insights
-        </span>
-      </header>
-
-      <div className="mt-4 flex items-center justify-between gap-2">
+      }
+      subtitle="Message priority breakdown"
+      className="flex w-full min-w-0 flex-col transition-all duration-300 hover:shadow-lg"
+    >
+      <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
           Time range
         </span>
@@ -93,14 +95,14 @@ function AiMessageGraph() {
 
                   const item = payload[0].payload;
                   return (
-                    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg dark:border-slate-600 dark:bg-slate-900">
+                    <Card className="px-3 py-2 shadow-lg">
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         {item.name}
                       </p>
                       <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                         {item.value.toLocaleString()} messages
                       </p>
-                    </div>
+                    </Card>
                   );
                 }}
               />
@@ -148,7 +150,7 @@ function AiMessageGraph() {
           ))}
         </div>
       </div>
-    </section>
+    </Card>
   );
 }
 
