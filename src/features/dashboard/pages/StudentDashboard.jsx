@@ -12,6 +12,7 @@ const StudentDashboard = ({ role, cardData }) => {
       <MainSection>
         <Header user={user} role={role} />
         <HeroSection cardData={resolvedCards} role={role} />
+        
       </MainSection>
     </div>
   );

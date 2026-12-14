@@ -10,6 +10,8 @@ import QuickActions2 from "./QuickActions2";
 import EngagementGraph from "./EngagementGraph";
 import MessageActivityGraph from "./MessageActivityGraph";
 import StatCards from "./StatCards";
+import ImportantAnnouncements from "./studentDashboard/ImportantAnnouncements";
+import YourMessages from "./studentDashboard/YourMessages";
 import AImessageAnalysis from "./adminDashboard/AImessageAnalysisGraph";
 import {
   CampaignMonitoring,
@@ -36,10 +38,12 @@ const HeroSection = ({
   const handleStatComplete = useCallback(() => setStatCardsDone(true), []);
   const isAdmin = role === "admin";
   const isFaculty = role === "faculty";
+  const isStudent = role === "student";
   const showQuickActions = isAdmin || isFaculty;
   const showEngagementGraph = isAdmin || isFaculty;
   const showMessageActivityGraph = isAdmin;
   const showAImessageAnalysis = isAdmin;
+  const showStudentWidgets = isStudent;
   const hasAdminSidePanel = isAdmin && showAImessageAnalysis;
   const {
     todayCommunication = [],
@@ -90,6 +94,32 @@ const HeroSection = ({
                 )}
               </ScrollRevealCard>
             )}
+
+            {/* ─── STUDENT — ImportantAnnouncements & YourMessages ─── */}
+            {showStudentWidgets && (
+              <div className="flex flex-col gap-4 sm:gap-5 lg:gap-6 w-full">
+                <ScrollRevealCard
+                  isLocked={!statCardsDone}
+                  className="w-full min-w-0 flex flex-col"
+                >
+                  <ImportantAnnouncements />
+                </ScrollRevealCard>
+
+                <ScrollRevealCard
+                  isLocked={!statCardsDone}
+                  delayMs={80}
+                  className="w-full min-w-0 flex flex-col"
+                >
+                  <div
+                    className="w-full min-w-0 flex flex-col rounded-2xl"
+                    style={{ background: "var(--color-message-bg)" }}
+                  >
+                    <YourMessages />
+                  </div>
+                </ScrollRevealCard>
+              </div>
+            )}
+
             {isFaculty && (
               <div className="flex flex-col gap-4 w-full">
                 <ScrollRevealCard
