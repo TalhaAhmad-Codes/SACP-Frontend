@@ -25,7 +25,9 @@ const Auth = lazy(() => import("@features/auth/Auth"));
 // Dashboard Pages (Outlet Views)
 const Dashboard = lazy(() => import("@features/dashboard/Dashboard"));
 const Academic = lazy(() => import("@features/academic/Academic"));
-const Communication = lazy(() => import("@features/communication/Communication"));
+const Communication = lazy(
+  () => import("@features/communication/Communication"),
+);
 const Automation = lazy(() => import("@features/automation/Automation"));
 const Settings = lazy(() => import("@features/settings/Settings"));
 const Search = lazy(() => import("@features/search/Search"));
@@ -42,13 +44,7 @@ const RoleLayoutWrapper = ({ theme, setTheme }) => {
     return <Navigate to="/login" replace />;
   }
 
-  return (
-    <Layout
-      role={normalizedRole}
-      theme={theme}
-      setTheme={setTheme}
-    />
-  );
+  return <Layout role={normalizedRole} theme={theme} setTheme={setTheme} />;
 };
 
 const RolePageWrapper = ({ Component, extraProps = {} }) => {
@@ -83,14 +79,16 @@ const App = () => {
           }
         >
           <Routes>
-            <Route className="" path={"/Button1"} element={<ButtonPrimary>Hello</ButtonPrimary>}/>
-            <Route path={"/Button2"} element={<ButtonSecondary>Hello</ButtonSecondary>}/>
-          <Route path={"/Button3"} element={<ButtonThird>Hello</ButtonThird>}/>
-
-
-            <Route path="/practice" element={<QuickActions2/>} />
-            <Route path="/stats" element={<StatsSection />} />
-            <Route path="/aimessage" element={<AiMessageGraph />} />
+            {/* <Route
+              path="/messages"
+              element={
+                <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-4 sm:p-6">
+                  <div className="mx-auto max-w-7xl">
+                    <YourMessages />
+                  </div>
+                </div>
+              }
+            /> */}
             <Route path="/dashboard" element={<DashboardNavbar />} />
             {/* Public Landing & Auth Routes */}
             <Route path="/" element={<HomePage />} />
@@ -98,13 +96,10 @@ const App = () => {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<Auth initialView="login" />} />
             <Route path="/signup" element={<Auth initialView="register" />} />
-
             {/* Dynamic Role Routes: /admin, /faculty, /student */}
             <Route
               path="/:role"
-              element={
-                <RoleLayoutWrapper theme={theme} setTheme={setTheme} />
-              }
+              element={<RoleLayoutWrapper theme={theme} setTheme={setTheme} />}
             >
               <Route
                 index
@@ -148,7 +143,6 @@ const App = () => {
                 }
               />
             </Route>
-
             {/* Fallback for any unknown path */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
