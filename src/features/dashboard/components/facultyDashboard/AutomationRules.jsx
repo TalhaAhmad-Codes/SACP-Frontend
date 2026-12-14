@@ -32,7 +32,7 @@ export default function AutomationRules({ data = [] }) {
               </p>
               <p className="text-xs text-secondary-text">{r.sub}</p>
             </div>
-            <span className="text-sidebar-caption text-secondary-text">
+            <span className="text-label text-secondary-text">
               {r.status}
             </span>
           </motion.div>

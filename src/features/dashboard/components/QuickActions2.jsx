@@ -102,7 +102,7 @@ const QuickActions2 = ({ role = "faculty", onActionTrigger }) => {
             <div className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto scrollbar-none">
               <span
                 style={{
-                  fontSize: "var(--text-quick-action-label)",
+                  fontSize: "var(--text-size-quick-action-label)",
                   color: "var(--color-quick-action-label)",
                 }}
                 className="font-medium tracking-wider uppercase whitespace-nowrap shrink-0 pr-1 select-none opacity-85"

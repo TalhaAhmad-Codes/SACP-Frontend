@@ -7,10 +7,10 @@ import { CountUpOnScroll } from "@shared/components/Dashboard/CountUpOnScroll";
 import Card from "@shared/components/Dashboard/Card";
 
 const data = [
-  { name: "Important", value: 400, fill: "#8b5cf6" },
-  { name: "Low priority", value: 300, fill: "#3b82f6" },
-  { name: "Spam", value: 300, fill: "#f59e0b" },
-  { name: "Other", value: 200, fill: "#14b8a6" },
+  { name: "Important", value: 400, fill: "var(--color-dash-pie-important)" },
+  { name: "Low priority", value: 300, fill: "var(--color-dash-pie-low)" },
+  { name: "Spam", value: 300, fill: "var(--color-dash-pie-spam)" },
+  { name: "Other", value: 200, fill: "var(--color-dash-pie-other)" },
 ];
 const ranges = ["monthly", "weekly", "daily"];
 const fadeUp = (delay = 0) => ({
@@ -46,7 +46,7 @@ function AiMessageGraph() {
               type="button"
               aria-pressed={range === option}
               onClick={() => setRange(option)}
-              className={`whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold capitalize transition-colors focus-visible:outline focus-visible:outline-violet-500 ${range === option ? "bg-white text-violet-700 shadow-sm dark:bg-slate-600 dark:text-violet-200" : "text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"}`}
+              className={`whitespace-nowrap rounded-md px-2 py-1 text-label font-semibold capitalize transition-colors focus-visible:outline focus-visible:outline-violet-500 ${range === option ? "bg-white text-violet-700 shadow-sm dark:bg-slate-600 dark:text-violet-200" : "text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"}`}
             >
               {option}
             </button>
@@ -56,7 +56,8 @@ function AiMessageGraph() {
       <div className="mt-2 min-w-0 flex-1">
         <motion.div
           aria-label={`Message analysis chart, ${totalMessages.toLocaleString()} messages`}
-          className="relative h-52 min-w-0"
+          className="relative min-w-0"
+          style={{ height: "var(--spacing-ai-message-chart-height)" }}
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
@@ -98,9 +99,9 @@ function AiMessageGraph() {
             <CountUpOnScroll
               target={totalMessages}
               duration={1400}
-              className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
+              className="text-size-ai-message-total font-bold tracking-tight text-slate-900 dark:text-slate-100"
             />
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-label font-medium text-slate-500 dark:text-slate-400">
               messages
             </span>
           </div>
@@ -109,12 +110,12 @@ function AiMessageGraph() {
           {data.map((item, index) => {
             const rowBg = {
               Important:
-                "bg-violet-50/80 border-violet-100 dark:bg-violet-500/10 dark:border-violet-500/20",
+                "bg-ai-important-bg border-ai-important-border",
               "Low priority":
-                "bg-blue-50/80 border-blue-100 dark:bg-blue-500/10 dark:border-blue-500/20",
-              Spam: "bg-amber-50/80 border-amber-100 dark:bg-amber-500/10 dark:border-amber-500/20",
+                "bg-ai-low-bg border-ai-low-border",
+              Spam: "bg-ai-spam-bg border-ai-spam-border",
               Other:
-                "bg-teal-50/80 border-teal-100 dark:bg-teal-500/10 dark:border-teal-500/20",
+                "bg-ai-other-bg border-ai-other-border",
             }[item.name];
             return (
               <motion.div

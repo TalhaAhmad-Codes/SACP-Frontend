@@ -24,7 +24,7 @@ const SectionHeader = ({ label, open }) =>
       initial={{ opacity: 0, x: -6 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.25, delay: 0.05 }}
-      className="h-4 px-3 mb-1 flex items-center text-sidebar-caption font-semibold uppercase tracking-wider text-sidebar-section"
+      className="h-4 px-3 mb-1 flex items-center text-label font-semibold uppercase tracking-wider text-sidebar-section"
     >
       {label}
     </motion.div>
@@ -157,13 +157,13 @@ const Sidebar = ({ open, setOpen, role, user }) => {
               </div>
               {open && item.badge && (
                 <span
-                  className={`ml-2 px-1.5 py-0.5 text-sidebar-caption font-semibold rounded-md border animate-badge-breathe-blue transition-colors shadow-[0_0_10px_rgba(37,99,235,0.65),0_0_3px_rgba(37,99,235,0.9)] ring-1 ring-blue-500/30 ${active ? "bg-sidebar-active text-inverse border-sidebar-active" : "bg-sidebar-bg text-sidebar-text-active border-sidebar-border"}`}
+                  className={`ml-2 px-1.5 py-0.5 text-label font-semibold rounded-md border animate-badge-breathe-blue transition-colors shadow-sidebar-badge-blue ring-1 ring-blue-500/30 ${active ? "bg-sidebar-active text-inverse border-sidebar-active" : "bg-sidebar-bg text-sidebar-text-active border-sidebar-border"}`}
                 >
                   {item.badge}
                 </span>
               )}
               {!open && item.badge && (
-                <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-notify-badge animate-badge-breathe shadow-[0_0_10px_rgba(239,68,68,0.85),0_0_3px_rgba(239,68,68,1)] ring-2 ring-red-500/30" />
+                <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-notify-badge animate-badge-breathe shadow-sidebar-badge-red ring-2 ring-red-500/30" />
               )}
               {!open && <FloatingLabel title={item.title} />}
             </>
@@ -291,7 +291,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                       <span className="text-sidebar-body font-semibold text-sidebar-text truncate">
                         {currentUser.name}
                       </span>
-                      <span className="text-sidebar-caption text-sidebar-text-muted truncate">
+                      <span className="text-label text-sidebar-text-muted truncate">
                         {currentUser.email}
                       </span>
                     </div>
@@ -344,12 +344,12 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                       {item.icon}
                     </span>
                     {item.badge && (
-                      <span className="absolute -top-0.5 right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-notify-badge text-inverse text-tab-label font-bold leading-none animate-badge-breathe">
+                      <span className="absolute -top-0.5 right-1.5 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-notify-badge text-inverse text-caption font-bold leading-none animate-badge-breathe">
                         {item.badge}
                       </span>
                     )}
                   </div>
-                  <span className="text-tab-label tracking-tight truncate max-w-16">
+                  <span className="text-caption tracking-tight truncate max-w-16">
                     {item.mobileTitle || item.title}
                   </span>
                 </motion.div>
@@ -375,7 +375,7 @@ const Sidebar = ({ open, setOpen, role, user }) => {
                   className={`w-6 h-6 rounded-full object-cover transition-all duration-200 ${isActive ? "ring-2 ring-sidebar-active scale-105" : "border border-sidebar-border"}`}
                 />
               </div>
-              <span className="text-tab-label tracking-tight">You</span>
+              <span className="text-caption tracking-tight">You</span>
             </motion.div>
           )}
         </NavLink>

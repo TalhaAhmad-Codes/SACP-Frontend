@@ -43,11 +43,15 @@ const splitLabelLines = (text = "") => {
   }
   return [text];
 };
-const AdaptiveXTick = ({ x, y, payload, isDark }) => {
+const AdaptiveXTick = ({ x, y, payload }) => {
   const raw = String(payload?.value ?? "");
   const lines = splitLabelLines(raw);
-  const fontSize = raw.length > 26 ? 9.5 : raw.length > 18 ? 10 : 11;
-  const fill = isDark ? "#cbd5e1" : "#334155";
+  const fontSize =
+    raw.length > 26
+      ? "var(--text-size-dashboard-chart-tick-small)"
+      : raw.length > 18
+        ? "var(--text-size-dashboard-chart-tick-medium)"
+        : "var(--text-size-dashboard-chart-tick)";
   return (
     <g transform={`translate(${x},${y})`}>
       {lines.map((line, idx) => (
@@ -57,7 +61,7 @@ const AdaptiveXTick = ({ x, y, payload, isDark }) => {
           y={0}
           dy={12 + idx * 12}
           textAnchor="middle"
-          fill={fill}
+          fill="var(--color-dashboard-chart-tick)"
           fontSize={fontSize}
           fontWeight={500}
         >
@@ -727,7 +731,10 @@ const EngagementGraph = ({
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
               >
-                <div className="flex items-stretch h-88 w-full">
+                <div
+                  className="flex items-stretch w-full"
+                  style={{ height: "var(--spacing-engagement-chart-height)" }}
+                >
                   <div className="w-6 shrink-0 flex items-center justify-center select-none">
                     <span
                       style={{
@@ -748,30 +755,22 @@ const EngagementGraph = ({
                     >
                       <BarChart
                         width={chartInnerWidth}
-                        height={346}
+                        height={352}
                         data={allChartItems}
                         margin={{ top: 24, right: 20, left: 4, bottom: 34 }}
                         barCategoryGap="36%"
                       >
                         <CartesianGrid
-                          stroke={
-                            isDark
-                              ? "rgba(51, 65, 85, 0.35)"
-                              : "rgba(148, 163, 184, 0.35)"
-                          }
+                          stroke="var(--color-dashboard-chart-grid-engagement)"
                           vertical={false}
                         />
                         <XAxis
                           dataKey="name"
-                          axisLine={{
-                            stroke: isDark
-                              ? "rgba(51, 65, 85, 0.55)"
-                              : "#cbd5e1",
-                          }}
+                          axisLine={{ stroke: "var(--color-dashboard-chart-axis)" }}
                           tickLine={false}
                           interval={0}
                           height={42}
-                          tick={<AdaptiveXTick isDark={isDark} />}
+                          tick={<AdaptiveXTick />}
                         />
                         <YAxis
                           domain={[0, maxValue]}
@@ -779,23 +778,21 @@ const EngagementGraph = ({
                           axisLine={false}
                           tickLine={false}
                           tick={{
-                            fill: isDark ? "#94a3b8" : "#64748b",
-                            fontSize: 11,
+                            fill: "var(--color-dashboard-chart-y-tick)",
+                            fontSize: "var(--text-size-dashboard-chart-tick)",
                           }}
                           width={42}
                         />
                         <Tooltip
                           content={<CustomTooltip isDark={isDark} />}
                           cursor={{
-                            fill: isDark
-                              ? "rgba(255, 255, 255, 0.03)"
-                              : "rgba(15, 23, 42, 0.04)",
+                            fill: "var(--color-dashboard-chart-cursor-fill)",
                           }}
                         />
                         <Bar
                           dataKey="seen"
                           stackId="engagement"
-                          fill="#2563eb"
+                          fill="var(--color-brand)"
                           barSize={52}
                           radius={[6, 6, 6, 6]}
                           isAnimationActive
@@ -806,16 +803,16 @@ const EngagementGraph = ({
                             formatter={(val) =>
                               val > 0 ? Number(val).toLocaleString() : ""
                             }
-                            fill="#ffffff"
-                            fontSize={11}
+                            fill="var(--color-text-inverse)"
+                            fontSize="var(--text-size-dashboard-chart-tick)"
                             fontWeight={700}
                           />
                         </Bar>
                         <Bar
                           dataKey="unread"
                           stackId="engagement"
-                          fill={isDark ? "rgba(30, 41, 59, 0.65)" : "#f1f5f9"}
-                          stroke={isDark ? "#475569" : "#94a3b8"}
+                          fill="var(--color-dashboard-chart-bar-unread)"
+                          stroke="var(--color-dashboard-chart-bar-unread-border)"
                           strokeWidth={1.3}
                           barSize={52}
                           radius={[6, 6, 0, 0]}
@@ -825,8 +822,8 @@ const EngagementGraph = ({
                             dataKey="totalSent"
                             position="top"
                             formatter={(val) => Number(val).toLocaleString()}
-                            fill={isDark ? "#cbd5e1" : "#334155"}
-                            fontSize={11}
+                            fill="var(--color-dashboard-chart-tick)"
+                            fontSize="var(--text-size-dashboard-chart-tick)"
                             fontWeight={600}
                           />
                         </Bar>

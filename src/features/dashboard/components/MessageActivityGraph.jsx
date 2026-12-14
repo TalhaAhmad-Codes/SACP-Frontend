@@ -159,7 +159,10 @@ const MessageActivityGraph = ({
           }
           className="w-full min-w-0"
         >
-          <div className="mt-2 w-full min-w-0 h-56">
+          <div
+            className="mt-2 w-full min-w-0"
+            style={{ height: "var(--spacing-message-chart-height)" }}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${effectiveRole}-${facultyDepartment}-${range}`}
@@ -184,18 +187,18 @@ const MessageActivityGraph = ({
                       >
                         <stop
                           offset="0%"
-                          stopColor="#2563eb"
+                          stopColor="var(--color-brand)"
                           stopOpacity={isDark ? 0.28 : 0.14}
                         />
                         <stop
                           offset="100%"
-                          stopColor="#2563eb"
+                          stopColor="var(--color-brand)"
                           stopOpacity={0.01}
                         />
                       </linearGradient>
                     </defs>
                     <CartesianGrid
-                      stroke={isDark ? "rgba(51, 65, 85, 0.35)" : "#e2e8f0"}
+                      stroke="var(--color-dashboard-chart-grid-activity)"
                       vertical={false}
                     />
                     <XAxis
@@ -217,8 +220,8 @@ const MessageActivityGraph = ({
                             x={x}
                             y={y + 14}
                             textAnchor={textAnchor}
-                            fill={isDark ? "#94a3b8" : "#64748b"}
-                            fontSize={11}
+                            fill="var(--color-dashboard-chart-y-tick)"
+                            fontSize="var(--text-size-dashboard-chart-tick)"
                             fontWeight={500}
                           >
                             {payload.value}
@@ -238,30 +241,28 @@ const MessageActivityGraph = ({
                       axisLine={false}
                       tickLine={false}
                       tick={{
-                        fill: isDark ? "#94a3b8" : "#64748b",
-                        fontSize: 11,
+                        fill: "var(--color-dashboard-chart-y-tick)",
+                        fontSize: "var(--text-size-dashboard-chart-tick)",
                       }}
                       width={44}
                     />
                     <Tooltip
                       content={<CustomActivityTooltip isDark={isDark} />}
                       cursor={{
-                        stroke: isDark
-                          ? "rgba(148, 163, 184, 0.35)"
-                          : "#cbd5e1",
+                        stroke: "var(--color-dashboard-chart-tooltip-cursor)",
                         strokeWidth: 1,
                       }}
                     />
                     <Area
                       type="linear"
                       dataKey="sent"
-                      stroke="#2563eb"
+                      stroke="var(--color-brand)"
                       strokeWidth={2}
                       fill="url(#messageActivityFill)"
                       activeDot={{
                         r: 4,
-                        fill: "#2563eb",
-                        stroke: "#ffffff",
+                        fill: "var(--color-brand)",
+                        stroke: "var(--color-text-inverse)",
                         strokeWidth: 1.5,
                       }}
                       isAnimationActive={true}

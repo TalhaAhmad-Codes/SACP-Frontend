@@ -45,7 +45,7 @@ export default function MyCampaigns({ data = [] }) {
               <p className="text-xs text-secondary-text">{c.sub}</p>
             </div>
             <span
-              className={`text-sidebar-caption px-2 py-0.5 rounded-full border font-medium ${STATUS_STYLE[c.status] || "bg-slate-100 border-slate-300 text-slate-600 dark:bg-slate-500/15 dark:border-slate-500/30 dark:text-slate-300"}`}
+              className={`text-label px-2 py-0.5 rounded-full border font-medium ${STATUS_STYLE[c.status] || "bg-slate-100 border-slate-300 text-slate-600 dark:bg-slate-500/15 dark:border-slate-500/30 dark:text-slate-300"}`}
             >
               {c.status}
             </span>

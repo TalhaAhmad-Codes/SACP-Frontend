@@ -1,7 +1,7 @@
 
 
 @theme {
-  --text-quick-action-label: 0.6875rem;
+  --text-size-quick-action-label: 0.6875rem;
   --text-quick-action-btn: 0.75rem;
   --color-quick-action-label: #64748b;
   --color-quick-action-first: #1d4ed8;
@@ -37,10 +37,10 @@
   --shadow-quick-action-btn-hover: 0 4px 12px -2px rgba(37, 99, 235, 0.24);
   --shadow-quick-action-active-hover: 0 4px 14px -2px rgba(29, 78, 216, 0.3);
   --shadow-quick-action-focus: 0 0 0 2px rgba(37, 99, 235, 0.22), 0 4px 10px -2px rgba(37, 99, 235, 0.2);
-  --text-stat-card-title: 0.875rem;
-  --text-stat-card-value: 1.875rem;
+  --text-size-stat-card-title: 0.875rem;
+  --text-size-stat-card-value: 1.875rem;
   --text-stat-card-trend: 0.75rem;
-  --text-stat-card-subtext: 0.75rem;
+  --text-size-stat-card-subtext: 0.75rem;
   --color-stat-card-title: #64748b;
   --color-stat-card-value: #0f172a;
   --color-stat-card-subtext: #94a3b8;

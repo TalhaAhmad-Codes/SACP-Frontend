@@ -12,7 +12,7 @@ export default function DashboardFooter({ data = DEFAULT_DATA }) {
   return (
     <footer className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 py-3 shrink-0 w-full border-t border-dashboard-footer-border bg-dashboard-footer-bg">
       <div className="flex items-center gap-3">
-        <span className="font-bold text-dashboard-footer-title text-dashboard-footer-title">
+        <span className="font-bold text-dashboard-footer-title text-size-dashboard-footer-title">
           {title}
         </span>
         <span className="text-dashboard-footer-version text-dashboard-footer-meta">{version}</span>

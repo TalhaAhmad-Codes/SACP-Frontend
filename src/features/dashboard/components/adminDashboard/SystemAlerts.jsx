@@ -39,7 +39,7 @@ export default function SystemAlerts() {
                   {alert.title}
                 </p>
               </div>
-              <time className="shrink-0 whitespace-nowrap text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <time className="shrink-0 whitespace-nowrap text-label font-medium text-slate-500 dark:text-slate-400">
                 {alert.time}
               </time>
             </motion.article>

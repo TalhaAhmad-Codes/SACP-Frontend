@@ -8,9 +8,18 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.25, delay },
 });
 const INSIGHT_STYLE = [
-  "bg-amber-50 border-amber-200 dark:bg-amber-500/10 dark:border-amber-500/30 [&_p:first-child]:text-amber-800 dark:[&_p:first-child]:text-amber-300",
-  "bg-violet-50 border-violet-200 dark:bg-violet-500/10 dark:border-violet-500/30 [&_p:first-child]:text-violet-800 dark:[&_p:first-child]:text-violet-300",
-  "bg-rose-50 border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/30 [&_p:first-child]:text-rose-800 dark:[&_p:first-child]:text-rose-300",
+  {
+    card: "bg-amber-50 border-amber-200 dark:bg-amber-500/10 dark:border-amber-500/30",
+    title: "text-amber-800 dark:text-amber-300",
+  },
+  {
+    card: "bg-violet-50 border-violet-200 dark:bg-violet-500/10 dark:border-violet-500/30",
+    title: "text-violet-800 dark:text-violet-300",
+  },
+  {
+    card: "bg-rose-50 border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/30",
+    title: "text-rose-800 dark:text-rose-300",
+  },
 ];
 export default function CommunicationInsights({ data = [] }) {
   return (
@@ -23,22 +32,27 @@ export default function CommunicationInsights({ data = [] }) {
       className="h-full"
     >
       <div className="space-y-3">
-        {data.map((ins, index) => (
-          <motion.div
-            key={ins.title}
-            {...fadeUp(index * 0.06)}
-            whileHover={{ y: -2 }}
-            className={`flex gap-3 p-3 rounded-xl border text-primary-text ${INSIGHT_STYLE[index % INSIGHT_STYLE.length]}`}
-          >
-            <span>{ins.icon}</span>
-            <div>
-              <p className="text-sm font-semibold">{ins.title}</p>
-              <p className="text-xs text-secondary-text opacity-90">
-                {ins.sub}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+        {data.map((ins, index) => {
+          const insightStyle = INSIGHT_STYLE[index % INSIGHT_STYLE.length];
+          return (
+            <motion.div
+              key={ins.title}
+              {...fadeUp(index * 0.06)}
+              whileHover={{ y: -2 }}
+              className={`flex gap-3 p-3 rounded-xl border text-primary-text ${insightStyle.card}`}
+            >
+              <span>{ins.icon}</span>
+              <div>
+                <p className={`text-sm font-semibold ${insightStyle.title}`}>
+                  {ins.title}
+                </p>
+                <p className="text-xs text-secondary-text opacity-90">
+                  {ins.sub}
+                </p>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </Card>
   );

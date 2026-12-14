@@ -7,13 +7,13 @@ function Navbar() {
 
   const navLinkStyles = ({ isActive }) =>
     isActive
-      ? "text-sm font-medium text-blue-600 border-b-2 border-blue-600 pb-1"
-      : "text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors pb-1";
+      ? "text-sm font-semibold text-blue-600 border-b-2 border-blue-600 pb-1"
+      : "text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1";
 
   const mobileNavLinkStyles = ({ isActive }) =>
     isActive
-      ? "block text-base font-medium text-blue-600 bg-blue-50 px-3 py-2 rounded-md"
-      : "block text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 px-3 py-2 rounded-md";
+      ? "block text-base font-semibold text-blue-600 bg-blue-50 px-3 py-2 rounded-md"
+      : "block text-base font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-50 px-3 py-2 rounded-md";
 
   return (
     <nav className="w-full bg-white border-b  border-gray-100 ">
@@ -48,13 +48,13 @@ function Navbar() {
           <div className="hidden md:flex items-center space-x-6">
             <Link
               to="/login"
-              className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              className="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors"
             >
               Login
             </Link>
             <Link
               to="/signup"
-              className="bg-bg-form-button text-white px-4 py-1.5 rounded-full text-sm font-medium shadow-sm hover:bg-blue-700 transition-all transform active:scale-95"
+              className="bg-bg-form-button text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm hover:bg-blue-700 transition-all transform active:scale-95"
             >
               Sign Up
             </Link>
@@ -137,14 +137,14 @@ function Navbar() {
             <Link
               to="/login"
               onClick={() => setIsOpen(false)}
-              className="block text-center text-base font-medium text-gray-600 hover:text-gray-900 py-2"
+              className="block text-center text-base font-semibold text-gray-600 hover:text-gray-900 py-2"
             >
               Login
             </Link>
             <Link
               to="/signup"
               onClick={() => setIsOpen(false)}
-              className="block text-center bg-bg-form-button text-white px-4 py-1.5 rounded-full text-base font-medium shadow-sm"
+              className="block text-center bg-bg-form-button text-white px-4 py-1.5 rounded-full text-base font-semibold shadow-sm"
             >
               Sign Up
             </Link>

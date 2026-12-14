@@ -123,7 +123,7 @@ const statusStyles = {
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-md border px-2 py-1 text-[10px] font-semibold sm:text-xs ${statusStyles[status] || "border-slate-300 bg-slate-100 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/15 dark:text-slate-300"}`}
+      className={`inline-flex whitespace-nowrap rounded-md border px-2 py-1 text-tab-label font-semibold sm:text-xs ${statusStyles[status] || "border-slate-300 bg-slate-100 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/15 dark:text-slate-300"}`}
     >
       {status}
     </span>
@@ -150,7 +150,7 @@ export function CampaignMonitoring() {
             <caption className="sr-only">
               Recent campaigns and their delivery status
             </caption>
-            <thead className="bg-slate-50 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+            <thead className="bg-slate-50 text-tab-label font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               <tr>
                 <th className="rounded-l-lg px-3 py-2" scope="col">
                   Campaign
@@ -182,7 +182,7 @@ export function CampaignMonitoring() {
                     <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                       {campaign.name}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-tab-label text-slate-500 dark:text-slate-400">
                       {campaign.audience}
                     </p>
                   </td>
@@ -202,7 +202,7 @@ export function CampaignMonitoring() {
                   </td>
                   <td className="px-3 py-2.5 text-xs font-medium tabular-nums text-slate-700 dark:text-slate-300">
                     {campaign.delivered === null ? (
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <span className="text-tab-label text-slate-500 dark:text-slate-400">
                         {campaign.detail}
                       </span>
                     ) : (
@@ -212,7 +212,7 @@ export function CampaignMonitoring() {
                           duration={1400}
                           delay={index * 50 + 100}
                         />
-                        <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                        <p className="mt-0.5 text-tab-label text-slate-500 dark:text-slate-400">
                           {campaign.detail}
                         </p>
                       </>
@@ -271,7 +271,7 @@ export function WorkflowHealth() {
                   delay={100 + index * 50}
                   className="block text-lg font-bold tabular-nums"
                 />
-                <span className="block truncate text-[10px] font-medium">
+                <span className="block truncate text-tab-label font-medium">
                   {metric.label}
                 </span>
               </motion.div>
@@ -321,13 +321,13 @@ function WorkflowRow({ workflow, index }) {
           <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
             {workflow.title}
           </p>
-          <p className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 truncate text-tab-label text-slate-500 dark:text-slate-400">
             {workflow.description}
           </p>
         </div>
       </div>
       <span
-        className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-semibold ${visual.badge}`}
+        className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-tab-label font-semibold ${visual.badge}`}
       >
         {workflow.status}
       </span>
