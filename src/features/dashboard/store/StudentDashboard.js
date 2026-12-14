@@ -140,6 +140,32 @@ const Announcements = [
   },
 ];
 
+const PRIORITY_RANK = {
+  "High priority": 0,
+  Important: 1,
+  Reminder: 2,
+};
+
+export const compareAnnouncements = (a, b) => {
+  // 1. New (isNew: true) comes before already seen (isNew: false)
+  if (a.isNew !== b.isNew) {
+    return a.isNew ? -1 : 1;
+  }
+
+  // 2. Within the same seen group, order by High priority -> Important -> Reminder
+  const rankA = PRIORITY_RANK[a.priority] ?? 3;
+  const rankB = PRIORITY_RANK[b.priority] ?? 3;
+  if (rankA !== rankB) {
+    return rankA - rankB;
+  }
+
+  // 3. Stable tie-breaker by id
+  return (a.id ?? 0) - (b.id ?? 0);
+};
+
+export const sortAnnouncementsByPriorityAndNew = (list) =>
+  [...list].sort(compareAnnouncements);
+
 export const useMessages = create((set) => ({
   messages: STUDENT_MESSAGES,
   markAsReadActive: false,
@@ -159,27 +185,35 @@ export const useMessages = create((set) => ({
 }));
 
 export const useAnnouncement = create((set) => ({
-  announcements: [...Announcements],
+  announcements: sortAnnouncementsByPriorityAndNew(Announcements),
   priorityFilter: "All", // "All" | "High priority" | "Important" | "Reminder"
 
   setPriorityFilter: (priorityFilter) => set({ priorityFilter }),
 
+  // Re-sorts announcements in-place in store state if called explicitly
+  PriorityWiseAnnouncements: () =>
+    set((s) => ({
+      announcements: sortAnnouncementsByPriorityAndNew(s.announcements),
+    })),
+
   markAnnouncementSeen: (id) =>
     set((s) => ({
-      announcements: s.announcements.map((a) =>
-        a.id === id ? { ...a, isNew: false } : a,
+      announcements: sortAnnouncementsByPriorityAndNew(
+        s.announcements.map((a) =>
+          a.id === id ? { ...a, isNew: false } : a,
+        ),
       ),
     })),
 
   markAllAnnouncementsSeen: () =>
     set((s) => ({
-      announcements: s.announcements.map((a) => ({ ...a, isNew: false })),
+      announcements: sortAnnouncementsByPriorityAndNew(
+        s.announcements.map((a) => ({ ...a, isNew: false })),
+      ),
     })),
 
   dismissAnnouncement: (id) =>
     set((s) => ({
       announcements: s.announcements.filter((a) => a.id !== id),
     })),
-
-  resetAnnouncements: () => set({ announcements: [...Announcements] }),
 }));
