@@ -59,10 +59,8 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
     baseCards.length === 3
       ? "grid-cols-2 md:grid-cols-3"
       : "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
-
   const handleCardAction = (stat) => {
-    const destination = `/${normalizedRole}/${stat.subpath || "academic"}`;
-    navigate(destination, {
+    navigate(`/${normalizedRole}/${stat.subpath || "academic"}`, {
       state: {
         fromStatId: stat.id,
         fromStatTitle: stat.title,
@@ -77,6 +75,7 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
       variants={cardsGridVariants}
       initial="hidden"
       animate="visible"
+      onAnimationComplete={() => onComplete?.()}
       className={`grid ${gridColsClass} gap-2.5 sm:gap-4 w-full`}
     >
       {baseCards.map((stat, index) => {
@@ -86,7 +85,7 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
         const countUpDelayMs = Math.round(
           (CARD_SETTLE_TIME + index * CARD_STAGGER) * 1000,
         );
-
+        const detailText = stat.subtext || stat.comparison;
         return (
           <motion.div
             key={stat.id}
@@ -175,12 +174,10 @@ const StatCards = ({ cardData, role = "student", onComplete }) => {
                   )}
                 </div>
               </div>
-              {(stat.subtext || stat.comparison) && (
-                <div>
-                  <p className="text-caption sm:text-xs text-muted-text leading-snug line-clamp-2">
-                    {stat.subtext || stat.comparison}
-                  </p>
-                </div>
+              {detailText && (
+                <p className="text-xs text-muted-text leading-snug line-clamp-2 mt-1">
+                  {detailText}
+                </p>
               )}
             </Card>
           </motion.div>

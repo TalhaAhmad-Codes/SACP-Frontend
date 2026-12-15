@@ -74,7 +74,7 @@ export default function Card({
           {headerAction && <div className="shrink-0">{headerAction}</div>}
           {!headerAction && badge && (
             <span
-              className={`hidden shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold sm:flex ${styles.badge}`}
+              className={`hidden shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:flex ${styles.badge}`}
             >
               {badge}
             </span>
