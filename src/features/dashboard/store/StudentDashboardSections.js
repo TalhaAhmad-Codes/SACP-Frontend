@@ -46,7 +46,25 @@ const OTHER_UPDATES = [
   },
 ];
 
+const RECENT_CHATS = [
+  {
+    id: 1,
+    contactName: "Dr. Ahmed",
+    preview: "Please check your attendance...",
+    updatedAt: "2 min ago",
+    isOnline: true,
+  },
+  {
+    id: 2,
+    contactName: "Dr. Sara",
+    preview: "Your question has been answered.",
+    updatedAt: "25 min ago",
+    isOnline: true,
+  },
+];
+
 export const useStudentDashboardSections = create(() => ({
   upcomingEvents: UPCOMING_EVENTS,
   otherUpdates: OTHER_UPDATES,
+  recentChats: RECENT_CHATS,
 }));
