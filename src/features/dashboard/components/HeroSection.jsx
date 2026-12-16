@@ -11,6 +11,8 @@ import EngagementGraph from "./EngagementGraph";
 import MessageActivityGraph from "./MessageActivityGraph";
 import StatCards from "./StatCards";
 import ImportantAnnouncements from "./studentDashboard/ImportantAnnouncements";
+import UpcomingEvents from "./studentDashboard/UpcomingEvents";
+import OtherUpdates from "./studentDashboard/OtherUpdates";
 import YourMessages from "./studentDashboard/YourMessages";
 import AImessageAnalysis from "./adminDashboard/AImessageAnalysisGraph";
 import {
@@ -103,6 +105,19 @@ const HeroSection = ({
                   className="w-full min-w-0 flex flex-col"
                 >
                   <ImportantAnnouncements />
+                </ScrollRevealCard>
+
+                <ScrollRevealCard
+                  isLocked={!statCardsDone}
+                  delayMs={40}
+                  className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-2"
+                >
+                  <div className="flex min-w-0 flex-col">
+                    <UpcomingEvents />
+                  </div>
+                  <div className="flex min-w-0 flex-col">
+                    <OtherUpdates />
+                  </div>
                 </ScrollRevealCard>
 
                 <ScrollRevealCard
