@@ -1,0 +1,173 @@
+@theme {
+  /* General text color variables */
+  --color-text-primary: #0f172a; /* Components: StatCards, QuickActionsCard, TodayCommunication, StudentMessages, MyCampaigns, AutomationRules */
+  --color-text-secondary: #64748b; /* Components: Header, EngagementGraph, MessageActivityGraph, StatCards, TodayCommunication, StudentMessages, MyCampaigns, AutomationRules, CommunicationInsights */
+  --color-text-tertiary: #475569; /* Components: EngagementGraph, SystemAlerts, AImessageAnalysisGraph, statsSection, MyCampaigns */
+  --color-text-muted: #94a3b8; /* Components: StatCards, EngagementGraph, SystemAlerts, statsSection, AImessageAnalysisGraph, ImportantAnnouncements */
+  --color-text-soft-primary: #94a3b8; /* Components: dashboard soft-primary text */
+  --color-text-soft-secondary: #cbd5e1; /* Components: dashboard soft-secondary text */
+  --color-text-inverse: #ffffff; /* Components: EngagementGraph, MessageActivityGraph, ImportantAnnouncements, YourMessages */
+
+  /* Semantic color variables */
+  --color-brand: #2563eb; /* Components: EngagementGraph, MessageActivityGraph, statsSection, ImportantAnnouncements, YourMessages */
+  --color-success: #059669; /* Components: EngagementGraph, MessageActivityGraph, SystemAlerts, statsSection, MyCampaigns */
+  --color-danger: #dc2626; /* Components: SystemAlerts, StudentMessages, CommunicationInsights */
+  --color-warning: #d97706; /* Components: statsSection, MyCampaigns, CommunicationInsights, StudentMessages */
+ /*---------------------------------------------------------------------- */
+
+  /* Subtle and status-badge text color variables */
+  --color-subtle-text: #cbd5e1; /* Components: EngagementGraph, MessageActivityGraph, statsSection, MyCampaigns, StudentMessages */
+  --color-text-green: #047857; /* Components: statsSection, MyCampaigns; emerald completed/running badges */
+  --color-text-blue: #1d4ed8; /* Components: statsSection, MyCampaigns; scheduled badges */
+  --color-text-amber: #b45309; /* Components: statsSection, MyCampaigns; pending/running badges */
+  --color-text-rose: #9f1239; /* Component: CommunicationInsights */
+  --color-text-red: #ef4444; /* Component: StudentMessages; high-priority tags */
+  --color-text-gray: #475569; /* Components: statsSection, MyCampaigns; draft/neutral badges */
+  --color-text-orange: #b45309; /* No dashboard component uses orange; matches amber badges */
+
+  /*---------------------------------------------------------------------- */
+
+  /* Background color variables */
+  --color-bg-page: #f8fafc; /* Component: Layout; dashboard page background */
+  --color-bg-card: #ffffff; /* Component: Card; dashboard cards */
+  --color-bg-subtle: #f8fafc; /* Components: EngagementGraph, AImessageAnalysisGraph, statsSection */
+  --color-bg-brand: #2563eb; /* Components: ButtonPrimary, EngagementGraph, MessageActivityGraph */
+
+  /* Status background color variables */
+  --color-bg-green: #ecfdf5; /* Components: statsSection, MyCampaigns, Card */
+  --color-bg-rose: #fff1f2; /* Components: SystemAlerts, CommunicationInsights */
+  --color-bg-blue: #eff6ff; /* Components: statsSection, MyCampaigns, Card */
+  --color-bg-violet: #f5f3ff; /* Components: CommunicationInsights, AImessageAnalysisGraph */
+  --color-bg-amber: #fffbeb; /* Components: statsSection, MyCampaigns, CommunicationInsights, Card */
+
+  /* Semantic status background variables */
+  --color-bg-success: #ecfdf5; /* Components: statsSection, MyCampaigns */
+  --color-bg-warning: #fffbeb; /* Components: statsSection, MyCampaigns, CommunicationInsights */
+  --color-bg-danger: #fff1f2; /* Components: SystemAlerts, CommunicationInsights */
+
+/*---------------------------------------------------------------------- */
+
+  /* Border color variables */
+  --color-border: #e2e8f0; /* Components: EngagementGraph, statsSection, MyCampaigns */
+  --color-card-border: #e2eaf4; /* Component: Card; shared dashboard card outline */
+  --color-subtle-border: #f1f5f9; /* Components: SystemAlerts, statsSection, ImportantAnnouncements */
+
+  /* Status border color variables */
+  --color-border-green: #a7f3d0; /* Components: statsSection, MyCampaigns; emerald status borders */
+  --color-border-red: #fecdd3; /* Component: SystemAlerts; uses the dashboard rose alert border */
+  --color-border-blue: #bfdbfe; /* Components: statsSection, MyCampaigns, AImessageAnalysisGraph */
+  --color-border-amber: #fde68a; /* Components: statsSection, MyCampaigns, CommunicationInsights */
+  --color-border-violet: #ddd6fe; /* Components: CommunicationInsights, AImessageAnalysisGraph */
+  --color-border-rose: #fecdd3; /* Components: SystemAlerts, CommunicationInsights */
+  --color-border-yellow: #fde68a; /* No yellow border utility used; matches dashboard amber */
+  --color-border-orange: #fde68a; /* No orange border utility used; matches dashboard amber */
+
+  /*---------------------------------------------------------------------- */
+
+  /* Hover color variables */
+  --color-card-border-hover: rgba(37, 99, 235, 0.22); /* Component: Card; blue-tinted card hover border */
+  --color-subtle-hover: rgba(248, 250, 252, 0.8); /* Component: statsSection; table row hover */
+
+  /* Primary card shadow */
+  --shadow-card-primary:
+    0 1px 1px rgba(0, 0, 0, 0.05),
+    0 4px 6px rgba(34, 42, 53, 0.04),
+    0 24px 68px rgba(47, 48, 55, 0.05),
+    0 2px 3px rgba(0, 0, 0, 0.04); /* Component: Card; primary elevation shadow */
+  --shadow-card: var(--shadow-card-primary); /* Component: Card; backward-compatible primary shadow alias */
+
+  /* Secondary and tertiary hover shadow variables */
+  --shadow-card-secondary: 0 12px 24px -6px rgba(15, 23, 42, 0.09); /* Component: Card; elevated hover shadow */
+  --shadow-card-tertiary: 0 2px 8px -2px rgba(37, 99, 235, 0.14); /* Component: Card and Sidebar; subtle interactive shadow */
+  --shadow-card-hover: var(--shadow-card-secondary); /* Component: Card; hover shadow alias */
+  --shadow-subtle-hover: var(--shadow-card-tertiary); /* Component: Sidebar; subtle hover shadow alias */
+
+  /* Custom tokens for dashboard arbitrary text sizes only */
+  --text-size-micro: 10px; /* Components: statsSection, YourMessages */
+  --text-size-caption: 11px; /* Components: Card, SystemAlerts, AImessageAnalysisGraph, ImportantAnnouncements */
+
+  
+  /*---------------------------------------------------------------------- */
+}
+
+.dark {
+  /* General text color variables */
+  --color-text-primary: #f1f5f9; /* Components: StatCards, QuickActionsCard, TodayCommunication, StudentMessages, MyCampaigns, AutomationRules */
+  --color-text-secondary: #94a3b8; /* Components: Header, EngagementGraph, MessageActivityGraph, StatCards, TodayCommunication, StudentMessages, MyCampaigns, AutomationRules, CommunicationInsights */
+  --color-text-tertiary: #cbd5e1; /* Components: EngagementGraph, SystemAlerts, AImessageAnalysisGraph, statsSection, MyCampaigns */
+  --color-text-muted: #64748b; /* Components: StatCards, EngagementGraph, SystemAlerts, statsSection, AImessageAnalysisGraph, ImportantAnnouncements */
+  --color-text-soft-primary: #cbd5e1; /* Components: dashboard soft-primary text */
+  --color-text-soft-secondary: #94a3b8; /* Components: dashboard soft-secondary text */
+  --color-text-inverse: #ffffff; /* Components: EngagementGraph, MessageActivityGraph, ImportantAnnouncements, YourMessages */
+
+  /* Semantic color variables */
+  --color-brand: #2563eb; /* Components: EngagementGraph, MessageActivityGraph, statsSection, ImportantAnnouncements, YourMessages */
+  --color-success: #34d399; /* Components: EngagementGraph, MessageActivityGraph, SystemAlerts, statsSection, MyCampaigns */
+  --color-danger: #fb7185; /* Components: SystemAlerts, StudentMessages, CommunicationInsights */
+  --color-warning: #fbbf24; /* Components: statsSection, MyCampaigns, CommunicationInsights, StudentMessages */
+
+  /* Subtle and status-badge text color variables */
+  --color-subtle-text: #94a3b8; /* Components: EngagementGraph, MessageActivityGraph, statsSection, MyCampaigns, StudentMessages */
+  --color-text-green: #6ee7b7; /* Components: statsSection, MyCampaigns; emerald completed/running badges */
+  --color-text-blue: #93c5fd; /* Components: statsSection, MyCampaigns; scheduled badges */
+  --color-text-amber: #fcd34d; /* Components: statsSection, MyCampaigns; pending/running badges */
+  --color-text-rose: #fda4af; /* Components: CommunicationInsights */
+  --color-text-red: #fb7185; /* Components: StudentMessages; high-priority tags */
+  --color-text-gray: #cbd5e1; /* Components: statsSection, MyCampaigns; draft/neutral badges */
+  --color-text-orange: #fdba74; /* No dashboard component uses orange; matches amber badges */
+
+  /* Background color variables */
+  --color-bg-page: #0f1628; /* Component: Layout; dashboard page background */
+  --color-bg-card: #0f1d36; /* Component: Card; dashboard cards */
+  --color-bg-subtle: #1e293b; /* Components: EngagementGraph, AImessageAnalysisGraph, statsSection */
+  --color-bg-brand: #2563eb; /* Components: ButtonPrimary, EngagementGraph, MessageActivityGraph */
+
+  /* Status background color variables */
+  --color-bg-green: rgba(16, 185, 129, 0.15); /* Components: statsSection, MyCampaigns, Card */
+  --color-bg-rose: rgba(244, 63, 94, 0.10); /* Components: SystemAlerts, CommunicationInsights */
+  --color-bg-blue: rgba(59, 130, 246, 0.15); /* Components: statsSection, MyCampaigns, Card */
+  --color-bg-violet: rgba(139, 92, 246, 0.10); /* Components: CommunicationInsights, AImessageAnalysisGraph */
+  --color-bg-amber: rgba(245, 158, 11, 0.10); /* Components: statsSection, MyCampaigns, CommunicationInsights, Card */
+
+  /* Semantic status background variables */
+  --color-bg-success: rgba(16, 185, 129, 0.15); /* Components: statsSection, MyCampaigns */
+  --color-bg-warning: rgba(245, 158, 11, 0.10); /* Components: statsSection, MyCampaigns, CommunicationInsights */
+  --color-bg-danger: rgba(244, 63, 94, 0.10); /* Components: SystemAlerts, CommunicationInsights */
+
+  /* Border color variables */
+  --color-border: #1e293b; /* Components: EngagementGraph, statsSection, MyCampaigns */
+  --color-card-border: rgba(96, 165, 250, 0.18); /* Component: Card; shared dashboard card outline */
+  --color-subtle-border: #334155; /* Components: SystemAlerts, statsSection, ImportantAnnouncements */
+
+  /* Status border color variables */
+  --color-border-green: rgba(16, 185, 129, 0.30); /* Components: statsSection, MyCampaigns; emerald status borders */
+  --color-border-red: rgba(244, 63, 94, 0.25); /* Component: SystemAlerts; uses the dashboard rose alert border */
+  --color-border-blue: rgba(59, 130, 246, 0.30); /* Components: statsSection, MyCampaigns, AImessageAnalysisGraph */
+  --color-border-amber: rgba(245, 158, 11, 0.30); /* Components: statsSection, MyCampaigns, CommunicationInsights */
+  --color-border-violet: rgba(139, 92, 246, 0.20); /* Components: CommunicationInsights, AImessageAnalysisGraph */
+  --color-border-rose: rgba(244, 63, 94, 0.30); /* Components: SystemAlerts, CommunicationInsights */
+  --color-border-yellow: rgba(245, 158, 11, 0.30); /* No yellow border utility used; matches dashboard amber */
+  --color-border-orange: rgba(245, 158, 11, 0.30); /* No orange border utility used; matches dashboard amber */
+
+  /* Hover color variables */
+  --color-card-border-hover: rgba(37, 99, 235, 0.22); /* Component: Card; blue-tinted card hover border */
+  --color-subtle-hover: rgba(30, 41, 59, 0.70); /* Components: statsSection; table row hover */
+
+  /* Primary card shadow */
+  --shadow-card-primary:
+    0 1px 1px rgba(0, 0, 0, 0.18),
+    0 4px 6px rgba(2, 6, 23, 0.14),
+    0 24px 68px rgba(2, 6, 23, 0.24),
+    0 2px 3px rgba(0, 0, 0, 0.16); /* Component: Card; primary elevation shadow */
+  --shadow-card: var(--shadow-card-primary); /* Component: Card; backward-compatible primary shadow alias */
+
+  /* Secondary and tertiary hover shadow variables */
+  --shadow-card-secondary: 0 12px 24px -6px rgba(2, 6, 23, 0.55); /* Component: Card; elevated hover shadow */
+  --shadow-card-tertiary: 0 4px 12px -2px rgba(37, 99, 235, 0.28); /* Component: Card and Sidebar; subtle interactive shadow */
+  --shadow-card-hover: var(--shadow-card-secondary); /* Component: Card; hover shadow alias */
+  --shadow-subtle-hover: var(--shadow-card-tertiary); /* Component: Sidebar; subtle hover shadow alias */
+
+  /* Custom tokens for dashboard arbitrary text sizes only */
+  --text-size-micro: 10px; /* Components: statsSection, YourMessages */
+  --text-size-caption: 11px; /* Components: Card, SystemAlerts, AImessageAnalysisGraph, ImportantAnnouncements */
+}
