@@ -20,6 +20,8 @@ html { scroll-behavior: smooth; }
   --color-text-primary: #0f172a;
   --color-text-secondary: #64748b;
   --color-text-muted: #94a3b8;
+  --color-text-soft-primary: #94a3b8;
+  --color-text-soft-secondary: #cbd5e1;
   --color-text-inverse: #ffffff;
   --color-bg-page: #f8fafc;
   --color-bg-card: #ffffff;
@@ -222,6 +224,8 @@ html { scroll-behavior: smooth; }
   --color-text-primary: #f1f5f9;
   --color-text-secondary: #94a3b8;
   --color-text-muted: #64748b;
+  --color-text-soft-primary: #cbd5e1;
+  --color-text-soft-secondary: #94a3b8;
   --color-bg-page: #0f1628;
   --color-bg-card: #0f1d36;
   --color-bg-subtle: #142137;
